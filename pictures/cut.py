@@ -18,7 +18,7 @@ from scipy import ndimage as nd
 import model
 from align import align, darkness, warp
 from ink import draw, save
-from page import INK, SQUARE, box_of, find_rules, flatten, grow, label_sums, load, overlap, paint, scale, union
+from page import INK, SQUARE, box_of, find_rules, flatten, grow, label_sums, load, overlap, paint, save_list, scale, union
 
 MARGIN, WIDER = 60, 120
 
@@ -152,8 +152,7 @@ def by_scan(pictures):
 
 
 def run(folder, asking):
-    record = folder / "pictures.json"
-    originals = json.loads(record.read_text())
+    originals = json.loads((folder / "pictures.json").read_text())
     checked = {a["id"]: a for f in sorted(folder.glob("answers*.jsonl")) for a in map(json.loads, f.read_text().splitlines())}
     fixes = {i: a.get("fix", {}) for i, a in checked.items()}
     for p in originals:
@@ -197,12 +196,11 @@ def run(folder, asking):
         jobs = [pool.submit(cut_captions, folder, scan, page) for scan, page in by_scan([dict(p, fix=fixes.get(p["id"], {})) for p in originals if p["caption"]]).items()]
         places = {i: place for job in jobs for i, place in job.result().items()}
     for p in originals:
-        p.pop("source", None)
         p["captionRect"] = places.get(p["id"])
         if p["id"] in done:
-            p.update({key: done[p["id"]][key] for key in ("source", "fit", "warnings") if key in done[p["id"]]})
+            p.update({key: done[p["id"]][key] for key in ("source", "fit", "warnings", "fix") if key in done[p["id"]]})
             print(p["id"], p.get("fit"), ", ".join(p["warnings"]))
-    record.write_text(json.dumps(originals, ensure_ascii=False, indent=1))
+    save_list(originals, folder / "cut" / "pictures.json")
 
 
 if __name__ == "__main__":

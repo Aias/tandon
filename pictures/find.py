@@ -1,6 +1,5 @@
 """Finds the pictures on page scans: find.py <folder> --ppi <resolution> <scan> [<scan> ...]"""
 import argparse
-import json
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from itertools import combinations
@@ -11,7 +10,7 @@ from PIL import Image
 from scipy import ndimage as nd
 
 from jev import look
-from page import INK, SQUARE, box_of, compile_reader, find_rules, flatten, grow, label_sums, load, overlap, paint, read_words, scale, union
+from page import INK, SQUARE, box_of, compile_reader, find_rules, flatten, grow, label_sums, load, overlap, paint, read_words, save_list, scale, union
 
 PALE = 200
 
@@ -163,6 +162,6 @@ if __name__ == "__main__":
     compile_reader(args.scans[0])
     with ProcessPoolExecutor(8) as pool:
         pictures = [p for page in pool.map(partial(find, folder=args.folder, ppi=args.ppi), args.scans) for p in page]
-    (args.folder / "pictures.json").write_text(json.dumps(pictures, ensure_ascii=False, indent=1))
+    save_list(pictures, args.folder / "pictures.json")
     for p in pictures:
         print(p["id"], p["rect"], " ".join(line["text"] for line in p["caption"]) or "(no caption)", "(color)" * p["color"])

@@ -6,7 +6,6 @@ A caption is turned until its own letters are level.
 The results go into straight/, because the check sheets need the pictures in cut/ to match the scan.
 """
 import json
-import shutil
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -16,7 +15,7 @@ from PIL import Image
 from scipy import ndimage as nd
 
 from ink import save
-from page import INK, SQUARE, box_of, flatten, grow, load, scale
+from page import INK, SQUARE, box_of, flatten, grow, load, save_list, scale
 
 LEVEL, CAPTION_LEVEL = .3, .1
 STRAIGHT = .55
@@ -144,11 +143,11 @@ def straighten(folder, picture):
         matrix, done = turn(tilt), {"degrees": round(tilt, 2)}
     caption = text_tilt(page, rows([line["box"] for line in picture["caption"]]), k, sure=.15)
     caption = (below or 0) if caption is None else caption
-    for name, change in ((picture["id"], matrix), (picture["id"] + "-caption", turn(caption) if abs(caption) >= CAPTION_LEVEL else None)):
-        if change is not None and (folder / "cut" / f"{name}.png").exists():
-            save(move(read(folder, name), change), folder / "straight" / f"{name}.png")
-        elif (folder / "cut" / f"{name}.png").exists():
-            shutil.copy(folder / "cut" / f"{name}.png", folder / "straight")
+    level = turn(caption) if abs(caption) >= CAPTION_LEVEL else None
+    for name, change, quarters in ((picture["id"], matrix, picture["fix"].get("turn", 0) // 90), (picture["id"] + "-caption", level, 0)):
+        if (folder / "cut" / f"{name}.png").exists():
+            ink = read(folder, name)
+            save(np.rot90(ink if change is None else move(ink, change), quarters), folder / "straight" / f"{name}.png")
     return done, warnings
 
 
@@ -159,13 +158,12 @@ def read(folder, name):
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     (folder / "straight").mkdir(exist_ok=True)
-    record = folder / "pictures.json"
-    pictures = json.loads(record.read_text())
+    pictures = json.loads((folder / "cut" / "pictures.json").read_text())
     finished = [p for p in pictures if "source" in p]
     with ProcessPoolExecutor(10) as pool:
         results = list(pool.map(straighten, [folder] * len(finished), finished))
     for picture, (done, warnings) in zip(finished, results):
         picture["straightened"] = done
-        picture["warnings"] = [w for w in picture["warnings"] if "tilt" not in w] + warnings
+        picture["warnings"] += warnings
         print(picture["id"], done or "", ", ".join(warnings))
-    record.write_text(json.dumps(pictures, ensure_ascii=False, indent=1))
+    save_list(pictures, folder / "straight" / "pictures.json")

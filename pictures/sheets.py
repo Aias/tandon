@@ -73,7 +73,7 @@ def arrange(cells):
 
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
-    pictures = [p for p in json.loads((folder / "pictures.json").read_text()) if "source" in p]
+    pictures = [p for p in json.loads((folder / "cut" / "pictures.json").read_text()) if "source" in p]
     with ProcessPoolExecutor(10) as pool:
         cells = list(pool.map(compare, [folder] * len(pictures), pictures))
     sheets = [[]]

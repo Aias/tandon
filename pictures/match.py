@@ -7,6 +7,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from page import save_list
+
 PPI = 110
 
 
@@ -51,4 +53,4 @@ if __name__ == "__main__":
             if agree >= 14:
                 picture["other"] = other
             print(picture["id"], agree, Path(other["scan"]).name if agree >= 14 else "not found")
-    (args.folder / "pictures.json").write_text(json.dumps(pictures, ensure_ascii=False, indent=1))
+    save_list(pictures, args.folder / "pictures.json")
