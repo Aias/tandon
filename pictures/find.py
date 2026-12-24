@@ -46,7 +46,9 @@ def text_lines(words):
 
 
 def below(box, lines, k):
-    """The lines under a picture, down to a wide gap or a full line of running text, which is taller than a caption."""
+    """The lines under a picture, down to a wide gap or a full line of running text, which is taller than a caption.
+
+    On a page without running text, such as a plate, every line under the picture belongs to it."""
     sizes = [(r["box"][2] - r["box"][0], r["box"][3] - r["box"][1]) for r in lines]
     full = .85 * max(sizes, default=(0, 0))[0]
     heights = [height for width, height in sizes if width > full]
@@ -55,7 +57,7 @@ def below(box, lines, k):
     for line in lines:
         x0, y0, x1, y1 = line["box"]
         if y0 > box[3] - 14 * k and box[0] - 60 * k < (x0 + x1) / 2 < box[2] + 60 * k:
-            if y0 - bottom > gap or (x1 - x0 > full and y1 - y0 > tall):
+            if tall < np.inf and (y0 - bottom > gap or (x1 - x0 > full and y1 - y0 > tall)):
                 break
             found.append(line)
             bottom, gap = y1, y1 - y0

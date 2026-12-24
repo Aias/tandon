@@ -9,7 +9,6 @@ from scipy import ndimage as nd
 
 from page import INK, SQUARE, flatten, label_sums, load, paint
 
-SHADES = 15
 WHITE = 222
 
 
@@ -190,7 +189,7 @@ def draw(gray, flat, rules, rect, mask, seen_by_model, picture, fix, k):
 
 
 def save(ink, path):
-    """Saves black ink on a transparent background, in sixteen steps."""
-    image = Image.fromarray(np.round(ink * SHADES).astype("uint8")).convert("P")
-    image.putpalette([0] * 48)
-    image.save(path, bits=4, optimize=True, transparency=bytes(a * 17 for a in range(16)))
+    """Saves black ink on a transparent background."""
+    image = Image.fromarray(np.round(ink * 255).astype("uint8")).convert("P")
+    image.putpalette([0] * 768)
+    image.save(path, optimize=True, transparency=bytes(range(256)))

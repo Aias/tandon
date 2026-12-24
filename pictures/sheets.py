@@ -1,7 +1,7 @@
 """Lays out the finished pictures for checking: sheets.py <folder>
 
 Each picture has the scan on the left, with the ink we left out in red and marks that may be missing in blue boxes,
-the other printing in the middle if there is one, and the finished picture on the right.
+the other printing in the middle if there is one, and the finished picture on the right with its caption in blue.
 """
 import json
 import sys
@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy import ndimage as nd
 
-from page import SQUARE, box_of, find_rules, flatten, grow, label_sums, load, paint, scale
+from page import SQUARE, box_of, find_rules, flatten, grow, label_sums, load, paint, scale, union
 
 WIDTH, HEIGHT, EACH, GAP = 1900, 2000, 12, 14
 
@@ -20,10 +20,15 @@ WIDTH, HEIGHT, EACH, GAP = 1900, 2000, 12, 14
 def compare(folder, picture):
     gray, k = load(picture["source"]["scan"]), scale(picture["source"]["ppi"])
     x0, y0, x1, y1 = rect = picture["source"]["rect"]
-    left, top, right, bottom = view = grow(rect, 60 * k, gray.size)
-    done = Image.open(folder / "cut" / f"{picture['id']}.png").convert("RGBA")
-    kept = np.zeros((bottom - top, right - left), bool)
-    kept[y0 - top:y1 - top, x0 - left:x1 - left] = np.asarray(done)[..., 3] > 0
+    layers = [("", rect, "black")]
+    if picture["captionRect"] and picture["source"]["scan"] == picture["scan"]:
+        layers.append(("-caption", picture["captionRect"], (0, 90, 255)))
+    left, top, right, bottom = view = grow(union([place for _, place, _ in layers]), 60 * k, gray.size)
+    finished = Image.new("RGB", (right - left, bottom - top), "white")
+    for name, place, ink in layers:
+        layer = Image.open(folder / "cut" / f"{picture['id']}{name}.png").convert("RGBA").getchannel("A")
+        finished.paste(ink, (place[0] - left, place[1] - top), layer)
+    kept = np.asarray(finished).min(-1) < 255
     page_ink = flatten(gray) < 150
     missing = page_ink[top:bottom, left:right] & ~nd.binary_dilation(kept, SQUARE)
     known = find_rules(page_ink, k)[top:bottom, left:right]
@@ -43,9 +48,7 @@ def compare(folder, picture):
         (a, b, c), (d, e, f) = other["matrix"]
         placed = load(other["scan"]).transform(scan.size, Image.AFFINE, (a, b, a * left + b * top + c, d, e, d * left + e * top + f), Image.BICUBIC, fillcolor=255)
         panels.append(ImageOps.autocontrast(placed, 1).convert("RGB"))
-    finished = Image.new("RGBA", scan.size, "white")
-    finished.alpha_composite(done, (x0 - left, y0 - top))
-    panels.append(finished.convert("RGB"))
+    panels.append(finished)
     z = min(.62, (WIDTH - 6 * len(panels)) / (scan.width * len(panels)), 1100 / scan.height)
     size = round(scan.width * z), round(scan.height * z)
     marks = picture["warnings"] + ["possible missing mark"] * bool(inside)
@@ -71,7 +74,7 @@ def arrange(cells):
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     pictures = [p for p in json.loads((folder / "pictures.json").read_text()) if "source" in p]
-    with ProcessPoolExecutor(6) as pool:
+    with ProcessPoolExecutor(10) as pool:
         cells = list(pool.map(compare, [folder] * len(pictures), pictures))
     sheets = [[]]
     for cell in cells:

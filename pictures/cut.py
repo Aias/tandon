@@ -176,7 +176,7 @@ def run(folder, asking):
                 model.ask_about(crops, folder / "model")
         asked = model.answers(folder / "model")
         everything = by_scan(pictures)
-        with ProcessPoolExecutor(6) as pool:
+        with ProcessPoolExecutor(10) as pool:
             jobs = [pool.submit(cut, folder, scan, page, everything[scan], asked) for scan, page in by_scan(todo).items()]
             results = [p for job in jobs for p in job.result()]
         done |= {p["id"]: p for p in results}
@@ -189,7 +189,7 @@ def run(folder, asking):
                 todo.append(dict(p, wider=grow(wider, 0, size)))
         if not todo:
             break
-    with ProcessPoolExecutor(6) as pool:
+    with ProcessPoolExecutor(10) as pool:
         jobs = [pool.submit(cut_captions, folder, scan, page) for scan, page in by_scan([p for p in originals if p["caption"]]).items()]
         places = {i: place for job in jobs for i, place in job.result().items()}
     for p in originals:
