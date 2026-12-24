@@ -26,7 +26,7 @@ In the English preface, Hart calls the illustrations "so accurate, so artistic, 
 
 The BnF also has a [copy on Gallica](https://gallica.bnf.fr/ark:/12148/bpt6k203883k), which we have not examined.
 
-We use the Smithsonian scan for the English text and captions, and the Wellcome 1866 scan for the credits and most of the pictures. We expect to use the Marine Biological Laboratory scan for the color plates.
+We use the Smithsonian scan for the English text, the captions, and the color plates, and the Wellcome 1866 scan for the credits and most of the black pictures.
 
 ## How the English pictures relate to the French ones
 
@@ -39,7 +39,7 @@ We matched the engraved detail of the English pages to both French editions with
 - The scan of the English edition has 277 pictures: the 18 plates and 259 woodcuts. The French title page counts 320 woodcuts, so about 60 are probably missing from the English edition.
 - One black plate, the animal moss (XV), has orange tentacles in the Smithsonian copy and is plain black in the French one. We do not know whether the English publisher printed the orange or someone painted it in later. Another English copy would tell.
 - The names were removed or cut over on the plates. In the sardine scene, plain water lines fill the place where Riou signed. [Names in the pictures](#names-in-the-pictures) describes this for the woodcuts too.
-- Two black plates show traces of French lettering in the Smithsonian copy. Under the title of plate X, "Development of a naked mollusc", you can read "…MENT D'UN MOLLUSQUE N…". Above the title of plate VI, "Development of corals", there are faint letters that fit "DU CORAIL". The plates were probably printed with their French titles first.
+- Three plates show traces of French lettering in the Smithsonian copy. Under the title of plate X, "Development of a naked mollusc", you can read "…MENT D'UN MOLLUSQUE N…". Above the title of plate VI, "Development of corals", there are faint letters that fit "DU CORAIL". Above the title of plate IX, "Animal moss", you can read "…NIMAUX MOUSSE" in pale yellow. The plates were probably printed with their French titles first.
 - In the key of plate X, some letters did not print, for example in "laid", "of", and "unrolled". The gaps are in the book, not in our picture.
 
 ## The plates of the 1866 edition
@@ -118,7 +118,7 @@ The French edition of 1866 prints the names of artists and engravers in 216 of t
 | Bertrand sc. | 1 | Image 302 |
 | M. F. D. and Sargent | 1 | Image 459. The plate credits Morel-Fatio and Sargent |
 
-The image number works as in the table of plates. The five plates with a black background (67, 77, 134, 167, 262) have their credits under the picture on the French page, and the table of plates lists them.
+The image number works as in the table of plates. The five plates with a black background (67, 77, 134, 167, 262) have their credits under the picture on the French page, and the table of plates lists them. The color plate of sea anemones (155) is signed "P. Lackerbauer" and "Lebrun" at the lower right in both books, faintly in the English one.
 
 Eleven English pictures still show a name clearly. For example, "PL" is on the sea anemones (147) and the sea-swallow (423), and "Mesnel" is on the sea gulls (412). Others show a few strokes of one.
 
@@ -134,9 +134,9 @@ In the versions without names, we use the English lines behind the name where th
 
 ## Which printing each picture comes from
 
-The two books print the same engravings, and we compared every pair. The French pages are usually sharper and darker, so 234 of the 272 pictures come from there. All but four of those are from the Wellcome scan. The other four (49, 130, 131, and 311) are from the Marine Biological Laboratory scan. The captions always come from the English scan.
+The two books print the same engravings, and we compared every pair. The French pages are usually sharper and darker, so 234 of the 272 black pictures come from there. All but four of those are from the Wellcome scan. The other four (49, 130, 131, and 311) are from the Marine Biological Laboratory scan. The captions always come from the English scan.
 
-The other 38 pictures come from the English scan:
+The other 38 black pictures come from the English scan:
 
 - In 23 of them the French page prints many thin lines faintly, mostly the seaweeds and hydroids between images 27 and 113.
 - The French page has a gray stain in 137, and it lacks a narrow strip at the right edge of 167.
@@ -145,6 +145,16 @@ The other 38 pictures come from the English scan:
 - The engraving itself is different in three. See below.
 
 A finished picture contains lines from only one scan, apart from small repairs. Where that page has a blot or a bare spot, the lines come from the other printing, or from beside the spot in plain ruled skies and seas. The answers list each repair.
+
+### The color plates
+
+All five come from the English scan (7, 45, 87, 155, and 204). Its resolution is the highest, and it does not show the brown spots of the Marine Biological Laboratory copy. The two books also used different inks, so a French copy would show colors that the English book does not have:
+
+- **Radiolaria (87).** The hourglass and the ball at the upper right are golden orange in the English book and yellow in both French copies.
+- **Sea anemones (155).** The two tall stalks are tan in the English book. In the French one they are red-brown along one side.
+- **Animal moss (204).** Only the English book has orange tentacles.
+
+The scans show a yellow page in the English book, a greenish one in the Wellcome copy, and a pinkish one in the Marine Biological Laboratory copy. We take that tint away, and [`pictures/`](pictures/README.md#color-plates) explains how.
 
 ### Changes to the drawings
 

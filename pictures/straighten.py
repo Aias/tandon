@@ -124,7 +124,7 @@ def straight_copies(images, matrix, quarters):
 
     Also returns the whole change as one matrix.
     """
-    height, width = images[0].shape
+    height, width = images[0].shape[:2]
     if matrix is None:
         moved, matrix = images, np.eye(3)
     else:
@@ -132,7 +132,8 @@ def straight_copies(images, matrix, quarters):
         matrix = shift(*-np.floor(places.min(0))) @ matrix
         width, height = size = tuple(np.ceil(np.ptp(places, 0)).astype(int) + 1)
         back = np.linalg.inv(matrix)
-        moved = [np.asarray(Image.fromarray(ink).transform(size, Image.PERSPECTIVE, (back / back[2, 2]).ravel()[:8], Image.BICUBIC)).clip(0, 1) for ink in images]
+        moved = [np.stack([Image.fromarray(layer).transform(size, Image.PERSPECTIVE, (back / back[2, 2]).ravel()[:8], Image.BICUBIC)
+                           for layer in np.moveaxis(np.atleast_3d(ink), 2, 0)], 2).clip(0, 1).reshape(height, width, *ink.shape[2:]) for ink in images]
     for _ in range(quarters % 4):
         matrix, height, width = np.array([[0, 1, 0], [-1, 0, width], [0, 0, 1]]) @ matrix, width, height
     moved = [np.rot90(ink, quarters) for ink in moved]
@@ -156,7 +157,7 @@ def straighten(folder, picture):
     tilt, quarters = tilt - 90 * quarters, quarters + picture["fix"].get("turn", 0) // 90
     names = [picture["id"]] + [picture["id"] + "-plain"] * bool(picture["lettering"])
     images, matrix = [read(folder, name) for name in names], None
-    corners, crooked = find_frame(images[-1], scale(source["ppi"]))
+    corners, crooked = find_frame(np.atleast_3d(images[-1]).max(2), scale(source["ppi"]))
     if corners is not None:
         matrix = to_rectangle(corners) if crooked >= LEVEL else None
         across = corners[1] - corners[0] + corners[2] - corners[3]
@@ -182,7 +183,10 @@ def straighten(folder, picture):
 
 
 def read(folder, name):
-    return np.asarray(Image.open(folder / "cut" / f"{name}.png").convert("RGBA").getchannel("A"), "float32") / 255
+    """Returns the ink that cut.py saved, in three layers if it is in color."""
+    image = Image.open(folder / "cut" / f"{name}.png")
+    layers = np.asarray(image.convert("RGBA"), "float32") / 255
+    return layers[..., 3:] * (1 - layers[..., :3]) if image.mode == "RGBA" else layers[..., 3]
 
 
 if __name__ == "__main__":

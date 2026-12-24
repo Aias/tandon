@@ -20,14 +20,15 @@ WIDTH, HEIGHT, EACH, GAP = 1900, 2000, 12, 14
 def compare(folder, picture):
     gray, k = load(picture["source"]["scan"]), scale(picture["source"]["ppi"])
     x0, y0, x1, y1 = rect = picture["source"]["rect"]
-    layers = [("", rect, "black")]
+    in_view = (lambda scan: Image.open(scan).convert("RGB")) if picture["color"] else load
+    layers = [("", rect)]
     if picture["captionRect"] and picture["source"]["scan"] == picture["scan"]:
-        layers.append(("-caption", picture["captionRect"], (0, 90, 255)))
-    left, top, right, bottom = view = grow(union([place for _, place, _ in layers]), 60 * k, gray.size)
+        layers.append(("-caption", picture["captionRect"]))
+    left, top, right, bottom = view = grow(union([place for _, place in layers]), 60 * k, gray.size)
     finished = Image.new("RGB", (right - left, bottom - top), "white")
-    for name, place, ink in layers:
-        layer = Image.open(folder / "cut" / f"{picture['id']}{name}.png").convert("RGBA").getchannel("A")
-        finished.paste(ink, (place[0] - left, place[1] - top), layer)
+    for name, place in layers:
+        layer = Image.open(folder / "cut" / f"{picture['id']}{name}.png").convert("RGBA")
+        finished.paste((0, 90, 255) if name else layer, (place[0] - left, place[1] - top, place[2] - left, place[3] - top), layer)
     kept = np.asarray(finished).min(-1) < 255
     page_ink = flatten(gray) < 150
     missing = page_ink[top:bottom, left:right] & ~nd.binary_dilation(kept, SQUARE)
@@ -38,7 +39,7 @@ def compare(folder, picture):
     mostly_known = label_sums(known & missing, labels, count) > .4 * label_sums(missing, labels, count)
     boxes = [box_of(s) for i, s in enumerate(nd.find_objects(labels), 1) if large[i] and not mostly_known[i]]
     inside = [b for b in boxes if b[2] > x0 - left and b[0] < x1 - left and b[3] > y0 - top and b[1] < y1 - top]
-    scan = np.asarray(gray.crop(view).convert("RGB")).copy()
+    scan = np.asarray(in_view(picture["source"]["scan"]).crop(view).convert("RGB")).copy()
     scan[missing] = 255, 40, 40
     scan = Image.fromarray(scan)
     for box in inside:
@@ -46,8 +47,8 @@ def compare(folder, picture):
     panels = [scan]
     if other := picture["source"].get("other"):
         (a, b, c), (d, e, f) = other["matrix"]
-        placed = load(other["scan"]).transform(scan.size, Image.AFFINE, (a, b, a * left + b * top + c, d, e, d * left + e * top + f), Image.BICUBIC, fillcolor=255)
-        panels.append(ImageOps.autocontrast(placed, 1).convert("RGB"))
+        placed = in_view(other["scan"]).transform(scan.size, Image.AFFINE, (a, b, a * left + b * top + c, d, e, d * left + e * top + f), Image.BICUBIC, fillcolor="white")
+        panels.append(ImageOps.autocontrast(placed, 1, preserve_tone=True).convert("RGB"))
     panels.append(finished)
     z = min(.62, (WIDTH - 6 * len(panels)) / (scan.width * len(panels)), 1100 / scan.height)
     size = round(scan.width * z), round(scan.height * z)

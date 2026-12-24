@@ -1,6 +1,6 @@
 # Cutting pictures out of page scans
 
-These scripts take scans of a printed book and save each woodcut or engraving as its own picture, black on a transparent background. We wrote the first version for [Noah](https://github.com/Aias/noah), our edition of Webster's 1913 dictionary. This version is meant for any book with black ink on light paper. We have tried it on pages of Webster's dictionary and on all of _The World of the Sea_.
+These scripts take scans of a printed book and save each woodcut or engraving as its own picture on a transparent background. We wrote the first version for [Noah](https://github.com/Aias/noah), our edition of Webster's 1913 dictionary. This version is meant for any book printed on light paper, in black or in color. We have tried it on pages of Webster's dictionary and on all of _The World of the Sea_.
 
 ![A page, the box we find on it, and the finished picture](example.png)
 
@@ -12,7 +12,7 @@ Every line in a finished picture comes from a scan. Two AI models help us decide
 2. **`match.py` finds the same pictures in another printing**, if we have scans of one. The two copies can then check each other: a small mark on both pages belongs to the engraving, and a mark on only one of them is probably dirt. If the other printing is the better one, we can take the picture from it.
 3. **`cut.py` cuts the pictures out.** It evens out the color of the paper, makes the darkest ink on the page black and the paper clear, and removes specks. Where a sky or sea is ruled so finely that the scan can barely separate the lines, making the paper clear leaves stripes, and it evens those out. The printed caption is cut out as a second picture, so we can show it, hide it, or set a translation in its place. By default it cuts everything in the box except the printed words. With `--ask` it first sends the pictures to Google's image model, Nano Banana 3, to find out which marks inside the box belong to the drawing.
 4. **`sheets.py` lays out check sheets.** Each one shows the scan beside the finished picture, with the ink we left out in red and the caption in blue.
-5. **A person or a model checks every sheet**, following [`CHECK.md`](CHECK.md), and writes down corrections. We run `cut.py` again to apply them. If the answers list signatures or key letters for a picture, `cut.py` then also saves a version without them. The lines behind a name come from the other printing, if the name is missing there. Otherwise they are copied from beside the name, from the spot whose lines fit best. A name on empty paper is just left out.
+5. **A person or a model checks every sheet**, following [`CHECK.md`](CHECK.md), and writes down corrections. We run `cut.py` again to apply them. If the answers list signatures or key letters for a picture, `cut.py` then also saves a version without them. The lines behind a name come from the other printing, if the name is missing there. Otherwise they are copied from beside the name, from the spot whose lines fit best. A name on empty paper is just left out. On a color plate, we give the strokes of a name or number the color around them.
 6. **`straighten.py` straightens the pictures.** A page photographed at an angle, or not lying flat, gives a crooked picture. If all four sides of a picture are straight, we map its corners to a rectangle. Otherwise we turn it by the average tilt of the lines of text above and below it, which we measure from the tops and bottoms of the letters. Tilts under 0.3° stay as they are. A caption is turned until its own letters are level. This moves the ink of the scan and adds nothing to it. The method follows [Papero's engine](https://github.com/joshpuckett/papero-engine).
 
 ## When to use Nano Banana 3
@@ -51,4 +51,8 @@ Everything goes into the folder you give, here `work/sea`. Git tracks only `pict
 
 ## Color plates
 
-We list color plates in `pictures.json` with `"color": true` and do not cut them, because the result would be black.
+`pictures.json` lists color plates with `"color": true`. Old paper is yellow, and it makes the inks on it look yellower too. For each dot of the scan, `cut.py` divides the red, the green, and the blue by the color of the paper around the picture. What is left is the color of the ink. The empty paper becomes transparent, and a plate shown on white looks as if it were printed on white paper.
+
+We do not adjust any other color. To test this, we compared three scans of the same five plates, one from an English copy and two from French copies. Without the paper, the English scan and the Marine Biological Laboratory scan are closer in color on all five plates. The Wellcome scan is closer to the English one on two plates and further from it on three, so its colors probably differ in more than the paper.
+
+Two scans of a color plate can still differ, because the inks do. `cut.py` can take a color plate from another printing like any other picture, so compare the colors first.
