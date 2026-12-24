@@ -111,6 +111,24 @@ We could not read the white script on the albatross (413, perhaps starting with 
 
 The French printing has signatures that are missing from the English one. Neptune's glove, _Anatifera lævis_, and the star-fish have "PL" at the lower left and "F. L." at the lower right. The elegant cuttle-fish has "F. L." at the lower right. Artists usually signed at the left and engravers at the right, so "F. L." is probably an engraver.
 
+## Pictures that stand differently in the two books
+
+We show each picture the way a reader would look at it. The answers in `work/en/` record how each book prints it, as `printed`, so that a site could also show the pictures as they stand on the page. We compared the English pages with the 1866 French ones.
+
+| Picture | In the English book | In the French book | Image |
+| --- | --- | --- | --- |
+| Radiolaria polyzoa | As we show it | A quarter turn to the left | 89 |
+| Sponge upon a sea-weed | As we show it | Leans 14° to the right | 93 |
+| A polype of the Antipathes | As we show it | Leans 8° to the left | 114 |
+| The larva of the echinoderm | As we show it | Upside down | 188 |
+| Oysters upon a tile | As we show it | About a quarter turn to the right | 238 |
+| The spiny albione | Upside down | As we show it, with "PL" and "F. L." upright beside it | 311 |
+| The larva of a common crab | As we show it | Leans 8° to the right | 341 |
+
+Only the spiny albione has a signature that shows which way is up. For the others we follow the English book.
+
+Eight plates are printed sideways in both books because they are wider than the page: VII, XI, and XIII to XVIII in the English numbering. A reader turns the book to the right to look at them.
+
 ## Where the working files are
 
 The scripts that cut out the pictures are in [`pictures/`](pictures/README.md). The scripts we used for Noah are in the history of this repository, in the folder `noah-pictures/` of commit `dbe15c5`.

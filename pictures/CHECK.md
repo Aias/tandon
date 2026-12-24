@@ -24,6 +24,7 @@ Write `answers-<your name>.jsonl` in the same folder, with one line for each pic
 
 - `verdict` is `ok`, `fix`, or `drop`. Use `drop` for something that is not a picture, and say why in `problem`.
 - `caption` is only needed if you correct it. Copy the lines from `pictures.json` and correct them: `[{"text": "PINNA NOBILIS.", "box": [891, 2210, 1160, 2243]}]`. If the caption is still in the picture, this also takes it out. The boxes together have to cover every printed word of the caption, and the lines go in reading order. Write `[]` if none is printed.
+- `printed` is only needed if a picture does not stand upright on the page, or stands differently in two editions. For each edition, write how far the printed picture is turned from the way we show it, in degrees clockwise: `{"en": 180, "fr": 0}` is upside down in the English book. We show a picture the way a reader would hold the book to look at it.
 - `note` is for anything else.
 
 `fix` tells `cut.py` what to change. A box is left, top, right, bottom, in dots of the scan.
@@ -34,6 +35,7 @@ Write `answers-<your name>.jsonl` in the same folder, with one line for each pic
 | `"erase": [box, …]` | clear everything in the boxes, in the picture and in its caption |
 | `"specks": [box, …]` | remove the marks that lie wholly inside the boxes, and leave lines that run through them |
 | `"rect": box` | cut a different part of the page |
+| `"turn": 180` | turn the finished picture counterclockwise by 90, 180, or 270 degrees, when the page is upright and the picture is not |
 | `"other": true` | take the picture from the other printing, when that one is clearly better |
 
 At the end, check that every id on your sheets has an answer.
