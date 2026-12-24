@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 
 INK = 165
@@ -90,8 +90,19 @@ def overlap(a, b):
     return max(width, 0) * max(height, 0) / max(1, (a[2] - a[0]) * (a[3] - a[1]))
 
 
-def paint(mask, boxes, value, origin=(0, 0), by=0):
-    for x0, y0, x1, y1 in boxes:
+def has_corners(place):
+    """Tells whether a place is a list of corners rather than a box."""
+    return isinstance(place[0], list)
+
+
+def paint(mask, places, value, origin=(0, 0), by=0):
+    for place in places:
+        if has_corners(place):
+            area = Image.new("L", mask.shape[::-1])
+            ImageDraw.Draw(area).polygon([(x - origin[0], y - origin[1]) for x, y in place], fill=1)
+            mask[np.asarray(area) > 0] = value
+            continue
+        x0, y0, x1, y1 = place
         mask[max(0, y0 - origin[1] - by):max(0, y1 - origin[1] + by), max(0, x0 - origin[0] - by):max(0, x1 - origin[0] + by)] = value
 
 

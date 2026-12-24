@@ -143,12 +143,24 @@ def straight_copies(images, matrix, quarters):
 
 def straighten(folder, picture):
     """Straightens a picture and its caption, and records the matrix that takes the scan to each finished picture."""
-    source, k = picture["source"], scale(picture["ppi"])
+    k = scale(picture["ppi"])
     page, middle = flatten(load(picture["scan"])) < INK, (picture["rect"][1] + picture["rect"][3]) / 2
     lines = sorted(rows(picture["text"]), key=lambda line: abs(line[0][1] - middle))
     above = text_tilt(page, [line for line in lines if line[0][3] < middle][:NEAREST], k)
     below = text_tilt(page, [line for line in lines if line[0][3] >= middle][:NEAREST], k)
-    tilts = [t for t in (above, below) if t is not None]
+    if "source" in picture:
+        straighten_drawing(folder, picture, [tilt for tilt in (above, below) if tilt is not None])
+    if picture["captionRect"]:
+        tilt = text_tilt(page, rows([line["box"] for line in picture["caption"]]), k, sure=.15)
+        tilt = (below or 0) if tilt is None else tilt
+        (image,), matrix = straight_copies([read(folder, picture["id"] + "-caption")], turn(tilt) if abs(tilt) >= CAPTION_LEVEL else None, 0)
+        picture["captionMatrix"] = (matrix @ shift(-picture["captionRect"][0], -picture["captionRect"][1])).round(8).tolist()
+        save(image, folder / "straight" / f"{picture['id']}-caption.png")
+    return picture
+
+
+def straighten_drawing(folder, picture, tilts):
+    source = picture["source"]
     tilt = float(np.mean(tilts)) if tilts else 0
     if source["scan"] != picture["scan"]:
         (a, _, _), (d, _, _) = source["other"]["matrix"]
@@ -170,16 +182,8 @@ def straighten(folder, picture):
     for piece in picture["lettering"]:
         piece["finished"] = move(piece["corners"], matrix).round(1).tolist()
     picture["matrix"] = matrix.round(8).tolist()
-    if picture["caption"]:
-        caption = text_tilt(page, rows([line["box"] for line in picture["caption"]]), k, sure=.15)
-        caption = (below or 0) if caption is None else caption
-        level = turn(caption) if abs(caption) >= CAPTION_LEVEL else None
-        (image,), matrix = straight_copies([read(folder, picture["id"] + "-caption")], level, 0)
-        picture["captionMatrix"] = (matrix @ shift(-picture["captionRect"][0], -picture["captionRect"][1])).round(8).tolist()
-        names, images = [*names, picture["id"] + "-caption"], [*images, image]
     for name, ink in zip(names, images):
         save(ink, folder / "straight" / f"{name}.png")
-    return picture
 
 
 def read(folder, name):
@@ -193,10 +197,9 @@ if __name__ == "__main__":
     folder = Path(sys.argv[1])
     (folder / "straight").mkdir(exist_ok=True)
     pictures = json.loads((folder / "cut" / "pictures.json").read_text())
-    finished = [p for p in pictures if "source" in p]
     with ProcessPoolExecutor(10) as pool:
-        results = {p["id"]: p for p in pool.map(straighten, [folder] * len(finished), finished)}
-    for picture in results.values():
-        if picture["warnings"]:
+        pictures = list(pool.map(straighten, [folder] * len(pictures), pictures))
+    for picture in pictures:
+        if picture.get("warnings"):
             print(picture["id"], ", ".join(picture["warnings"]))
-    save_list([results.get(p["id"], p) for p in pictures], folder / "straight" / "pictures.json")
+    save_list(pictures, folder / "straight" / "pictures.json")

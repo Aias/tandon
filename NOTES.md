@@ -36,7 +36,7 @@ We matched the engraved detail of the English pages to both French editions with
 - The two woodcuts we enlarged, Neptune's glove and the shrimping scene, agree line for line. Both books must have printed from the same blocks, or from metal copies of them.
 - Two English pictures follow the 1865 version instead: the musical coral (page 100) and the stakes with mussels (page 213).
 - The English edition kept all 14 black plates and only 4 of the 22 color plates.
-- The scan of the English edition has 277 pictures: the 18 plates and 259 woodcuts. The French title page counts 320 woodcuts, so about 60 are probably missing from the English edition.
+- The scan of the English edition has 277 pictures: the 18 plates and 259 woodcuts. [What the English edition leaves out](#what-the-english-edition-leaves-out) lists the French pictures that are not among them.
 - One black plate, the animal moss (XV), has orange tentacles in the Smithsonian copy and is plain black in the French one. We do not know whether the English publisher printed the orange or someone painted it in later. Another English copy would tell.
 - The names were removed or cut over on the plates. In the sardine scene, plain water lines fill the place where Riou signed. [Names in the pictures](#names-in-the-pictures) describes this for the woodcuts too.
 - Three plates show traces of French lettering in the Smithsonian copy. Under the title of plate X, "Development of a naked mollusc", you can read "…MENT D'UN MOLLUSQUE N…". Above the title of plate VI, "Development of corals", there are faint letters that fit "DU CORAIL". Above the title of plate IX, "Animal moss", you can read "…NIMAUX MOUSSE" in pale yellow. The plates were probably printed with their French titles first.
@@ -85,7 +85,45 @@ The credits are from the Wellcome scan. "After" gives the source that the plate 
 | XXXIV | Morses | Lackerbauer, after Biard | C. Pierre and Picart | Left out |
 | XXXV | Ours blancs | Lackerbauer | C. Pierre and Picart | Left out |
 
-The French preface thanks the painters Gudin and Biard for letting the book copy their paintings of the calm sea, the rough sea, and the walrus hunt. Plate XXXIV credits Biard, so plates I and II are probably after Gudin.
+The French preface thanks the painters Gudin and Biard for letting the book copy their paintings of the calm sea, the rough sea, and the walrus hunt. Their names are also in the captions of plates I, II, and XXXIV.
+
+Plate XIX has the number XVIII printed above it, in both French copies.
+
+## What the English edition leaves out
+
+We compared every picture of the French edition of 1866 with the English book. The numbers in this section are image numbers in the Wellcome scan, so 605 is `https://archive.org/details/b28127547/page/n605`.
+
+- **18 color plates.** The table above lists them.
+- **2 woodcuts.** One shows two men in a rowing boat who pull in a tuna (605). The other is the last picture in the book, a cliff by the sea without a title (764).
+- **4 ornaments.** The French book has them at the top and the bottom of most chapters, and the English book does not print any. A long band of vines and flowers appears 56 times, a cluster of ribbed leaves 42 times, a scroll of thin pen lines 12 times, and a small row of flowers once. We compared all of the prints and cut out the best one of each. In `work/fr/pictures.json`, `pages` lists the scans where each one appears.
+
+For four subjects the English book has a different engraving than the French one, so we cut out both:
+
+| Subject | French book, 1866 | English book |
+| --- | --- | --- |
+| Radiolaria polyzoa | 122 | 89 |
+| Musical coral | 168 | 123 |
+| Bundles of twigs that collect young oysters | 336 | 236 |
+| Wickerwork panel with mussels | 349 | 244 |
+
+The French book prints the engraving of the common janthina twice (380 and 399), and the English book prints it once (264).
+
+Without the ornaments, we count 262 woodcuts in the French book. Its title page says 320, and we do not know how the publisher counted them. We also checked our list against the pictures in Project Gutenberg's [transcription of the French book](https://www.gutenberg.org/ebooks/69872), and all of them are in it.
+
+### Where the French captions come from
+
+We started from the Project Gutenberg transcription for the woodcuts and read the plates ourselves. Then we compared every caption with the page. We copy what is printed, also where it looks wrong:
+
+- Printers' errors, such as "Erhenberg" for Ehrenberg, "Toisième mue" for "Troisième mue", and "Fucus vesiculoous".
+- Fractions beside a title give the scale. "(1/5)" is a fifth of the natural size, and "(550/1)" is enlarged 550 times. The transcription has 330 or 350 where we read 550.
+
+### The French color plates
+
+The 18 plates come from the Marine Biological Laboratory scan. The Wellcome scan has lost most of the blue in them and is less sharp. The laboratory's copy has brown spots, so we cleaned the paper around the figures on six plates.
+
+The Internet Archive cropped some pages too tightly and cut off part of a plate or its caption. For those we use the [uncropped photographs](#where-the-working-files-are).
+
+The numbers beside the figures refer to the caption. On plate III, the numbers 1 and 5 are missing in both copies.
 
 ## Names in the pictures
 
@@ -119,6 +157,8 @@ The French edition of 1866 prints the names of artists and engravers in 216 of t
 | M. F. D. and Sargent | 1 | Image 459. The plate credits Morel-Fatio and Sargent |
 
 The image number works as in the table of plates. The five plates with a black background (67, 77, 134, 167, 262) have their credits under the picture on the French page, and the table of plates lists them. The color plate of sea anemones (155) is signed "P. Lackerbauer" and "Lebrun" at the lower right in both books, faintly in the English one.
+
+The table does not include the pictures that only the French book has. Two of those woodcuts are signed by Lackerbauer: the tuna fishers (605 in the Wellcome scan), with the engraver Guillaume, and the cliff (764), with the engraver L. Chapon. The bundles of twigs (336) are signed "PR", perhaps the P. Richner of image 128. Lackerbauer also signed inside plates XIV, XXXIV, and XXXV, and Lebrun inside plate XIV.
 
 Eleven English pictures still show a name clearly. For example, "PL" is on the sea anemones (147) and the sea-swallow (423), and "Mesnel" is on the sea gulls (412). Others show a few strokes of one.
 
@@ -192,12 +232,15 @@ Eight plates are printed sideways in both books because they are wider than the 
 
 The scripts that cut out the pictures are in [`pictures/`](pictures/README.md). The scripts we used for Noah are in the history of this repository, in the folder `noah-pictures/` of commit `dbe15c5`.
 
-The positions, captions, and descriptions of the English pictures are in `work/en/`. The scripts expect the pages of three scans in `work/scans/original/`:
+The positions, captions, and descriptions of the English pictures are in `work/en/`, and those of the French ones are in `work/fr/`. The scripts expect these scans in `work/scans/original/`:
 
 | Scan | Folder |
 | --- | --- |
 | Smithsonian, [`worldofsea00moqu_jp2.zip`](https://archive.org/download/worldofsea00moqu/worldofsea00moqu_jp2.zip) | `en/` |
 | Wellcome 1866, [`b28127547_jp2.zip`](https://archive.org/download/b28127547/b28127547_jp2.zip) | `fr-wellcome/` |
 | Marine Biological Laboratory, [`lemondedelamer00fr_jp2.zip`](https://archive.org/download/lemondedelamer00fr/lemondedelamer00fr_jp2.zip) | `fr-mbl/` |
+| Uncropped photographs from both French copies: Wellcome 0025, 0198, 0313, 0435, 0483, and 0543, and Marine Biological Laboratory 0371 and 0395 | `fr-uncropped/` |
+
+The address of an uncropped photograph is `https://archive.org/download/<id>/<id>_orig_jp2.tar/<id>_orig_jp2%2F<id>_orig_NNNN.jp2`, where `<id>` is `b28127547` or `lemondedelamer00fr`.
 
 The page matching and the side-by-side comparisons from our research exist only in a local checkout of Noah, in `.context/illustration-history/world-of-the-sea/`, because Git ignores that folder. All of it can be made again from the scans above.
