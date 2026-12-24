@@ -1,0 +1,93 @@
+# Research notes
+
+## Editions
+
+| Edition | Pictures, according to the title page |
+| --- | --- |
+| _Le monde de la mer_, Paris: Hachette, 1865 | 21 plates in color and 200 woodcuts, all credited to P. Lackerbauer |
+| _Le monde de la mer_, second edition, Paris: Hachette, 1866 | 22 plates in color, 14 plates in black, and 320 woodcuts |
+| _The World of the Sea_, London: Cassell, Petter and Galpin, 1869 | No count. The scan has 18 plates |
+
+Booksellers also list English copies dated 1870 and 1882. We have not compared those.
+
+Olivier Frédol signed the preface to the second edition. It says that a long stay at the laboratories in Concarneau, Brittany, made it possible to add more drawings from life.
+
+In the English preface, Hart calls the illustrations "so accurate, so artistic, so admirably executed". We found no mention of an artist in the text of the English scan.
+
+## Scans
+
+| Scan | Edition | Resolution | Notes |
+| --- | --- | --- | --- |
+| [Smithsonian Libraries](https://archive.org/details/worldofsea00moqu) | English, 1869 | 400 ppi | Complete as far as we can tell. Listed as not in copyright |
+| [Wellcome Library](https://archive.org/details/b28127547) | French, 1866 | 350 ppi | All 36 plates. The color is greenish, and the page edge cuts off the bottom of the coral plate's caption. The original photographs can be downloaded too. Public Domain Mark |
+| [Marine Biological Laboratory](https://archive.org/details/lemondedelamer00fr) | French, 1866 | 300 ppi | All 36 plates, with the most natural color and some brown spots. No rights statement |
+| [Royal College of Physicians of Edinburgh](https://archive.org/details/b21921155) | French, 1866 | 350 ppi | Very yellow. Two blank pages where plate IV should be. Public Domain Mark |
+| [Wellcome Library](https://archive.org/details/b2812148x) | French, 1865 | 350 ppi | Public Domain Mark |
+
+The BnF also has a [copy on Gallica](https://gallica.bnf.fr/ark:/12148/bpt6k203883k), which we have not examined.
+
+We expect to use the Smithsonian scan for the English text and woodcuts, the Wellcome 1866 scan for the credits, and the Marine Biological Laboratory scan for the color plates.
+
+## How the English pictures relate to the French ones
+
+We matched the engraved detail of the English pages to both French editions with software, then compared the rest by eye.
+
+- Every English picture we checked has a French original, nearly always in the 1866 edition. The software matched 194 pages, and we matched about 28 more from small page images.
+- The two woodcuts we enlarged, Neptune's glove and the shrimping scene, agree line for line. Both books must have printed from the same blocks, or from metal copies of them.
+- Two English pictures follow the 1865 version instead: the musical coral (page 100) and the stakes with mussels (page 213).
+- The English edition kept all 14 black plates and only 4 of the 22 color plates.
+- The signatures were removed from the pictures as well as the captions. In the sardine scene, plain water lines fill the place where Riou signed. We have enlarged only a few pictures, so there may be other changes.
+
+## The plates of the 1866 edition
+
+The credits are from the Wellcome scan. "After" gives the source that the plate itself names. The last column is the image number in the Smithsonian scan, so image 45 is `https://archive.org/details/worldofsea00moqu/page/n45`.
+
+| Plate | French title | Artist | Engraver or printer | English scan |
+| --- | --- | --- | --- | --- |
+| I | Mer calme | Lackerbauer | Desjardins and Picart | Left out |
+| II | Brisants | Lackerbauer | Desjardins and Picart | Left out |
+| III | Flore de la mer | Lackerbauer | Picart | Left out |
+| IV | Algues marines | Riocreux | Picart | 45, color |
+| V | Développement des algues | Riocreux, after Thuret | Rapine | 67 |
+| V bis | Développement d'un infusoire | Lackerbauer, after Gerbe | Lebrun | 77 |
+| VI | Radiolaires | After Haeckel | Lebrun | 87, color |
+| VII | Anthozoanthe parasite | Lackerbauer, after Deshayes | Lebrun | Left out |
+| VIII | Corail | Lackerbauer, after Lacaze-Duthiers | Digeon | 7, color, as the frontispiece |
+| IX | Développement du corail | Mesnel, after Lacaze-Duthiers | Rapine | 134 |
+| X | Anémones de mer | Lackerbauer | Lebrun | 155, color |
+| XI | Développement de la méduse | Mesnel, after Sars and Ehrenberg | Rapine | 167 |
+| XII | Galéolaire orangée | Lackerbauer, after C. Vogt | Color lithograph, printed by Becquet | Left out |
+| XIII | Apolémie contournée (frontispiece) | Lackerbauer, after C. Vogt | Color lithograph, printed by Becquet | Left out |
+| XIV | Synapte de Duvernoy | Lackerbauer | Lebrun | Left out |
+| XV | Animaux-mousse | Mesnel, after Olivier Frédol | Not found | 204 |
+| XVI | Lima tenera | Lackerbauer, after Deshayes | Lebrun | Left out |
+| XVII | Mollusques nus | Lackerbauer, after Deshayes | Pierre | Left out |
+| XVIII | Développement d'un mollusque | Lackerbauer, after Olivier Frédol | Rapine | 262 |
+| XIX | Mollusques nus | Lackerbauer, after de Quatrefages | Pierre | Left out |
+| XX | Céphalopodes | Mesnel, after sketches by Olivier Frédol | Not found | 283 |
+| XXI | Annélides | Lackerbauer, after de Quatrefages | Picart | Left out |
+| XXII | Sabelle unispirale | Lackerbauer, from life at Concarneau | Bertrand | 302 |
+| XXIII | Crustacés | Lackerbauer | Digeon | Left out |
+| XXIV | Pêche à la chevrette | Riou, after a photograph by L. Hautefeuille | Hildibrand | 348 |
+| XXV | Combats de bernards l'ermite | Mesnel, from life at Concarneau | Not found | 352 |
+| XXVI | Poissons volants | Lackerbauer | Lebrun and Desjardins | Left out |
+| XXVII | Développement d'un poisson | Lackerbauer, after Gerbe | Color lithograph, printed by Becquet | Left out |
+| XXVIII | Pêche de nuit | Riou, after L. Hautefeuille | J. Gauchard | 362 |
+| XXIX | Pêche à la sardine | Riou, after a photograph by L. Hautefeuille | Hildibrand | 390 |
+| XXX | Goélands argentés | Lackerbauer | Lebrun and Desjardins | Left out |
+| XXXI | Développement d'un oiseau | Mesnel | Color lithograph by Mesnel, printed by Becquet | Left out |
+| XXXII | Pêche à la baleine | Morel-Fatio, after unpublished documents | Sargent | 459 |
+| XXXIII | Otaries sur la plage | Bocourt, after Milne-Edwards | J. Gauchard | 477 |
+| XXXIV | Morses | Lackerbauer, after Biard | C. Pierre and Picart | Left out |
+| XXXV | Ours blancs | Lackerbauer | C. Pierre and Picart | Left out |
+
+The French preface thanks the painters Gudin and Biard for letting the book copy their paintings of the calm sea, the rough sea, and the walrus hunt. Plate XXXIV credits Biard, so plates I and II are probably after Gudin.
+
+Some woodcuts in the text are signed too. Neptune's glove has the initials "PL.", probably for Pierre Lackerbauer, and "F.L.", which we have not identified.
+
+## Where the working files are
+
+These folders exist only in a local checkout of Noah, because Git ignores them:
+
+- `.context/illustration-history/world-of-the-sea/` has the downloaded scans, the page matching, and the side-by-side comparisons. All of it can be made again from the scans above.
+- `.context/dictionary-audit/pictures-pilot/` has the scripts that cut out Noah's pictures. They are not in any repository, so copy them here before reusing them.

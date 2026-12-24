@@ -1,0 +1,43 @@
+# Tandon
+
+Tandon is a plan for a digital edition of _The World of the Sea_ (London: Cassell, Petter and Galpin, 1869). The Rev. H. Martyn Hart translated and enlarged it from _Le monde de la mer_, a popular natural history of the ocean by the French naturalist Alfred Moquin-Tandon.
+
+Nothing has been transcribed yet. [`NOTES.md`](NOTES.md) has the research so far: the editions, the scans, and who made the pictures.
+
+## The book
+
+Moquin-Tandon (1804–1863) died when the book was almost finished. The family published it in Paris in 1865 under the pen name Alfred Frédol, and a larger second edition followed in 1866. The English edition reprints pictures from the French ones, but it leaves out 18 of the 36 full-page plates and removes the artists' signatures and credits.
+
+## Aims
+
+- Publish the full English text, checked against the printed page.
+- Show every picture in its place, as close to the print as the scans allow.
+- Credit the artists and engravers again, using the French edition.
+- Add the plates that the English edition leaves out, marked as additions.
+- Record the scan and page behind every passage and picture.
+
+## Relation to Noah
+
+[Noah](https://github.com/Aias/noah) is our digitization of Webster's 1913 dictionary, with about 3,600 of its engravings. This project grew out of the research into those pictures, and it can reuse much of the method.
+
+**What we can reuse**
+
+- **Reading the text.** Two models transcribe each page without seeing each other's work, a script compares them, and we settle each difference on the page.
+- **Cutting out the woodcuts.** An image model marks which parts of the page belong to the drawing, and we keep only the dots of the scan. Nothing is redrawn.
+- **Telling dirt from ink.** A mark that appears in two printings belongs to the block, and a mark in only one of them is dirt. Here the English and French editions can check each other.
+- **Records.** Noah lists the printing, page, and position of every picture in [`dictionary-pictures.jsonl`](https://github.com/Aias/noah/blob/main/reports/dictionary-pictures.jsonl).
+
+**What is different here**
+
+- The book is continuous prose in chapters, so it needs a reading layout instead of a lookup page.
+- Noah started from text that volunteers had typed. We have not looked for a typed copy of this book, so we may have to start from the scans.
+- Some plates are in color. Noah's pictures are black ink on a transparent background, which will not work for them.
+- Most plates have a named artist and engraver, so credits can be part of the data from the start.
+
+## Open questions
+
+- Which copy should the woodcuts come from? A new scan of a printed English copy at 600 dots per inch or more could show finer detail than any scan online.
+- How should we clean the color plates without changing their colors?
+- Should a signature that the English edition removed be shown in the picture, or only in the credit beside it?
+- Which woodcuts does the English edition leave out? We have compared the plates one by one, but not the woodcuts.
+- Which license should we use? Noah puts its pictures under CC0 and its code under the GPL.
