@@ -1,0 +1,51 @@
+# Cutting pictures out of page scans
+
+These scripts take scans of a printed book and save each woodcut or engraving as its own picture, black on a transparent background. We wrote the first version for [Noah](https://github.com/Aias/noah), our edition of Webster's 1913 dictionary. This version is meant for any book with black ink on light paper. We have tried it on pages of Webster's dictionary and on all of _The World of the Sea_.
+
+![A page, the box we find on it, and the finished picture](example.png)
+
+Every line in a finished picture comes from the scan. Two AI models help us decide where to cut, and neither one draws anything that we publish.
+
+## The steps
+
+1. **`find.py` finds the pictures.** It sends a small copy of each page to Jev, a model from TypeSafe that answers narrow questions. Jev says whether the page has no picture, one, or several, whether it is in color, whether it stands upright, and roughly where the picture is. If the page is sideways, we save a turned copy and use that from here on. We then read the words on the page with the text recognition in macOS, take them away, and look at the ink that is left. Drawings above one caption become one picture. The exact edges come from the ink, because Jev rounds its boxes to a hundredth of the page.
+2. **`match.py` finds the same pictures in another printing**, if we have scans of one. The two copies can then check each other: a small mark on both pages belongs to the engraving, and a mark on only one of them is probably dirt.
+3. **`cut.py` cuts the pictures out.** It evens out the color of the paper, makes the darkest ink on the page black and the paper clear, and removes specks. By default it cuts everything in the box except the printed words. With `--ask` it first sends the pictures to Google's image model, Nano Banana 3, to find out which marks inside the box belong to the drawing.
+4. **`sheets.py` lays out check sheets.** Each one shows the scan beside the finished picture, with the ink we left out in red.
+5. **A person or a model checks every sheet**, following [`CHECK.md`](CHECK.md), and writes down corrections. We run `cut.py` again to apply them.
+
+## When to use Nano Banana 3
+
+_The World of the Sea_ leaves white space around its pictures, and there the box is enough. Webster's pages are crowded, with words, column rules, and other pictures only a few dots away. That is where `--ask` helps.
+
+We send Nano Banana 3 a sheet with up to 12 pictures and ask for the same drawings without the page around them. It returns a redrawn copy. `align.py` lines that copy up with the scan, and we use it as a stencil: where the copy has a line, we take the ink of the scan. If the copy does not match the scan, we ignore it, cut the box, and add a warning.
+
+## Running them
+
+You need a Mac, [`uv`](https://docs.astral.sh/uv/), and Apple's command line tools. `find.py` reads a TypeSafe key from `TYPESAFE_API_KEY`, and `cut.py --ask` reads a Gemini key from `GEMINI_API_KEY`.
+
+```sh
+uv run pictures/find.py work/sea --ppi 400 scans/english/*.jp2
+uv run pictures/match.py work/sea --ppi 300 scans/french/*.jpg
+uv run pictures/cut.py work/sea
+uv run pictures/sheets.py work/sea
+```
+
+`--ppi` is the resolution of the scans in dots per inch. Use the original page images. The PDF of the same scan on the Internet Archive has lost the finest lines.
+
+Jev costs about 5 cents for 500 pages. Nano Banana 3 costs about 5 cents for each sheet.
+
+## The files they write
+
+Everything goes into the folder you give, here `work/sea`:
+
+- `pictures.json` lists the pictures with their scan, position (`rect`, in dots: left, top, right, bottom), caption, and warnings. `source` records the scan and position that the finished picture came from.
+- `upright/` has the turned copies of sideways pages. Their pictures have `turned` in `pictures.json`, with the original scan and the turn in degrees, counterclockwise.
+- `cut/` has the finished pictures.
+- `check-01.png` and so on are the check sheets.
+- `model/` has the sheets we sent to Nano Banana 3 and its answers. `cut.py` uses saved answers again instead of paying twice.
+- `answers-<name>.jsonl` has the corrections from each checker.
+
+## Color plates
+
+We list color plates in `pictures.json` with `"color": true` and do not cut them, because the result would be black.

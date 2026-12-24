@@ -1,0 +1,39 @@
+# Checking the pictures
+
+A script cut these pictures out of the scans, and nobody has looked at them yet. Look at every picture on your sheets and write one answer for each.
+
+A sheet (`check-NN.png`) shows the scan on the left and the finished picture on the right. If we have a second printing, it is in the middle. On the scan, everything we left out is red, and a blue box marks something that may belong to the drawing. An exclamation mark after the id starts a warning. A picture without a warning can still be wrong.
+
+`pictures.json` has the caption and position of each picture. When a detail is too small on the sheet, enlarge that part of the scan.
+
+## Questions for every picture
+
+1. **Is it whole and clean?** Look for missing tips, thin lines, rows of dots, key letters, distant birds, and pale shading. Then look for things that do not belong: words of the page, a line between columns, part of another picture, dirt. If another printing shows the same mark in the same place, it belongs to the engraving.
+2. **Is the caption right?** Compare it with the page letter by letter. Neighbors sometimes swap captions. Write an empty caption if none is printed.
+3. **What does it show?** Write a sentence for someone who cannot see it, about 8 to 35 words, with the position, direction, markings, and number of things. Do not repeat the caption or add facts that the drawing does not show. For example: "A cannon on two large spoked wheels, seen from the side, with a long trail that slopes to the ground."
+4. **Is it signed?** Artists and engravers often signed near the bottom edge. Write down the letters as you see them and where they are, and add a question mark to a letter you are not sure of.
+
+## Your answers
+
+Write `answers-<your name>.jsonl` in the same folder, with one line for each picture:
+
+```json
+{"id": "p-063-0", "verdict": "ok", "alt": "…", "signed": "A. Mesnel, lower left"}
+{"id": "p-064-1", "verdict": "fix", "problem": "The tip of the left arm is missing.", "fix": {"restore": [[812, 1040, 870, 1105]]}, "alt": "…"}
+```
+
+- `verdict` is `ok`, `fix`, or `drop`. Use `drop` for something that is not a picture, and say why in `problem`.
+- `caption` is only needed if you correct it.
+- `note` is for anything else.
+
+`fix` tells `cut.py` what to change. A box is left, top, right, bottom, in dots of the scan.
+
+| Fix | Use it to |
+| --- | --- |
+| `"restore": [box, …]` | put back everything in the boxes |
+| `"erase": [box, …]` | clear everything in the boxes |
+| `"specks": [box, …]` | remove the marks that lie wholly inside the boxes, and leave lines that run through them |
+| `"rect": box` | cut a different part of the page |
+| `"other": true` | take the picture from the other printing, when that one is clearly better |
+
+At the end, check that every id on your sheets has an answer.

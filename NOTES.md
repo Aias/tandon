@@ -36,6 +36,8 @@ We matched the engraved detail of the English pages to both French editions with
 - The two woodcuts we enlarged, Neptune's glove and the shrimping scene, agree line for line. Both books must have printed from the same blocks, or from metal copies of them.
 - Two English pictures follow the 1865 version instead: the musical coral (page 100) and the stakes with mussels (page 213).
 - The English edition kept all 14 black plates and only 4 of the 22 color plates.
+- The scan of the English edition has 277 pictures: the 18 plates and 259 woodcuts. The French title page counts 320 woodcuts, so about 60 are probably missing from the English edition.
+- One black plate, the animal moss (XV), has orange tentacles in the Smithsonian copy and is plain black in the French one. We do not know whether the English publisher printed the orange or someone painted it in later. Another English copy would tell.
 - The signatures were removed from the pictures as well as the captions. In the sardine scene, plain water lines fill the place where Riou signed. We have enlarged only a few pictures, so there may be other changes.
 
 ## The plates of the 1866 edition
@@ -59,7 +61,7 @@ The credits are from the Wellcome scan. "After" gives the source that the plate 
 | XII | Galéolaire orangée | Lackerbauer, after C. Vogt | Color lithograph, printed by Becquet | Left out |
 | XIII | Apolémie contournée (frontispiece) | Lackerbauer, after C. Vogt | Color lithograph, printed by Becquet | Left out |
 | XIV | Synapte de Duvernoy | Lackerbauer | Lebrun | Left out |
-| XV | Animaux-mousse | Mesnel, after Olivier Frédol | Not found | 204 |
+| XV | Animaux-mousse | Mesnel, after Olivier Frédol | Not found | 204, with orange added |
 | XVI | Lima tenera | Lackerbauer, after Deshayes | Lebrun | Left out |
 | XVII | Mollusques nus | Lackerbauer, after Deshayes | Pierre | Left out |
 | XVIII | Développement d'un mollusque | Lackerbauer, after Olivier Frédol | Rapine | 262 |
@@ -87,6 +89,6 @@ Some woodcuts in the text are signed too. Neptune's glove has the initials "PL."
 
 ## Where the working files are
 
-The scripts that cut out Noah's pictures are in [`noah-pictures/`](noah-pictures/README.md).
+The scripts that cut out the pictures are in [`pictures/`](pictures/README.md). The scripts we used for Noah are in the history of this repository, in the folder `noah-pictures/` of commit `dbe15c5`.
 
 The downloaded scans, the page matching, and the side-by-side comparisons exist only in a local checkout of Noah, in `.context/illustration-history/world-of-the-sea/`, because Git ignores that folder. All of it can be made again from the scans above.
