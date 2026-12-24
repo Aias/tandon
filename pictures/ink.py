@@ -209,6 +209,12 @@ def draw(gray, flat, rules, rect, mask, seen_by_model, picture, fix, k):
     return ink
 
 
+def in_color(scan, rect, ink):
+    """Returns how much of the red, green, and blue light of the paper the picture takes away, wherever it has ink."""
+    view = np.stack([even(band, rect) for band in Image.open(scan).convert("RGB").split()], 2)
+    return (1 - view / 255) * nd.binary_fill_holes(nd.binary_dilation(ink > .1, SQUARE, iterations=3))[..., None]
+
+
 def lay_over(other, rect):
     """Returns the other printing in the place of the picture, from 0 for paper to 1 for ink."""
     x0, y0, x1, y1 = rect
@@ -235,11 +241,33 @@ def bare(ink, inside, k):
     return not (ink[nd.binary_dilation(inside, SQUARE, iterations=round(3 * k)) & ~inside] > .2).any()
 
 
+def heal(ink, inside, k):
+    """Takes lettering out of a color picture. The colors around its strokes run on across them, with the grain of the spot beside them."""
+    x0, y0, x1, y1 = grow(extent(inside), 30 * k, ink.shape[1::-1])
+    ink, inside = ink[y0:y1, x0:x1], inside[y0:y1, x0:x1]
+    if bare(ink, inside, k):
+        ink[inside] = 0
+        return
+    shade = np.round(cv2.GaussianBlur(ink.mean(2), (0, 0), .8) * 255).astype("uint8")
+    contrast = cv2.absdiff(shade, cv2.medianBlur(shade, 2 * round(9 * k) + 1))
+    left = nd.binary_dilation(nd.binary_fill_holes(inside & (contrast > .4 * np.percentile(contrast[inside], 99.5))), SQUARE, iterations=2)
+    clean = np.repeat(~left[..., None], 3, 2).astype("float32")
+    color = cv2.GaussianBlur(ink * clean, (0, 0), 2 * k) / np.maximum(cv2.GaussianBlur(clean, (0, 0), 2 * k), .001)
+    grain = ink - color
+    color = cv2.inpaint(np.round(color * 255).astype("uint8"), left.astype("uint8"), 4 * k, cv2.INPAINT_TELEA) / 255
+    ink[left] = color[left]
+    for by in product((0, 12, -12, 24, -24), repeat=2):
+        beside = [round(step * k) for step in by]
+        found = left & (np.roll(clean, beside, (0, 1))[..., 0] > 0)
+        ink[found] = (color + np.roll(grain, beside, (0, 1)))[found].clip(0, 1)
+        left &= ~found
+
+
 def fill(ink, corners, dirty, k):
     """Covers the area between the corners in pieces, each copied from the nearby clean spot whose lines best continue the ones around it."""
-    (x0, y0, x1, y1), inside = area_of(corners, ink.shape[::-1], 230 * k)
+    (x0, y0, x1, y1), inside = area_of(corners, ink.shape[1::-1], 230 * k)
     ink, dirty = ink[y0:y1, x0:x1], dirty[y0:y1, x0:x1].astype("float32")
-    left, source = nd.binary_dilation(inside, SQUARE), ink.copy()
+    left, source, clean = nd.binary_dilation(inside, SQUARE), ink.copy(), ink.copy()
     first, top, last, bottom = extent(left)
     columns, rows = (np.array_split(np.arange(a, b), max(1, round((b - a) / (34 * k)))) for a, b in ((first, last), (top, bottom)))
     for down, across in product(rows, columns):
@@ -247,17 +275,19 @@ def fill(ink, corners, dirty, k):
         part[down[0]:down[-1] + 1, across[0]:across[-1] + 1] = left[down[0]:down[-1] + 1, across[0]:across[-1] + 1]
         if not part.any():
             continue
-        l, t, r, b = grow(extent(part), 14 * k, ink.shape[::-1])
-        ours, theirs = (nd.gaussian_filter(image, .8).astype("float32") for image in (ink, source))
+        l, t, r, b = grow(extent(part), 14 * k, ink.shape[1::-1])
+        ours, theirs = (nd.gaussian_filter(image, (.8, .8, 0)[:ink.ndim]).astype("float32") for image in (ink, source))
         around, new = ~left[t:b, l:r], 0
-        if not bare(np.where(left, 0, ink), part & inside, k):
+        clean[:] = ink
+        clean[left] = 0
+        if not bare(clean, part & inside, k):
             misfit = cv2.matchTemplate(theirs, ours[t:b, l:r], cv2.TM_SQDIFF, mask=around.astype("float32"))
             v, u = np.indices(misfit.shape)
             misfit += .01 * np.hypot(v - t, u - l)
             misfit[cv2.matchTemplate(dirty, part[t:b, l:r].astype("float32"), cv2.TM_CCORR) > .5] = np.inf
             v, u = np.unravel_index(misfit.argmin(), misfit.shape)
             new = source[v:v + b - t, u:u + r - l]
-        edge = np.maximum(nd.gaussian_filter(part[t:b, l:r].astype("float32"), 1), part[t:b, l:r])
+        edge = np.maximum(nd.gaussian_filter(part[t:b, l:r].astype("float32"), 1), part[t:b, l:r]).reshape(b - t, r - l, *ink.shape[2:] and [1])
         ink[t:b, l:r] = ink[t:b, l:r] * (1 - edge) + new * edge
         left &= ~part
 
@@ -277,7 +307,11 @@ def patch(ink, theirs, corners, k):
 
 
 def save(ink, path):
-    """Saves black ink on a transparent background."""
+    """Saves ink on a transparent background. Ink in color has three layers, which take away red, green, and blue light."""
+    if ink.ndim == 3:
+        cover = ink.max(2, keepdims=True)
+        image = np.concatenate([1 - ink / np.maximum(cover, .001), cover], 2)
+        return Image.fromarray(np.round(image * 255).astype("uint8")).save(path, optimize=True)
     image = Image.fromarray(np.round(ink * 255).astype("uint8")).convert("P")
     image.putpalette([0] * 768)
     image.save(path, optimize=True, transparency=bytes(range(256)))

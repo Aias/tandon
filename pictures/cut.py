@@ -3,7 +3,7 @@
 With --ask, an image model marks which parts of the page belong to each drawing. Without it, a picture that the model
 has not seen is cut as a box, minus the words of the page. Either way, all of the finished ink comes from the scan.
 The printed caption becomes a picture of its own, and a picture with signatures or labels is also saved without them.
-Color plates are left out, because this makes black ink on a transparent background.
+Color pictures come out in the colors of their inks, without the tint of the paper.
 Repairs from the checker are read from answers*.jsonl in the folder.
 """
 import argparse
@@ -17,7 +17,7 @@ from scipy import ndimage as nd
 
 import model
 from align import align, darkness, warp
-from ink import area_of, bare, draw, even, fill, lay_over, patch, save, steady
+from ink import area_of, bare, draw, even, fill, heal, in_color, lay_over, patch, save, steady
 from page import INK, SQUARE, box_around, extent, find_rules, flatten, grow, label_sums, load, overlap, paint, save_list, scale, union
 
 MARGIN, WIDER = 60, 120
@@ -57,12 +57,14 @@ def with_and_without(ink, picture, crop, k):
     theirs = lay_over(picture["other"], crop) if from_other or not all(copied for _, copied in pieces) else None
     for corners in from_other:
         patch(ink, theirs, corners, k)
-    dirty = np.any([area_of(corners, ink.shape[::-1], max(ink.shape))[1] for corners in [*from_other, *from_beside, *(corners for corners, _ in pieces)]], 0)
+    dirty = np.any([area_of(corners, ink.shape[1::-1], max(ink.shape))[1] for corners in [*from_other, *from_beside, *(corners for corners, _ in pieces)]], 0)
     for corners in from_beside:
         fill(ink, corners, dirty, k)
     lettered, plain = ink.copy(), ink.copy()
     for corners, copied in pieces:
-        if copied or "other" in picture["fix"] and bare(plain, area_of(corners, ink.shape[::-1], max(ink.shape))[1], k):
+        if picture["color"]:
+            heal(plain, area_of(corners, ink.shape[1::-1], max(ink.shape))[1], k)
+        elif copied or "other" in picture["fix"] and bare(plain, area_of(corners, ink.shape[1::-1], max(ink.shape))[1], k):
             fill(plain, corners, dirty, k)
         else:
             patch(plain if "other" in picture["fix"] else lettered, theirs, corners, k)
@@ -141,11 +143,12 @@ def cut(folder, scan, pictures, everything, asked):
         if not (ink > .1).any():
             out.append(dict(picture, warnings=["empty"], touches=""))
             continue
-        ink, plain = with_and_without(steady(ink, even(gray, crop), k), picture, crop, k)
+        ink = in_color(scan, crop, ink) if picture["color"] else steady(ink, even(gray, crop), k)
+        ink, plain = with_and_without(ink, picture, crop, k)
         bounds = extent(np.maximum(ink, plain) > .1)
         sides = zip("ltrb", (bounds[0], bounds[1], right - left - bounds[2], bottom - top - bounds[3]), (left, top, gray.width - right, gray.height - bottom))
         touches = "" if boxed else "".join(side for side, gap, beyond_crop in sides if gap < 3 and beyond_crop)
-        x0, y0, x1, y1 = grow(bounds, 6, ink.shape[::-1])
+        x0, y0, x1, y1 = grow(bounds, 6, ink.shape[1::-1])
         place = [x0 + left, y0 + top, x1 + left, y1 + top]
         save(ink[y0:y1, x0:x1], folder / "cut" / f"{picture['id']}.png")
         if signed:
@@ -195,7 +198,7 @@ def run(folder, asking):
         if "turned" in p and not Path(p["scan"]).exists():
             Path(p["scan"]).parent.mkdir(exist_ok=True)
             Image.open(p["turned"]["scan"]).rotate(p["turned"]["degrees"], expand=True).save(p["scan"])
-    pictures = [dict(p, fix=fixes.get(p["id"], {}), lettering=checked.get(p["id"], {}).get("lettering", [])) for p in originals if not p["color"] and checked.get(p["id"], {}).get("verdict") != "drop"]
+    pictures = [dict(p, fix=fixes.get(p["id"], {}), lettering=checked.get(p["id"], {}).get("lettering", [])) for p in originals if checked.get(p["id"], {}).get("verdict") != "drop"]
     pictures = [swap(p) if "other" in p["fix"] else p for p in pictures]
     (folder / "cut").mkdir(exist_ok=True)
     todo, done = pictures, {}

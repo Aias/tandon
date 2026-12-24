@@ -35,7 +35,7 @@ Write `answers-<your name>.jsonl` in the same folder, with one line for each pic
 | `"restore": [box, …]` | put back everything in the boxes |
 | `"erase": [box, …]` | clear everything in the boxes, in the picture and in its caption |
 | `"specks": [box, …]` | remove the marks that lie wholly inside the boxes, and leave lines that run through them |
-| `"borrow": [box, …]` | replace a blot or a bare spot with the lines that the other printing has there |
+| `"borrow": [box, …]` | replace a blot or a bare spot with the lines that the other printing has there. This does not work on color plates, so use `fill` there |
 | `"fill": [box, …]` | replace a blot with lines from beside it, where the drawing is plain ruled lines and the other printing is much lighter |
 | `"rect": box` | cut a different part of the page |
 | `"turn": 180` | turn the finished picture counterclockwise by 90, 180, or 270 degrees, when the page is upright and the picture is not |
