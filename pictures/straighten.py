@@ -1,8 +1,8 @@
 """Straightens the finished pictures: straighten.py <folder>
 
 A picture with four straight sides becomes a rectangle, which undoes both the tilt and the perspective of the photograph.
-Any other picture is turned by the average tilt of the text above and below it, which differ where the page did not lie flat.
-A caption is turned until it is level itself.
+Any other picture is turned by the average tilt of the lines above and below it, which differ where the page did not lie flat.
+A caption is turned until its own letters are level.
 The results go into straight/, because the check sheets need the pictures in cut/ to match the scan.
 """
 import json
@@ -16,10 +16,11 @@ from PIL import Image
 from scipy import ndimage as nd
 
 from ink import save
-from page import INK, box_of, flatten, grow, load, paint, scale
+from page import INK, SQUARE, box_of, flatten, grow, load, scale
 
-LEVEL = .3
+LEVEL, CAPTION_LEVEL = .3, .1
 STRAIGHT = .55
+NEAREST = 6
 
 
 def fit_side(along, edge, k):
@@ -50,24 +51,48 @@ def find_frame(ink, k):
     for (across, y0, _), (down, x0, _) in ((top, left), (top, right), (bottom, right), (bottom, left)):
         y = (across * x0 + y0) / (1 - across * down)
         corners.append((down * y + x0, y))
+    y, x = np.nonzero(ink > .2)
+    if max(np.hypot(x - a, y - b).min() for a, b in corners) > 20 * k:
+        return None, 0
     return np.array(corners), np.abs(tilts).max()
 
 
-def text_tilt(ink, words, k):
-    """Returns how far the printed words run downhill, in degrees, or None if there are too few of them."""
-    around = np.zeros_like(ink)
-    paint(around, words, True)
-    y, x = np.nonzero(around & ink)
-    if len(x) < 1500 * k * k or np.ptp(x) < 200 * k:
-        return None
+def rows(boxes):
+    """Joins the words that stand side by side into lines."""
+    lines = []
+    for box in sorted(boxes):
+        beside = [line for line in lines if box[1] < line[-1][3] and box[3] > line[-1][1]]
+        if beside:
+            min(beside, key=lambda line: abs(line[-1][1] + line[-1][3] - box[1] - box[3])).append(box)
+        else:
+            lines.append([box])
+    return lines
 
-    def sharpness(degrees):
-        rows = y - x * np.tan(np.radians(degrees))
-        profile = nd.gaussian_filter1d(np.bincount((rows - rows.min()).astype(int)).astype(float), 1.5 * k)
-        return (np.diff(profile) ** 2).sum()
 
-    rough = max(np.arange(-3, 3.01, .1), key=sharpness)
-    return float(max(np.arange(rough - .1, rough + .11, .02), key=sharpness))
+def line_tilt(ink, words, k):
+    """Returns how far a printed line runs downhill, in degrees, and the likely error, from the tops and bottoms of its letters."""
+    letters = np.array([((s[1].start + s[1].stop) / 2 + x0, s[0].start + y0, s[0].stop + y0) for x0, y0, x1, y1 in words
+                        for s in nd.find_objects(nd.label(ink[y0:y1, x0:x1], SQUARE)[0]) if s[0].stop - s[0].start > 6 * k])
+    if len(letters) < 5:
+        return 0, np.inf
+    tall = letters[:, 2] - letters[:, 1]
+    x, *edges = letters[np.abs(tall - np.median(tall)) < .3 * np.median(tall)].T
+    a, b = np.triu_indices(len(x), 1)
+    far = np.abs(x[a] - x[b]) > .3 * np.ptp(x)
+    slope = np.median([(edge[b] - edge[a])[far] / (x[b] - x[a])[far] for edge in edges])
+    near = np.all([np.abs(edge - slope * x - np.median(edge - slope * x)) < 2 * k for edge in edges], 0)
+    if near.sum() < 5:
+        return 0, np.inf
+    x, y = x[near] - x[near].mean(), np.array([edge[near] - edge[near].mean() for edge in edges])
+    slope = (y @ x).mean() / (x @ x)
+    return np.degrees(np.arctan(slope)), np.degrees((y - slope * x).std() / np.sqrt(2 * x @ x))
+
+
+def text_tilt(ink, lines, k, sure=.1):
+    """Returns the tilt of several printed lines together, or None if they have too few letters to tell."""
+    tilts, errors = np.array([line_tilt(ink, words, k) for words in lines]).reshape(-1, 2).T
+    weights = 1 / np.maximum(errors, .03) ** 2
+    return float(np.average(tilts, weights=weights)) if weights.sum() > sure ** -2 else None
 
 
 def to_rectangle(corners):
@@ -94,16 +119,17 @@ def move(ink, matrix):
     size = int(np.ceil(max(x / w) - left)), int(np.ceil(max(y / w) - top))
     back = np.linalg.inv(np.array([[1, 0, -left], [0, 1, -top], [0, 0, 1]]) @ matrix)
     moved = np.asarray(Image.fromarray(ink).transform(size, Image.PERSPECTIVE, (back / back[2, 2]).ravel()[:8], Image.BICUBIC)).clip(0, 1)
-    x0, y0, x1, y1 = grow(box_of(nd.find_objects((moved > .2).astype(int))[0]), 6, size)
+    x0, y0, x1, y1 = grow(box_of(nd.find_objects((moved > .1).astype(int))[0]), 6, size)
     return moved[y0:y1, x0:x1]
 
 
 def straighten(folder, picture):
     """Straightens a picture and its caption. Returns what was done, and a warning if the frame and the text disagree."""
     source, k = picture["source"], scale(picture["source"]["ppi"])
-    page_ink, middle = flatten(load(source["scan"])) < INK, (source["rect"][1] + source["rect"][3]) / 2
-    above = text_tilt(page_ink, [b for b in source["text"] if b[3] < middle], k)
-    below = text_tilt(page_ink, [b for b in source["text"] if b[3] >= middle], k)
+    page, middle = flatten(load(source["scan"])) < INK, (source["rect"][1] + source["rect"][3]) / 2
+    lines = sorted(rows(source["text"]), key=lambda line: abs(line[0][1] - middle))
+    above = text_tilt(page, [line for line in lines if line[0][3] < middle][:NEAREST], k)
+    below = text_tilt(page, [line for line in lines if line[0][3] >= middle][:NEAREST], k)
     tilts = [t for t in (above, below) if t is not None]
     tilt = float(np.mean(tilts)) if tilts else 0
     corners, crooked = find_frame(read(folder, picture["id"]), k)
@@ -116,7 +142,9 @@ def straighten(folder, picture):
             warnings = ["the frame and the text tilt differently"]
     elif abs(tilt) >= LEVEL:
         matrix, done = turn(tilt), {"degrees": round(tilt, 2)}
-    for name, change in ((picture["id"], matrix), (picture["id"] + "-caption", turn(below) if below and abs(below) >= LEVEL else None)):
+    caption = text_tilt(page, rows([line["box"] for line in picture["caption"]]), k, sure=.15)
+    caption = (below or 0) if caption is None else caption
+    for name, change in ((picture["id"], matrix), (picture["id"] + "-caption", turn(caption) if abs(caption) >= CAPTION_LEVEL else None)):
         if change is not None and (folder / "cut" / f"{name}.png").exists():
             save(move(read(folder, name), change), folder / "straight" / f"{name}.png")
         elif (folder / "cut" / f"{name}.png").exists():

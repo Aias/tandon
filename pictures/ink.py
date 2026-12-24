@@ -1,13 +1,13 @@
 """Takes the ink of a picture from its scan, and leaves dirt behind.
 
 A small mark is hard to judge alone. It stays when it is close to other marks of the drawing,
-or when another printing has a mark in the same place.
+when it is thin like an engraved line, or when another printing has a mark in the same place.
 """
 import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage as nd
 
-from page import INK, SQUARE, flatten, label_sums, load, paint
+from page import INK, SQUARE, flatten, grow, label_sums, load, paint
 
 WHITE = 222
 
@@ -134,9 +134,10 @@ def drop_dirt(ink, seen_by_model, near_drawing, kept_by_hand, printing, k):
     window = int(31 * k) | 1
     neighbors = nd.uniform_filter(crowd, window)[y, x] * window * window
     gap = distance_to(marks.mask(~small))[y, x]
+    thin = (marks.length >= 4 * k) & (marks.amount < .17 * marks.peak * marks.length ** 2) & (marks.peak >= .1) & (gap <= 12 * k)
     in_answer = np.asarray(nd.maximum(seen_by_model & (ink > .03), marks.labels, marks.index)) > 0
     drop = np.zeros(marks.count, bool)
-    for i in np.where(~by_hand)[0]:
+    for i in np.where(~by_hand & ~thin)[0]:
         point = marks.at[i]
         if not small[i]:
             stray = not in_answer[i] and marks.amount[i] < 60 * k * k and neighbors[i] - dot[i] < 2
@@ -173,7 +174,11 @@ def draw(gray, flat, rules, rect, mask, seen_by_model, picture, fix, k):
     page = flat.copy()
     page[y0:y1, x0:x1] = view
     black = np.percentile(page[(page < INK) & ~rules], 4)
-    paper = view[distance_to(view < 205) > 9 * k]
+    left, top, right, bottom = around = grow(rect, 40 * k, gray.size)
+    outside = even(gray, around)
+    blank = distance_to(outside < 205) > 9 * k
+    blank[y0 - top:y1 - top, x0 - left:x1 - left] = False
+    paper = outside[blank]
     white = max(WHITE, np.percentile(paper, .5)) if paper.size > 5000 else WHITE
     raw = 1 - np.clip((view - black) / (white - black), 0, 1)
     printing = OtherPrinting(picture.get("other"), rect, view)

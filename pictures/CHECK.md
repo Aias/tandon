@@ -31,7 +31,7 @@ Write `answers-<your name>.jsonl` in the same folder, with one line for each pic
 | Fix | Use it to |
 | --- | --- |
 | `"restore": [box, …]` | put back everything in the boxes |
-| `"erase": [box, …]` | clear everything in the boxes |
+| `"erase": [box, …]` | clear everything in the boxes, in the picture and in its caption |
 | `"specks": [box, …]` | remove the marks that lie wholly inside the boxes, and leave lines that run through them |
 | `"rect": box` | cut a different part of the page |
 | `"other": true` | take the picture from the other printing, when that one is clearly better |

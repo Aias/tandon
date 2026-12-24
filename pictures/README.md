@@ -13,7 +13,7 @@ Every line in a finished picture comes from the scan. Two AI models help us deci
 3. **`cut.py` cuts the pictures out.** It evens out the color of the paper, makes the darkest ink on the page black and the paper clear, and removes specks. The printed caption is cut out as a second picture, so we can show it, hide it, or set a translation in its place. By default it cuts everything in the box except the printed words. With `--ask` it first sends the pictures to Google's image model, Nano Banana 3, to find out which marks inside the box belong to the drawing.
 4. **`sheets.py` lays out check sheets.** Each one shows the scan beside the finished picture, with the ink we left out in red and the caption in blue.
 5. **A person or a model checks every sheet**, following [`CHECK.md`](CHECK.md), and writes down corrections. We run `cut.py` again to apply them.
-6. **`straighten.py` straightens the pictures.** A page photographed at an angle, or not lying flat, gives a crooked picture. If all four sides of a picture are straight, we map its corners to a rectangle. Otherwise we turn it by the average tilt of the text above and below it. Tilts under 0.3° stay as they are. This moves the ink of the scan and adds nothing to it. The method follows [Papero's engine](https://github.com/joshpuckett/papero-engine).
+6. **`straighten.py` straightens the pictures.** A page photographed at an angle, or not lying flat, gives a crooked picture. If all four sides of a picture are straight, we map its corners to a rectangle. Otherwise we turn it by the average tilt of the lines of text above and below it, which we measure from the tops and bottoms of the letters. Tilts under 0.3° stay as they are. A caption is turned until its own letters are level. This moves the ink of the scan and adds nothing to it. The method follows [Papero's engine](https://github.com/joshpuckett/papero-engine).
 
 ## When to use Nano Banana 3
 
@@ -44,7 +44,7 @@ Everything goes into the folder you give, here `work/sea`:
 - `pictures.json` lists the pictures with their scan, position (`rect`, in dots: left, top, right, bottom), caption, and warnings. The caption is a list of lines, each with its text and position. `source` records the scan and position that the finished picture came from, and `captionRect` is the position of the caption picture on the same scan.
 - `upright/` has the turned copies of sideways pages. Their pictures have `turned` in `pictures.json`, with the original scan and the turn in degrees, counterclockwise.
 - `cut/` has the finished pictures as `<id>.png` and their printed captions as `<id>-caption.png`.
-- `straight/` has the same pictures and captions after `straighten.py`. These are the ones to publish. `straightened` in `pictures.json` records the four corners on the scan, or the turn in degrees, clockwise if the text ran uphill.
+- `straight/` has the same pictures and captions after `straighten.py`. These are the ones to publish. `straightened` in `pictures.json` records the four corners on the scan, or the tilt we took out in degrees, positive if the text ran downhill to the right.
 - `check-01.png` and so on are the check sheets.
 - `model/` has the sheets we sent to Nano Banana 3 and its answers. `cut.py` uses saved answers again instead of paying twice.
 - `answers-<name>.jsonl` has the corrections from each checker.

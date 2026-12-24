@@ -107,10 +107,10 @@ def cut(folder, scan, pictures, everything, asked):
         paint(mask, fix.get("restore", ()), True, crop[:2], by=1)
         paint(mask, fix.get("erase", ()), False, crop[:2])
         ink = draw(gray, flat, rules, crop, mask, seen, picture, fix, k)
-        if not (ink > .2).any():
+        if not (ink > .1).any():
             out.append(dict(picture, warnings=["empty"], touches=""))
             continue
-        bounds = box_of(nd.find_objects((ink > .2).astype(int))[0])
+        bounds = box_of(nd.find_objects((ink > .1).astype(int))[0])
         sides = zip("ltrb", (bounds[0], bounds[1], right - left - bounds[2], bottom - top - bounds[3]), (left, top, gray.width - right, gray.height - bottom))
         touches = "" if boxed else "".join(side for side, gap, beyond_crop in sides if gap < 3 and beyond_crop)
         x0, y0, x1, y1 = grow(bounds, 6, ink.shape[::-1])
@@ -138,6 +138,7 @@ def cut_captions(folder, scan, pictures):
         x0, y0, x1, y1 = places[picture["id"]] = union(lines)
         mask = np.zeros((y1 - y0, x1 - x0), bool)
         paint(mask, lines, True, (x0, y0))
+        paint(mask, picture["fix"].get("erase", ()), False, (x0, y0))
         ink = draw(gray, flat, np.zeros(flat.shape, bool), (x0, y0, x1, y1), mask, mask, {}, {"restore": lines}, k)
         save(ink, folder / "cut" / f"{picture['id']}-caption.png")
     return places
@@ -190,7 +191,7 @@ def run(folder, asking):
         if not todo:
             break
     with ProcessPoolExecutor(10) as pool:
-        jobs = [pool.submit(cut_captions, folder, scan, page) for scan, page in by_scan([p for p in originals if p["caption"]]).items()]
+        jobs = [pool.submit(cut_captions, folder, scan, page) for scan, page in by_scan([dict(p, fix=fixes.get(p["id"], {})) for p in originals if p["caption"]]).items()]
         places = {i: place for job in jobs for i, place in job.result().items()}
     for p in originals:
         p.pop("source", None)
