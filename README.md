@@ -2,7 +2,7 @@
 
 Tandon is a plan for a digital edition of _The World of the Sea_ (London: Cassell, Petter and Galpin, 1869). The Rev. H. Martyn Hart translated and enlarged it from _Le monde de la mer_, a popular natural history of the ocean by the French naturalist Alfred Moquin-Tandon.
 
-Nothing has been transcribed yet. [`NOTES.md`](NOTES.md) has the research so far: the editions, the scans, and who made the pictures. The scripts in [`pictures/`](pictures/README.md) cut the black pictures out of the English scan, and we have compared all 272 with their pages. Their positions, captions, descriptions, and corrections are in `work/en/`. The pictures themselves are not in the repository, but the scripts can make them again.
+Nothing has been transcribed yet. [`NOTES.md`](NOTES.md) has the research so far: the editions, the scans, and who made the pictures. The scripts in [`pictures/`](pictures/README.md) cut the 272 black pictures out of the page scans. The French pages are usually sharper, so 234 of the pictures come from a French scan and 38 from the English one, and we have compared all of them with their pages. Their positions, captions, descriptions, and corrections are in `work/en/`. The French book prints the names of artists and engravers in 216 of them, and the English book cut nearly all of those names away. We show the names, and each of those pictures also has a version without them. The pictures themselves are not in the repository, but the scripts can make them again.
 
 ## The book
 
@@ -36,8 +36,7 @@ Moquin-Tandon (1804–1863) died when the book was almost finished. The family p
 
 ## Open questions
 
-- Which copy should the woodcuts come from? A new scan of a printed English copy at 600 dots per inch or more could show finer detail than any scan online.
+- Is it worth scanning a printed copy at 600 dots per inch or more? It could show finer lines than any scan online, above all in the French skies.
 - How should we clean the color plates without changing their colors?
-- Should a signature that the English edition removed be shown in the picture, or only in the credit beside it?
 - Which woodcuts does the English edition leave out? We have compared the plates one by one, but not the woodcuts.
 - Which license should we use? Noah puts its pictures under CC0 and its code under the GPL.

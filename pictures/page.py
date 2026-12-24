@@ -64,6 +64,11 @@ def box_of(slices):
     return [slices[1].start, slices[0].start, slices[1].stop, slices[0].stop]
 
 
+def extent(mask):
+    """Returns the smallest box around everything in the mask."""
+    return box_of(nd.find_objects(mask.astype(int))[0])
+
+
 def grow(box, by, limit):
     return [max(0, int(box[0] - by)), max(0, int(box[1] - by)), min(limit[0], int(box[2] + by)), min(limit[1], int(box[3] + by))]
 
@@ -71,6 +76,12 @@ def grow(box, by, limit):
 def union(boxes):
     lefts, tops, rights, bottoms = zip(*boxes)
     return [min(lefts), min(tops), max(rights), max(bottoms)]
+
+
+def box_around(points):
+    """Returns the smallest box around some points."""
+    xs, ys = zip(*points)
+    return [round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys))]
 
 
 def overlap(a, b):

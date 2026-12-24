@@ -2,7 +2,7 @@
 
 With --ask, an image model marks which parts of the page belong to each drawing. Without it, a picture that the model
 has not seen is cut as a box, minus the words of the page. Either way, all of the finished ink comes from the scan.
-The printed caption becomes a picture of its own.
+The printed caption becomes a picture of its own, and a picture with signatures or labels is also saved without them.
 Color plates are left out, because this makes black ink on a transparent background.
 Repairs from the checker are read from answers*.jsonl in the folder.
 """
@@ -17,26 +17,56 @@ from scipy import ndimage as nd
 
 import model
 from align import align, darkness, warp
-from ink import draw, save
-from page import INK, SQUARE, box_of, find_rules, flatten, grow, label_sums, load, overlap, paint, save_list, scale, union
+from ink import area_of, bare, draw, even, fill, lay_over, patch, save, steady
+from page import INK, SQUARE, box_around, extent, find_rules, flatten, grow, label_sums, load, overlap, paint, save_list, scale, union
 
 MARGIN, WIDER = 60, 120
-
-
-def through(matrix, box):
-    (a, b, c), (d, e, f) = matrix
-    corners = [(a * x + b * y + c, d * x + e * y + f) for x in box[::2] for y in box[1::2]]
-    xs, ys = zip(*corners)
-    return [round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys))]
+DIRT = "erase", "specks", "borrow", "fill"
 
 
 def swap(picture):
     """Takes the picture from the other printing, and keeps the first scan for comparison."""
-    other = picture["other"]
+    other, fix = picture["other"], {key: value for key, value in picture["fix"].items() if key not in DIRT} | picture["fix"]["other"]
     a, b = np.array(other["matrix"])[:, :2], np.array(other["matrix"])[:, 2:]
     back = np.hstack([np.linalg.inv(a), -np.linalg.inv(a) @ b]).tolist()
-    return dict(picture, scan=other["scan"], ppi=other["ppi"], rect=through(other["matrix"], picture["rect"]),
-                text=[through(other["matrix"], t) for t in picture["text"]], other={"scan": picture["scan"], "ppi": picture["ppi"], "matrix": back})
+
+    def points(corners):
+        return (np.array(corners) @ a.T + b.T).round(1).tolist()
+
+    def boxes(places):
+        return [box_around(points([(x, y) for x in place[::2] for y in place[1::2]])) for place in places]
+
+    fix |= {key: boxes(fix[key]) for key in ("restore", *DIRT) if key in fix}
+    if "rect" in fix:
+        fix["rect"] = boxes([fix["rect"]])[0]
+    return dict(picture, scan=other["scan"], ppi=other["ppi"], rect=boxes([picture["rect"]])[0], text=[], fix=fix,
+                lettering=[dict(piece, corners=points(piece["corners"])) for piece in picture["lettering"]],
+                other={"scan": picture["scan"], "ppi": picture["ppi"], "matrix": back})
+
+
+def with_and_without(ink, picture, crop, k):
+    """Repairs the picture, and returns it with its signatures and labels and without them.
+
+    The lines behind the lettering come from the other printing, or from beside the lettering if that one has it too.
+    """
+    def inside(corners):
+        return (np.array(corners) - crop[:2]).tolist()
+
+    pieces = [(inside(piece["corners"]), piece.get("fill")) for piece in picture["lettering"]]
+    from_other, from_beside = ([inside([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]) for x0, y0, x1, y1 in picture["fix"].get(key, ())] for key in ("borrow", "fill"))
+    theirs = lay_over(picture["other"], crop) if from_other or not all(copied for _, copied in pieces) else None
+    for corners in from_other:
+        patch(ink, theirs, corners, k)
+    dirty = np.any([area_of(corners, ink.shape[::-1], max(ink.shape))[1] for corners in [*from_other, *from_beside, *(corners for corners, _ in pieces)]], 0)
+    for corners in from_beside:
+        fill(ink, corners, dirty, k)
+    lettered, plain = ink.copy(), ink.copy()
+    for corners, copied in pieces:
+        if copied or "other" in picture["fix"] and bare(plain, area_of(corners, ink.shape[::-1], max(ink.shape))[1], k):
+            fill(plain, corners, dirty, k)
+        else:
+            patch(plain if "other" in picture["fix"] else lettered, theirs, corners, k)
+    return lettered, plain
 
 
 def drawn_by_model(answer, folder, ink, crop, rect, text):
@@ -69,7 +99,8 @@ def cut(folder, scan, pictures, everything, asked):
     lines, _ = nd.label(rules, SQUARE)
     out = []
     for picture in pictures:
-        fix, rect = picture["fix"], picture["fix"].get("rect", picture["rect"])
+        fix, signed = picture["fix"], [box_around(piece["corners"]) for piece in picture["lettering"]]
+        rect = union([fix.get("rect", picture["rect"]), *signed])
         margin = MARGIN * k
         fits = [a for a in asked if a["scan"] == scan and overlap(grow(rect, margin / 3, gray.size), a["crop"]) == 1]
         best = (0, None)
@@ -106,16 +137,19 @@ def cut(folder, scan, pictures, everything, asked):
         mask &= ~nd.binary_dilation(wordy, SQUARE, iterations=round(3 * k))
         paint(mask, fix.get("restore", ()), True, crop[:2], by=1)
         paint(mask, fix.get("erase", ()), False, crop[:2])
-        ink = draw(gray, flat, rules, crop, mask, seen, picture, fix, k)
+        ink = draw(gray, flat, rules, crop, mask, seen, picture, dict(fix, restore=fix.get("restore", []) + signed), k)
         if not (ink > .1).any():
             out.append(dict(picture, warnings=["empty"], touches=""))
             continue
-        bounds = box_of(nd.find_objects((ink > .1).astype(int))[0])
+        ink, plain = with_and_without(steady(ink, even(gray, crop), k), picture, crop, k)
+        bounds = extent(np.maximum(ink, plain) > .1)
         sides = zip("ltrb", (bounds[0], bounds[1], right - left - bounds[2], bottom - top - bounds[3]), (left, top, gray.width - right, gray.height - bottom))
         touches = "" if boxed else "".join(side for side, gap, beyond_crop in sides if gap < 3 and beyond_crop)
         x0, y0, x1, y1 = grow(bounds, 6, ink.shape[::-1])
-        ink, place = ink[y0:y1, x0:x1], [x0 + left, y0 + top, x1 + left, y1 + top]
-        save(ink, folder / "cut" / f"{picture['id']}.png")
+        place = [x0 + left, y0 + top, x1 + left, y1 + top]
+        save(ink[y0:y1, x0:x1], folder / "cut" / f"{picture['id']}.png")
+        if signed:
+            save(plain[y0:y1, x0:x1], folder / "cut" / f"{picture['id']}-plain.png")
         invented = ((drawn > 120) & (flat[top:bottom, left:right] > 195) & ~nd.binary_dilation(dark, SQUARE, iterations=2) & mask).sum()
         if not boxed and (fit < .8 or invented > .02 * (mask & (drawn > 120)).sum()):
             warnings.append("the model's drawing fits poorly")
@@ -161,8 +195,8 @@ def run(folder, asking):
         if "turned" in p and not Path(p["scan"]).exists():
             Path(p["scan"]).parent.mkdir(exist_ok=True)
             Image.open(p["turned"]["scan"]).rotate(p["turned"]["degrees"], expand=True).save(p["scan"])
-    pictures = [dict(p, fix=fixes.get(p["id"], {})) for p in originals if not p["color"] and checked.get(p["id"], {}).get("verdict") != "drop"]
-    pictures = [swap(p) if p["fix"].get("other") else p for p in pictures]
+    pictures = [dict(p, fix=fixes.get(p["id"], {}), lettering=checked.get(p["id"], {}).get("lettering", [])) for p in originals if not p["color"] and checked.get(p["id"], {}).get("verdict") != "drop"]
+    pictures = [swap(p) if "other" in p["fix"] else p for p in pictures]
     (folder / "cut").mkdir(exist_ok=True)
     todo, done = pictures, {}
     for attempt in range(3):
@@ -198,7 +232,7 @@ def run(folder, asking):
     for p in originals:
         p["captionRect"] = places.get(p["id"])
         if p["id"] in done:
-            p.update({key: done[p["id"]][key] for key in ("source", "fit", "warnings", "fix") if key in done[p["id"]]})
+            p.update({key: done[p["id"]][key] for key in ("source", "lettering", "fit", "warnings", "fix") if key in done[p["id"]]})
             print(p["id"], p.get("fit"), ", ".join(p["warnings"]))
     save_list(originals, folder / "cut" / "pictures.json")
 

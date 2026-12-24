@@ -3,13 +3,16 @@
 A small mark is hard to judge alone. It stays when it is close to other marks of the drawing,
 when it is thin like an engraved line, or when another printing has a mark in the same place.
 """
+from itertools import product
+
+import cv2
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 
-from page import INK, SQUARE, flatten, grow, label_sums, load, paint
+from page import INK, SQUARE, box_around, extent, flatten, grow, label_sums, load, paint
 
-WHITE = 222
+WHITE, REACH = 222, 14
 
 
 def even(gray, rect):
@@ -28,6 +31,15 @@ def even(gray, rect):
     return np.clip(np.asarray(gray, float)[y0:y1, x0:x1] * 255 / (plane[0] + plane[1] * columns + plane[2] * rows), 0, 255)
 
 
+def line_up(part, theirs, y, x, known=None):
+    """Finds how far a part of the picture has to move to fit the other printing. Returns the agreement and the shift."""
+    height, width = part.shape
+    window = theirs[y - REACH:y + height + REACH, x - REACH:x + width + REACH]
+    scores = cv2.matchTemplate(window.astype("float32"), part.astype("float32"), cv2.TM_CCOEFF_NORMED, mask=known)
+    _, score, _, (across, down) = cv2.minMaxLoc(np.nan_to_num(scores, posinf=0))
+    return score, down - REACH, across - REACH
+
+
 def other_ink(other, rect, view):
     """Returns the ink of the other printing at every point of the picture, and where the two printings agree."""
     pad, block = 24, 48
@@ -43,15 +55,10 @@ def other_ink(other, rect, view):
     for y in range(0, height, block):
         for x in range(0, width, block):
             top, bottom, left, right = max(0, y - 30), min(height, y + block + 30), max(0, x - 30), min(width, x + block + 30)
-            part = ours[top:bottom, left:right].ravel()
+            part = ours[top:bottom, left:right]
             if part.std() < 8:
                 continue
-
-            def fit(downs, acrosses):
-                return max((np.corrcoef(part, theirs[top + pad + v:bottom + pad + v, left + pad + u:right + pad + u].ravel())[0, 1], v, u) for v in downs for u in acrosses)
-
-            _, v, u = fit(range(-12, 13, 3), range(-12, 13, 3))
-            score, v, u = fit(range(v - 2, v + 3), range(u - 2, u + 3))
+            score, v, u = line_up(part, theirs, top + pad, left + pad)
             if score > .6:
                 h, w = ink[y:y + block, x:x + block].shape
                 ink[y:y + block, x:x + block] = laid[pad + y + v:pad + y + v + h, pad + x + u:pad + x + u + w]
@@ -167,6 +174,15 @@ def remove_specks(ink, boxes, rect):
         ink[area & ~nd.binary_dilation(np.isin(labels, through), SQUARE)] = 0
 
 
+def steady(ink, view, k):
+    """Evens out the stripes that the white level leaves in finely ruled skies and seas, where the lines are only a few dots apart."""
+    lines, area = (cv2.GaussianBlur(image.astype("float32"), (0, 0), 4 * k) for image in (ink, 1 - view / 255))
+    ruled = np.where(lines > .05, np.clip((.65 - lines) / .25, 0, 1), 0).astype("float32")
+    lost = area / np.maximum(lines, .05)
+    usual = cv2.GaussianBlur(lost * ruled, (0, 0), 35 * k) / np.maximum(cv2.GaussianBlur(ruled, (0, 0), 35 * k), .001)
+    return np.minimum(ink * (1 + ruled * (np.clip(lost / np.maximum(usual, .01), .8, 1.25) - 1)), 1)
+
+
 def draw(gray, flat, rules, rect, mask, seen_by_model, picture, fix, k):
     """Returns the darkness of the finished picture, from 0 for paper to 1 for ink."""
     x0, y0, x1, y1 = rect
@@ -191,6 +207,73 @@ def draw(gray, flat, rules, rect, mask, seen_by_model, picture, fix, k):
     ink = drop_dirt(raw * mask, seen_by_model, near_drawing, by_hand, printing, k)
     remove_specks(ink, fix.get("specks", ()), rect)
     return ink
+
+
+def lay_over(other, rect):
+    """Returns the other printing in the place of the picture, from 0 for paper to 1 for ink."""
+    x0, y0, x1, y1 = rect
+    (a, b, c), (d, e, f) = other["matrix"]
+    gray = load(other["scan"])
+    left, top, right, bottom = place = grow(box_around([(a * x + b * y + c, d * x + e * y + f) for x in (x0, x1) for y in (y0, y1)]), 8, gray.size)
+    view = even(gray, place)
+    black = np.percentile(view[view < INK], 4)
+    image = Image.fromarray((1 - (view - black) / (WHITE - black)).astype("float32"))
+    matrix = a, b, a * x0 + b * y0 + c - left, d, e, d * x0 + e * y0 + f - top
+    return np.asarray(image.transform((x1 - x0, y1 - y0), Image.AFFINE, matrix, Image.BICUBIC)).clip(max=1)
+
+
+def area_of(corners, size, room):
+    """Returns the box around the corners with some room, and which of its points lie between the corners."""
+    area = Image.new("L", size)
+    ImageDraw.Draw(area).polygon([tuple(c) for c in corners], fill=255)
+    x0, y0, x1, y1 = box = grow(box_around(corners), room, size)
+    return box, np.asarray(area)[y0:y1, x0:x1] > 0
+
+
+def bare(ink, inside, k):
+    """Tells whether the paper right around an area is empty."""
+    return not (ink[nd.binary_dilation(inside, SQUARE, iterations=round(3 * k)) & ~inside] > .2).any()
+
+
+def fill(ink, corners, dirty, k):
+    """Covers the area between the corners in pieces, each copied from the nearby clean spot whose lines best continue the ones around it."""
+    (x0, y0, x1, y1), inside = area_of(corners, ink.shape[::-1], 230 * k)
+    ink, dirty = ink[y0:y1, x0:x1], dirty[y0:y1, x0:x1].astype("float32")
+    left, source = nd.binary_dilation(inside, SQUARE), ink.copy()
+    first, top, last, bottom = extent(left)
+    columns, rows = (np.array_split(np.arange(a, b), max(1, round((b - a) / (34 * k)))) for a, b in ((first, last), (top, bottom)))
+    for down, across in product(rows, columns):
+        part = np.zeros_like(left)
+        part[down[0]:down[-1] + 1, across[0]:across[-1] + 1] = left[down[0]:down[-1] + 1, across[0]:across[-1] + 1]
+        if not part.any():
+            continue
+        l, t, r, b = grow(extent(part), 14 * k, ink.shape[::-1])
+        ours, theirs = (nd.gaussian_filter(image, .8).astype("float32") for image in (ink, source))
+        around, new = ~left[t:b, l:r], 0
+        if not bare(np.where(left, 0, ink), part & inside, k):
+            misfit = cv2.matchTemplate(theirs, ours[t:b, l:r], cv2.TM_SQDIFF, mask=around.astype("float32"))
+            v, u = np.indices(misfit.shape)
+            misfit += .01 * np.hypot(v - t, u - l)
+            misfit[cv2.matchTemplate(dirty, part[t:b, l:r].astype("float32"), cv2.TM_CCORR) > .5] = np.inf
+            v, u = np.unravel_index(misfit.argmin(), misfit.shape)
+            new = source[v:v + b - t, u:u + r - l]
+        edge = np.maximum(nd.gaussian_filter(part[t:b, l:r].astype("float32"), 1), part[t:b, l:r])
+        ink[t:b, l:r] = ink[t:b, l:r] * (1 - edge) + new * edge
+        left &= ~part
+
+
+def patch(ink, theirs, corners, k):
+    """Replaces the area between the corners with the other printing, after matching the place and darkness of the lines around it."""
+    (x0, y0, x1, y1), inside = area_of(corners, ink.shape[::-1], 40 * k)
+    around = ~nd.binary_dilation(inside, SQUARE, iterations=3)
+    ours, laid, down, across = nd.gaussian_filter(ink[y0:y1, x0:x1], 1), np.pad(theirs, REACH), 0, 0
+    if ours[around].std() > .03:
+        score, v, u = line_up(ours, nd.gaussian_filter(laid, 1), y0 + REACH, x0 + REACH, around.astype("float32"))
+        down, across = (v, u) if score > .5 else (0, 0)
+    new = np.clip(laid[y0 + REACH + down:y1 + REACH + down, x0 + REACH + across:x1 + REACH + across], 0, 1)
+    new = np.minimum(new * np.clip(ink[y0:y1, x0:x1][around].mean() / max(new[around].mean(), .01), 1, 2), 1)
+    edge = nd.gaussian_filter(inside.astype("float32"), 1)
+    ink[y0:y1, x0:x1] = ink[y0:y1, x0:x1] * (1 - edge) + np.where(new < .1, 0, new) * edge
 
 
 def save(ink, path):

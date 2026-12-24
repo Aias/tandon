@@ -2,9 +2,8 @@
 import numpy as np
 from PIL import Image, ImageFilter
 from scipy import fft
-from scipy import ndimage as nd
 
-from page import box_of
+from page import extent
 
 
 def darkness(gray):
@@ -54,7 +53,7 @@ def search(part, whole, by, x, y, reach, scales):
 
 def align(ink, answer, zoom):
     """Returns the agreement and the scale and shift that take a point of the scan to the answer."""
-    left, top, right, bottom = box_of(nd.find_objects((ink > 0).astype(int))[0])
+    left, top, right, bottom = extent(ink > 0)
     part = ink[top:bottom, left:right]
     best = search(part, answer, 8, 0, 0, None, [(s, s) for s in zoom * np.arange(.7, 1.8, .02)])
     for by, step, count, reach in ((3, .006, 8, 30), (2, .002, 5, 10), (1, .0008, 4, 6)):
