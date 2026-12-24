@@ -15,7 +15,7 @@ from PIL import Image
 from scipy import ndimage as nd
 
 from ink import save
-from page import INK, SQUARE, box_of, flatten, grow, load, save_list, scale
+from page import INK, SQUARE, extent, flatten, grow, load, save_list, scale
 
 LEVEL, CAPTION_LEVEL = .3, .1
 STRAIGHT = .55
@@ -110,45 +110,75 @@ def turn(degrees):
     return np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
 
 
-def move(ink, matrix):
-    """Applies the matrix to a picture, and trims the empty paper around the result."""
-    height, width = ink.shape
-    x, y, w = matrix @ np.array([(0, 0, 1), (width, 0, 1), (width, height, 1), (0, height, 1)]).T
-    left, top = np.floor([min(x / w), min(y / w)])
-    size = int(np.ceil(max(x / w) - left)), int(np.ceil(max(y / w) - top))
-    back = np.linalg.inv(np.array([[1, 0, -left], [0, 1, -top], [0, 0, 1]]) @ matrix)
-    moved = np.asarray(Image.fromarray(ink).transform(size, Image.PERSPECTIVE, (back / back[2, 2]).ravel()[:8], Image.BICUBIC)).clip(0, 1)
-    x0, y0, x1, y1 = grow(box_of(nd.find_objects((moved > .1).astype(int))[0]), 6, size)
-    return moved[y0:y1, x0:x1]
+def shift(x, y):
+    return np.array([[1, 0, x], [0, 1, y], [0, 0, 1]])
+
+
+def move(points, matrix):
+    x, y, w = matrix @ np.append(points, np.ones((len(points), 1)), 1).T
+    return np.stack([x / w, y / w], 1)
+
+
+def straight_copies(images, matrix, quarters):
+    """Applies the matrix and some counterclockwise quarter turns to images of the same size, and trims the empty paper around them.
+
+    Also returns the whole change as one matrix.
+    """
+    height, width = images[0].shape
+    if matrix is None:
+        moved, matrix = images, np.eye(3)
+    else:
+        places = move([(0, 0), (width, 0), (width, height), (0, height)], matrix)
+        matrix = shift(*-np.floor(places.min(0))) @ matrix
+        width, height = size = tuple(np.ceil(np.ptp(places, 0)).astype(int) + 1)
+        back = np.linalg.inv(matrix)
+        moved = [np.asarray(Image.fromarray(ink).transform(size, Image.PERSPECTIVE, (back / back[2, 2]).ravel()[:8], Image.BICUBIC)).clip(0, 1) for ink in images]
+    for _ in range(quarters % 4):
+        matrix, height, width = np.array([[0, 1, 0], [-1, 0, width], [0, 0, 1]]) @ matrix, width, height
+    moved = [np.rot90(ink, quarters) for ink in moved]
+    x0, y0, x1, y1 = grow(extent(np.maximum.reduce(moved) > .1), 6, (width, height))
+    return [ink[y0:y1, x0:x1] for ink in moved], shift(-x0, -y0) @ matrix
 
 
 def straighten(folder, picture):
-    """Straightens a picture and its caption. Returns what was done, and a warning if the frame and the text disagree."""
-    source, k = picture["source"], scale(picture["source"]["ppi"])
-    page, middle = flatten(load(source["scan"])) < INK, (source["rect"][1] + source["rect"][3]) / 2
-    lines = sorted(rows(source["text"]), key=lambda line: abs(line[0][1] - middle))
+    """Straightens a picture and its caption, and records the matrix that takes the scan to each finished picture."""
+    source, k = picture["source"], scale(picture["ppi"])
+    page, middle = flatten(load(picture["scan"])) < INK, (picture["rect"][1] + picture["rect"][3]) / 2
+    lines = sorted(rows(picture["text"]), key=lambda line: abs(line[0][1] - middle))
     above = text_tilt(page, [line for line in lines if line[0][3] < middle][:NEAREST], k)
     below = text_tilt(page, [line for line in lines if line[0][3] >= middle][:NEAREST], k)
     tilts = [t for t in (above, below) if t is not None]
     tilt = float(np.mean(tilts)) if tilts else 0
-    corners, crooked = find_frame(read(folder, picture["id"]), k)
-    done, warnings, matrix = None, [], None
+    if source["scan"] != picture["scan"]:
+        (a, _, _), (d, _, _) = source["other"]["matrix"]
+        tilt -= float(np.degrees(np.arctan2(d, a)))
+    quarters = round(tilt / 90)
+    tilt, quarters = tilt - 90 * quarters, quarters + picture["fix"].get("turn", 0) // 90
+    names = [picture["id"]] + [picture["id"] + "-plain"] * bool(picture["lettering"])
+    images, matrix = [read(folder, name) for name in names], None
+    corners, crooked = find_frame(images[-1], scale(source["ppi"]))
     if corners is not None:
         matrix = to_rectangle(corners) if crooked >= LEVEL else None
-        done = {"corners": (corners + source["rect"][:2]).round(1).tolist()} if crooked >= LEVEL else None
         across = corners[1] - corners[0] + corners[2] - corners[3]
         if tilts and abs(np.degrees(np.arctan2(across[1], across[0])) - tilt) > .6:
-            warnings = ["the frame and the text tilt differently"]
+            picture["warnings"].append("the frame and the text tilt differently")
     elif abs(tilt) >= LEVEL:
-        matrix, done = turn(tilt), {"degrees": round(tilt, 2)}
-    caption = text_tilt(page, rows([line["box"] for line in picture["caption"]]), k, sure=.15)
-    caption = (below or 0) if caption is None else caption
-    level = turn(caption) if abs(caption) >= CAPTION_LEVEL else None
-    for name, change, quarters in ((picture["id"], matrix, picture["fix"].get("turn", 0) // 90), (picture["id"] + "-caption", level, 0)):
-        if (folder / "cut" / f"{name}.png").exists():
-            ink = read(folder, name)
-            save(np.rot90(ink if change is None else move(ink, change), quarters), folder / "straight" / f"{name}.png")
-    return done, warnings
+        matrix = turn(tilt)
+    images, matrix = straight_copies(images, matrix, quarters)
+    matrix = matrix @ shift(-source["rect"][0], -source["rect"][1])
+    for piece in picture["lettering"]:
+        piece["finished"] = move(piece["corners"], matrix).round(1).tolist()
+    picture["matrix"] = matrix.round(8).tolist()
+    if picture["caption"]:
+        caption = text_tilt(page, rows([line["box"] for line in picture["caption"]]), k, sure=.15)
+        caption = (below or 0) if caption is None else caption
+        level = turn(caption) if abs(caption) >= CAPTION_LEVEL else None
+        (image,), matrix = straight_copies([read(folder, picture["id"] + "-caption")], level, 0)
+        picture["captionMatrix"] = (matrix @ shift(-picture["captionRect"][0], -picture["captionRect"][1])).round(8).tolist()
+        names, images = [*names, picture["id"] + "-caption"], [*images, image]
+    for name, ink in zip(names, images):
+        save(ink, folder / "straight" / f"{name}.png")
+    return picture
 
 
 def read(folder, name):
@@ -161,9 +191,8 @@ if __name__ == "__main__":
     pictures = json.loads((folder / "cut" / "pictures.json").read_text())
     finished = [p for p in pictures if "source" in p]
     with ProcessPoolExecutor(10) as pool:
-        results = list(pool.map(straighten, [folder] * len(finished), finished))
-    for picture, (done, warnings) in zip(finished, results):
-        picture["straightened"] = done
-        picture["warnings"] += warnings
-        print(picture["id"], done or "", ", ".join(warnings))
-    save_list(pictures, folder / "straight" / "pictures.json")
+        results = {p["id"]: p for p in pool.map(straighten, [folder] * len(finished), finished)}
+    for picture in results.values():
+        if picture["warnings"]:
+            print(picture["id"], ", ".join(picture["warnings"]))
+    save_list([results.get(p["id"], p) for p in pictures], folder / "straight" / "pictures.json")
