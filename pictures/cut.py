@@ -18,7 +18,7 @@ from scipy import ndimage as nd
 import model
 from align import align, darkness, warp
 from ink import draw, save
-from page import INK, SQUARE, box_of, find_rules, flatten, grow, label_sums, load, overlap, paint, scale, union
+from page import INK, SQUARE, box_of, find_rules, flatten, grow, label_sums, load, overlap, paint, save_list, scale, union
 
 MARGIN, WIDER = 60, 120
 
@@ -107,10 +107,10 @@ def cut(folder, scan, pictures, everything, asked):
         paint(mask, fix.get("restore", ()), True, crop[:2], by=1)
         paint(mask, fix.get("erase", ()), False, crop[:2])
         ink = draw(gray, flat, rules, crop, mask, seen, picture, fix, k)
-        if not (ink > .2).any():
+        if not (ink > .1).any():
             out.append(dict(picture, warnings=["empty"], touches=""))
             continue
-        bounds = box_of(nd.find_objects((ink > .2).astype(int))[0])
+        bounds = box_of(nd.find_objects((ink > .1).astype(int))[0])
         sides = zip("ltrb", (bounds[0], bounds[1], right - left - bounds[2], bottom - top - bounds[3]), (left, top, gray.width - right, gray.height - bottom))
         touches = "" if boxed else "".join(side for side, gap, beyond_crop in sides if gap < 3 and beyond_crop)
         x0, y0, x1, y1 = grow(bounds, 6, ink.shape[::-1])
@@ -138,6 +138,7 @@ def cut_captions(folder, scan, pictures):
         x0, y0, x1, y1 = places[picture["id"]] = union(lines)
         mask = np.zeros((y1 - y0, x1 - x0), bool)
         paint(mask, lines, True, (x0, y0))
+        paint(mask, picture["fix"].get("erase", ()), False, (x0, y0))
         ink = draw(gray, flat, np.zeros(flat.shape, bool), (x0, y0, x1, y1), mask, mask, {}, {"restore": lines}, k)
         save(ink, folder / "cut" / f"{picture['id']}-caption.png")
     return places
@@ -151,13 +152,15 @@ def by_scan(pictures):
 
 
 def run(folder, asking):
-    record = folder / "pictures.json"
-    originals = json.loads(record.read_text())
+    originals = json.loads((folder / "pictures.json").read_text())
     checked = {a["id"]: a for f in sorted(folder.glob("answers*.jsonl")) for a in map(json.loads, f.read_text().splitlines())}
     fixes = {i: a.get("fix", {}) for i, a in checked.items()}
     for p in originals:
         p["caption"] = checked.get(p["id"], {}).get("caption", p["caption"])
         p["text"] += [line["box"] for line in p["caption"] if line["box"] not in p["text"]]
+        if "turned" in p and not Path(p["scan"]).exists():
+            Path(p["scan"]).parent.mkdir(exist_ok=True)
+            Image.open(p["turned"]["scan"]).rotate(p["turned"]["degrees"], expand=True).save(p["scan"])
     pictures = [dict(p, fix=fixes.get(p["id"], {})) for p in originals if not p["color"] and checked.get(p["id"], {}).get("verdict") != "drop"]
     pictures = [swap(p) if p["fix"].get("other") else p for p in pictures]
     (folder / "cut").mkdir(exist_ok=True)
@@ -176,7 +179,7 @@ def run(folder, asking):
                 model.ask_about(crops, folder / "model")
         asked = model.answers(folder / "model")
         everything = by_scan(pictures)
-        with ProcessPoolExecutor(6) as pool:
+        with ProcessPoolExecutor(10) as pool:
             jobs = [pool.submit(cut, folder, scan, page, everything[scan], asked) for scan, page in by_scan(todo).items()]
             results = [p for job in jobs for p in job.result()]
         done |= {p["id"]: p for p in results}
@@ -189,16 +192,15 @@ def run(folder, asking):
                 todo.append(dict(p, wider=grow(wider, 0, size)))
         if not todo:
             break
-    with ProcessPoolExecutor(6) as pool:
-        jobs = [pool.submit(cut_captions, folder, scan, page) for scan, page in by_scan([p for p in originals if p["caption"]]).items()]
+    with ProcessPoolExecutor(10) as pool:
+        jobs = [pool.submit(cut_captions, folder, scan, page) for scan, page in by_scan([dict(p, fix=fixes.get(p["id"], {})) for p in originals if p["caption"]]).items()]
         places = {i: place for job in jobs for i, place in job.result().items()}
     for p in originals:
-        p.pop("source", None)
         p["captionRect"] = places.get(p["id"])
         if p["id"] in done:
-            p.update({key: done[p["id"]][key] for key in ("source", "fit", "warnings") if key in done[p["id"]]})
+            p.update({key: done[p["id"]][key] for key in ("source", "fit", "warnings", "fix") if key in done[p["id"]]})
             print(p["id"], p.get("fit"), ", ".join(p["warnings"]))
-    record.write_text(json.dumps(originals, ensure_ascii=False, indent=1))
+    save_list(originals, folder / "cut" / "pictures.json")
 
 
 if __name__ == "__main__":

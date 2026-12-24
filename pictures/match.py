@@ -7,6 +7,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from page import save_list
+
 PPI = 110
 
 
@@ -45,11 +47,10 @@ if __name__ == "__main__":
     cv2.setNumThreads(1)
     pictures = json.loads((args.folder / "pictures.json").read_text())
     with ThreadPoolExecutor(6) as pool:
-        scans = [str(Path(s).resolve()) for s in args.scans]
-        pages = {s: f for s, f in zip(scans, pool.map(lambda s: features(cv2.imread(s, 0), args.ppi), scans)) if f}
+        pages = {s: f for s, f in zip(args.scans, pool.map(lambda s: features(cv2.imread(s, 0), args.ppi), args.scans)) if f}
         for picture, (agree, other) in zip(pictures, pool.map(lambda p: place(p, pages, args.ppi), pictures)):
             picture.pop("other", None)
             if agree >= 14:
                 picture["other"] = other
             print(picture["id"], agree, Path(other["scan"]).name if agree >= 14 else "not found")
-    (args.folder / "pictures.json").write_text(json.dumps(pictures, ensure_ascii=False, indent=1))
+    save_list(pictures, args.folder / "pictures.json")

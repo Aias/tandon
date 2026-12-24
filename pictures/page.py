@@ -17,6 +17,11 @@ def load(path):
     return Image.open(path).convert("L")
 
 
+def save_list(pictures, path):
+    """Writes one picture per line, so that a change to one picture changes one line."""
+    path.write_text("[\n" + ",\n".join(json.dumps(p, ensure_ascii=False) for p in pictures) + "\n]\n")
+
+
 def scale(ppi):
     """The pixel sizes in these scripts were set on scans of 300 pixels per inch."""
     return ppi / 300

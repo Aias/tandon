@@ -1,6 +1,5 @@
 """Finds the pictures on page scans: find.py <folder> --ppi <resolution> <scan> [<scan> ...]"""
 import argparse
-import json
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from itertools import combinations
@@ -11,7 +10,7 @@ from PIL import Image
 from scipy import ndimage as nd
 
 from jev import look
-from page import INK, SQUARE, box_of, compile_reader, find_rules, flatten, grow, label_sums, load, overlap, paint, read_words, scale, union
+from page import INK, SQUARE, box_of, compile_reader, find_rules, flatten, grow, label_sums, load, overlap, paint, read_words, save_list, scale, union
 
 PALE = 200
 
@@ -46,7 +45,9 @@ def text_lines(words):
 
 
 def below(box, lines, k):
-    """The lines under a picture, down to a wide gap or a full line of running text, which is taller than a caption."""
+    """The lines under a picture, down to a wide gap or a full line of running text, which is taller than a caption.
+
+    On a page without running text, such as a plate, every line under the picture belongs to it."""
     sizes = [(r["box"][2] - r["box"][0], r["box"][3] - r["box"][1]) for r in lines]
     full = .85 * max(sizes, default=(0, 0))[0]
     heights = [height for width, height in sizes if width > full]
@@ -55,7 +56,7 @@ def below(box, lines, k):
     for line in lines:
         x0, y0, x1, y1 = line["box"]
         if y0 > box[3] - 14 * k and box[0] - 60 * k < (x0 + x1) / 2 < box[2] + 60 * k:
-            if y0 - bottom > gap or (x1 - x0 > full and y1 - y0 > tall):
+            if tall < np.inf and (y0 - bottom > gap or (x1 - x0 > full and y1 - y0 > tall)):
                 break
             found.append(line)
             bottom, gap = y1, y1 - y0
@@ -127,7 +128,7 @@ def find(scan, folder, ppi):
         return []
     if not upright:
         copy, degrees = turn_upright(scan, folder / "upright")
-        turned = {"turned": {"scan": str(Path(scan).resolve()), "degrees": degrees}}
+        turned = {"turned": {"scan": str(scan), "degrees": degrees}}
         scan = copy
         count, color, _, rough = look(scan)
     gray, k = load(scan), scale(ppi)
@@ -143,7 +144,7 @@ def find(scan, folder, ppi):
     for n, box in enumerate(sorted(group(boxes, lines, k), key=lambda b: (b[1], b[0]))):
         nearby = grow(box, 200 * k, gray.size)
         out.append({
-            "id": f"{stem}-{n}", "scan": str(Path(scan).resolve()), **turned, "ppi": ppi, "rect": grow(box, 7 * k, gray.size),
+            "id": f"{stem}-{n}", "scan": str(scan), **turned, "ppi": ppi, "rect": grow(box, 7 * k, gray.size),
             "color": color,
             "caption": below(box, lines, k),
             "text": [w["box"] for w in words if overlap(w["box"], nearby) and overlap(w["box"], box) < .5],
@@ -161,6 +162,6 @@ if __name__ == "__main__":
     compile_reader(args.scans[0])
     with ProcessPoolExecutor(8) as pool:
         pictures = [p for page in pool.map(partial(find, folder=args.folder, ppi=args.ppi), args.scans) for p in page]
-    (args.folder / "pictures.json").write_text(json.dumps(pictures, ensure_ascii=False, indent=1))
+    save_list(pictures, args.folder / "pictures.json")
     for p in pictures:
         print(p["id"], p["rect"], " ".join(line["text"] for line in p["caption"]) or "(no caption)", "(color)" * p["color"])
