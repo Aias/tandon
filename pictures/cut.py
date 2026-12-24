@@ -2,6 +2,7 @@
 
 With --ask, an image model marks which parts of the page belong to each drawing. Without it, a picture that the model
 has not seen is cut as a box, minus the words of the page. Either way, all of the finished ink comes from the scan.
+The printed caption becomes a picture of its own.
 Color plates are left out, because this makes black ink on a transparent background.
 Repairs from the checker are read from answers*.jsonl in the folder.
 """
@@ -17,7 +18,7 @@ from scipy import ndimage as nd
 import model
 from align import align, darkness, warp
 from ink import draw, save
-from page import INK, SQUARE, box_of, find_rules, flatten, grow, label_sums, load, overlap, paint, scale
+from page import INK, SQUARE, box_of, find_rules, flatten, grow, label_sums, load, overlap, paint, scale, union
 
 MARGIN, WIDER = 60, 120
 
@@ -127,6 +128,21 @@ def cut(folder, scan, pictures, everything, asked):
     return out
 
 
+def cut_captions(folder, scan, pictures):
+    """Cuts the printed captions of one page, and returns their places on the scan."""
+    gray, k = load(scan), scale(pictures[0]["ppi"])
+    flat = flatten(gray)
+    places = {}
+    for picture in pictures:
+        lines = [grow(line["box"], 6 * k, gray.size) for line in picture["caption"]]
+        x0, y0, x1, y1 = places[picture["id"]] = union(lines)
+        mask = np.zeros((y1 - y0, x1 - x0), bool)
+        paint(mask, lines, True, (x0, y0))
+        ink = draw(gray, flat, np.zeros(flat.shape, bool), (x0, y0, x1, y1), mask, mask, {}, {"restore": lines}, k)
+        save(ink, folder / "cut" / f"{picture['id']}-caption.png")
+    return places
+
+
 def by_scan(pictures):
     pages = {}
     for picture in pictures:
@@ -139,6 +155,9 @@ def run(folder, asking):
     originals = json.loads(record.read_text())
     checked = {a["id"]: a for f in sorted(folder.glob("answers*.jsonl")) for a in map(json.loads, f.read_text().splitlines())}
     fixes = {i: a.get("fix", {}) for i, a in checked.items()}
+    for p in originals:
+        p["caption"] = checked.get(p["id"], {}).get("caption", p["caption"])
+        p["text"] += [line["box"] for line in p["caption"] if line["box"] not in p["text"]]
     pictures = [dict(p, fix=fixes.get(p["id"], {})) for p in originals if not p["color"] and checked.get(p["id"], {}).get("verdict") != "drop"]
     pictures = [swap(p) if p["fix"].get("other") else p for p in pictures]
     (folder / "cut").mkdir(exist_ok=True)
@@ -170,8 +189,12 @@ def run(folder, asking):
                 todo.append(dict(p, wider=grow(wider, 0, size)))
         if not todo:
             break
+    with ProcessPoolExecutor(6) as pool:
+        jobs = [pool.submit(cut_captions, folder, scan, page) for scan, page in by_scan([p for p in originals if p["caption"]]).items()]
+        places = {i: place for job in jobs for i, place in job.result().items()}
     for p in originals:
         p.pop("source", None)
+        p["captionRect"] = places.get(p["id"])
         if p["id"] in done:
             p.update({key: done[p["id"]][key] for key in ("source", "fit", "warnings") if key in done[p["id"]]})
             print(p["id"], p.get("fit"), ", ".join(p["warnings"]))

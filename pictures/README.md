@@ -10,7 +10,7 @@ Every line in a finished picture comes from the scan. Two AI models help us deci
 
 1. **`find.py` finds the pictures.** It sends a small copy of each page to Jev, a model from TypeSafe that answers narrow questions. Jev says whether the page has no picture, one, or several, whether it is in color, whether it stands upright, and roughly where the picture is. If the page is sideways, we save a turned copy and use that from here on. We then read the words on the page with the text recognition in macOS, take them away, and look at the ink that is left. Drawings above one caption become one picture. The exact edges come from the ink, because Jev rounds its boxes to a hundredth of the page.
 2. **`match.py` finds the same pictures in another printing**, if we have scans of one. The two copies can then check each other: a small mark on both pages belongs to the engraving, and a mark on only one of them is probably dirt.
-3. **`cut.py` cuts the pictures out.** It evens out the color of the paper, makes the darkest ink on the page black and the paper clear, and removes specks. By default it cuts everything in the box except the printed words. With `--ask` it first sends the pictures to Google's image model, Nano Banana 3, to find out which marks inside the box belong to the drawing.
+3. **`cut.py` cuts the pictures out.** It evens out the color of the paper, makes the darkest ink on the page black and the paper clear, and removes specks. The printed caption is cut out as a second picture, so we can show it, hide it, or set a translation in its place. By default it cuts everything in the box except the printed words. With `--ask` it first sends the pictures to Google's image model, Nano Banana 3, to find out which marks inside the box belong to the drawing.
 4. **`sheets.py` lays out check sheets.** Each one shows the scan beside the finished picture, with the ink we left out in red.
 5. **A person or a model checks every sheet**, following [`CHECK.md`](CHECK.md), and writes down corrections. We run `cut.py` again to apply them.
 
@@ -39,9 +39,9 @@ Jev costs about 5 cents for 500 pages. Nano Banana 3 costs about 5 cents for eac
 
 Everything goes into the folder you give, here `work/sea`:
 
-- `pictures.json` lists the pictures with their scan, position (`rect`, in dots: left, top, right, bottom), caption, and warnings. `source` records the scan and position that the finished picture came from.
+- `pictures.json` lists the pictures with their scan, position (`rect`, in dots: left, top, right, bottom), caption, and warnings. The caption is a list of lines, each with its text and position. `source` records the scan and position that the finished picture came from, and `captionRect` is the position of the caption picture on the same scan.
 - `upright/` has the turned copies of sideways pages. Their pictures have `turned` in `pictures.json`, with the original scan and the turn in degrees, counterclockwise.
-- `cut/` has the finished pictures.
+- `cut/` has the finished pictures as `<id>.png` and their printed captions as `<id>-caption.png`.
 - `check-01.png` and so on are the check sheets.
 - `model/` has the sheets we sent to Nano Banana 3 and its answers. `cut.py` uses saved answers again instead of paying twice.
 - `answers-<name>.jsonl` has the corrections from each checker.

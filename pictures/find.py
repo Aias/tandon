@@ -145,7 +145,7 @@ def find(scan, folder, ppi):
         out.append({
             "id": f"{stem}-{n}", "scan": str(Path(scan).resolve()), **turned, "ppi": ppi, "rect": grow(box, 7 * k, gray.size),
             "color": color,
-            "caption": " ".join(r["text"] for r in below(box, lines, k)),
+            "caption": below(box, lines, k),
             "text": [w["box"] for w in words if overlap(w["box"], nearby) and overlap(w["box"], box) < .5],
         })
     return out
@@ -163,4 +163,4 @@ if __name__ == "__main__":
         pictures = [p for page in pool.map(partial(find, folder=args.folder, ppi=args.ppi), args.scans) for p in page]
     (args.folder / "pictures.json").write_text(json.dumps(pictures, ensure_ascii=False, indent=1))
     for p in pictures:
-        print(p["id"], p["rect"], p["caption"] or "(no caption)", "(color)" * p["color"])
+        print(p["id"], p["rect"], " ".join(line["text"] for line in p["caption"]) or "(no caption)", "(color)" * p["color"])

@@ -9,7 +9,7 @@ A sheet (`check-NN.png`) shows the scan on the left and the finished picture on 
 ## Questions for every picture
 
 1. **Is it whole and clean?** Look for missing tips, thin lines, rows of dots, key letters, distant birds, and pale shading. Then look for things that do not belong: words of the page, a line between columns, part of another picture, dirt. If another printing shows the same mark in the same place, it belongs to the engraving.
-2. **Is the caption right?** Compare it with the page letter by letter. Neighbors sometimes swap captions. Write an empty caption if none is printed.
+2. **Is the caption right?** Compare it with the page letter by letter. Neighbors sometimes swap captions. Key letters and numbers beside the parts of a drawing belong to the picture, not the caption.
 3. **What does it show?** Write a sentence for someone who cannot see it, about 8 to 35 words, with the position, direction, markings, and number of things. Do not repeat the caption or add facts that the drawing does not show. For example: "A cannon on two large spoked wheels, seen from the side, with a long trail that slopes to the ground."
 4. **Is it signed?** Artists and engravers often signed near the bottom edge. Write down the letters as you see them and where they are, and add a question mark to a letter you are not sure of.
 
@@ -23,7 +23,7 @@ Write `answers-<your name>.jsonl` in the same folder, with one line for each pic
 ```
 
 - `verdict` is `ok`, `fix`, or `drop`. Use `drop` for something that is not a picture, and say why in `problem`.
-- `caption` is only needed if you correct it.
+- `caption` is only needed if you correct it. Copy the lines from `pictures.json` and correct them: `[{"text": "PINNA NOBILIS.", "box": [891, 2210, 1160, 2243]}]`. If the caption is still in the picture, this also takes it out. Write `[]` if none is printed.
 - `note` is for anything else.
 
 `fix` tells `cut.py` what to change. A box is left, top, right, bottom, in dots of the scan.
