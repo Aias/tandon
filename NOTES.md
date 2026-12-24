@@ -87,7 +87,6 @@ Some woodcuts in the text are signed too. Neptune's glove has the initials "PL."
 
 ## Where the working files are
 
-These folders exist only in a local checkout of Noah, because Git ignores them:
+The scripts that cut out Noah's pictures are in [`noah-pictures/`](noah-pictures/README.md).
 
-- `.context/illustration-history/world-of-the-sea/` has the downloaded scans, the page matching, and the side-by-side comparisons. All of it can be made again from the scans above.
-- `.context/dictionary-audit/pictures-pilot/` has the scripts that cut out Noah's pictures. They are not in any repository, so copy them here before reusing them.
+The downloaded scans, the page matching, and the side-by-side comparisons exist only in a local checkout of Noah, in `.context/illustration-history/world-of-the-sea/`, because Git ignores that folder. All of it can be made again from the scans above.

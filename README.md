@@ -23,7 +23,7 @@ Moquin-Tandon (1804–1863) died when the book was almost finished. The family p
 **What we can reuse**
 
 - **Reading the text.** Two models transcribe each page without seeing each other's work, a script compares them, and we settle each difference on the page.
-- **Cutting out the woodcuts.** An image model marks which parts of the page belong to the drawing, and we keep only the dots of the scan. Nothing is redrawn.
+- **Cutting out the woodcuts.** An image model marks which parts of the page belong to the drawing, and we keep only the dots of the scan. Nothing is redrawn. The scripts are in [`noah-pictures/`](noah-pictures/README.md).
 - **Telling dirt from ink.** A mark that appears in two printings belongs to the block, and a mark in only one of them is dirt. Here the English and French editions can check each other.
 - **Records.** Noah lists the printing, page, and position of every picture in [`dictionary-pictures.jsonl`](https://github.com/Aias/noah/blob/main/reports/dictionary-pictures.jsonl).
 
