@@ -2,11 +2,11 @@
 
 Tandon is a plan for a digital edition of _The World of the Sea_ (London: Cassell, Petter and Galpin, 1869). The Rev. H. Martyn Hart translated and enlarged it from _Le monde de la mer_, a popular natural history of the ocean by the French naturalist Alfred Moquin-Tandon.
 
-Nothing has been transcribed yet. [`NOTES.md`](NOTES.md) has the research so far: the editions, the scans, and who made the pictures. The scripts in [`pictures/`](pictures/README.md) can cut the woodcuts out of the English scan. We have tried them on the whole book, and the results still need checking.
+Nothing has been transcribed yet. [`NOTES.md`](NOTES.md) has the research so far: the editions, the scans, and who made the pictures. The scripts in [`pictures/`](pictures/README.md) cut the black pictures out of the English scan, and we have compared all 272 with their pages. Their positions, captions, descriptions, and corrections are in `work/en/`. The pictures themselves are not in the repository, but the scripts can make them again.
 
 ## The book
 
-Moquin-Tandon (1804–1863) died when the book was almost finished. The family published it in Paris in 1865 under the pen name Alfred Frédol, and a larger second edition followed in 1866. The English edition reprints pictures from the French ones, but it leaves out 18 of the 36 full-page plates and removes the artists' signatures and credits.
+Moquin-Tandon (1804–1863) died when the book was almost finished. The family published it in Paris in 1865 under the pen name Alfred Frédol, and a larger second edition followed in 1866. The English edition reprints pictures from the French ones, but it leaves out 18 of the 36 full-page plates and removes the artists' credits and many of their signatures.
 
 ## Aims
 

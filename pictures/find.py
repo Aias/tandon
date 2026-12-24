@@ -129,7 +129,7 @@ def find(scan, folder, ppi):
         return []
     if not upright:
         copy, degrees = turn_upright(scan, folder / "upright")
-        turned = {"turned": {"scan": str(Path(scan).resolve()), "degrees": degrees}}
+        turned = {"turned": {"scan": str(scan), "degrees": degrees}}
         scan = copy
         count, color, _, rough = look(scan)
     gray, k = load(scan), scale(ppi)
@@ -145,7 +145,7 @@ def find(scan, folder, ppi):
     for n, box in enumerate(sorted(group(boxes, lines, k), key=lambda b: (b[1], b[0]))):
         nearby = grow(box, 200 * k, gray.size)
         out.append({
-            "id": f"{stem}-{n}", "scan": str(Path(scan).resolve()), **turned, "ppi": ppi, "rect": grow(box, 7 * k, gray.size),
+            "id": f"{stem}-{n}", "scan": str(scan), **turned, "ppi": ppi, "rect": grow(box, 7 * k, gray.size),
             "color": color,
             "caption": below(box, lines, k),
             "text": [w["box"] for w in words if overlap(w["box"], nearby) and overlap(w["box"], box) < .5],

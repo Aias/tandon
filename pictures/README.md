@@ -39,7 +39,7 @@ Jev costs about 5 cents for 500 pages. Nano Banana 3 costs about 5 cents for eac
 
 ## The files they write
 
-Everything goes into the folder you give, here `work/sea`:
+Everything goes into the folder you give, here `work/sea`. Git tracks only `pictures.json` and the answers. With those and the scans, `cut.py`, `sheets.py`, and `straighten.py` make the rest again. Run the scripts from the top of the repository, because `pictures.json` has the paths of the scans as you typed them.
 
 - `pictures.json` lists the pictures with their scan, position (`rect`, in dots: left, top, right, bottom), caption, and warnings. The caption is a list of lines, each with its text and position. `source` records the scan and position that the finished picture came from, and `captionRect` is the position of the caption picture on the same scan.
 - `upright/` has the turned copies of sideways pages. Their pictures have `turned` in `pictures.json`, with the original scan and the turn in degrees, counterclockwise.

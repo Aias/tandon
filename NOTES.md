@@ -115,4 +115,6 @@ The French printing has signatures that are missing from the English one. Neptun
 
 The scripts that cut out the pictures are in [`pictures/`](pictures/README.md). The scripts we used for Noah are in the history of this repository, in the folder `noah-pictures/` of commit `dbe15c5`.
 
-The downloaded scans, the page matching, and the side-by-side comparisons exist only in a local checkout of Noah, in `.context/illustration-history/world-of-the-sea/`, because Git ignores that folder. All of it can be made again from the scans above.
+The positions, captions, and descriptions of the English pictures are in `work/en/`. The scripts expect the pages of the Smithsonian scan, from [`worldofsea00moqu_jp2.zip`](https://archive.org/download/worldofsea00moqu/worldofsea00moqu_jp2.zip), in `work/scans/original/en/`.
+
+The page matching and the side-by-side comparisons from our research exist only in a local checkout of Noah, in `.context/illustration-history/world-of-the-sea/`, because Git ignores that folder. All of it can be made again from the scans above.

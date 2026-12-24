@@ -159,6 +159,9 @@ def run(folder, asking):
     for p in originals:
         p["caption"] = checked.get(p["id"], {}).get("caption", p["caption"])
         p["text"] += [line["box"] for line in p["caption"] if line["box"] not in p["text"]]
+        if "turned" in p and not Path(p["scan"]).exists():
+            Path(p["scan"]).parent.mkdir(exist_ok=True)
+            Image.open(p["turned"]["scan"]).rotate(p["turned"]["degrees"], expand=True).save(p["scan"])
     pictures = [dict(p, fix=fixes.get(p["id"], {})) for p in originals if not p["color"] and checked.get(p["id"], {}).get("verdict") != "drop"]
     pictures = [swap(p) if p["fix"].get("other") else p for p in pictures]
     (folder / "cut").mkdir(exist_ok=True)
