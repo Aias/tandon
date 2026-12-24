@@ -2,7 +2,11 @@
 
 Tandon is a plan for a digital edition of _The World of the Sea_ (London: Cassell, Petter and Galpin, 1869). The Rev. H. Martyn Hart translated and enlarged it from _Le monde de la mer_, a popular natural history of the ocean by the French naturalist Alfred Moquin-Tandon.
 
-Nothing has been transcribed yet. [`NOTES.md`](NOTES.md) has the research so far: the editions, the scans, and who made the pictures. The scripts in [`pictures/`](pictures/README.md) cut all 277 pictures out of the page scans: 272 in black and 5 color plates. The French pages are usually sharper, so 234 of the black pictures come from a French scan and 38 from the English one. The color plates come from the English scan, because the two books print them in different colors. We have compared all of the pictures with their pages. Their positions, captions, descriptions, and corrections are in `work/en/`. The French book prints the names of artists and engravers in 216 of the black pictures, and the English book cut nearly all of those names away. We show the names, and each of those pictures also has a version without them. The pictures themselves are not in the repository, but the scripts can make them again.
+Nothing has been transcribed yet. [`NOTES.md`](NOTES.md) has the research so far: the editions, the scans, and who made the pictures. The scripts in [`pictures/`](pictures/README.md) cut all 277 pictures of the English book out of the page scans: 272 in black and 5 color plates. The French pages are usually sharper, so 234 of the black pictures come from a French scan and 38 from the English one. The color plates come from the English scan, because the two books print them in different colors. We have compared all of the pictures with their pages. Their positions, captions, descriptions, and corrections are in `work/en/`.
+
+We did the same with the French edition of 1866, in `work/fr/`. It has 24 pictures that the English book leaves out: 18 color plates, 2 woodcuts, and 4 chapter ornaments. For four others, the English book has a different engraving of the same subject, so we cut out both. The rest are the pictures of the English book, and we add their French captions, so a site could show either language.
+
+The French book prints the names of artists and engravers in 216 of the black pictures, and the English book cut nearly all of those names away. We show the names, and each of those pictures also has a version without them. The pictures themselves are not in the repository, but the scripts can make them again.
 
 ## The book
 
@@ -13,7 +17,7 @@ Moquin-Tandon (1804–1863) died when the book was almost finished. The family p
 - Publish the full English text, checked against the printed page.
 - Show every picture in its place, as close to the print as the scans allow.
 - Credit the artists and engravers again, using the French edition.
-- Add the plates that the English edition leaves out, marked as additions.
+- Add the plates, woodcuts, and ornaments that the English edition leaves out, marked as additions.
 - Record the scan and page behind every passage and picture.
 
 ## Relation to Noah
@@ -30,12 +34,11 @@ Moquin-Tandon (1804–1863) died when the book was almost finished. The family p
 **What is different here**
 
 - The book is continuous prose in chapters, so it needs a reading layout instead of a lookup page.
-- Noah started from text that volunteers had typed. We have not looked for a typed copy of this book, so we may have to start from the scans.
-- Five of the pictures are color plates. The scripts take away the yellow of the paper and leave the colors of the inks.
+- Noah started from text that volunteers had typed. Project Gutenberg has a [typed copy of the French book](https://www.gutenberg.org/ebooks/69872). We have not found one of the English book, so we may have to start from the scans.
+- Some of the pictures are color plates, 5 from the English book and 18 more from the French one. The scripts take away the yellow of the paper and leave the colors of the inks.
 - Most plates have a named artist and engraver, so credits can be part of the data from the start.
 
 ## Open questions
 
 - Is it worth scanning a printed copy at 600 dots per inch or more? It could show finer lines than any scan online, above all in the French skies.
-- Which woodcuts does the English edition leave out? We have compared the plates one by one, but not the woodcuts.
 - Which license should we use? Noah puts its pictures under CC0 and its code under the GPL.

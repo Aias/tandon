@@ -209,10 +209,19 @@ def draw(gray, flat, rules, rect, mask, seen_by_model, picture, fix, k):
     return ink
 
 
-def in_color(scan, rect, ink):
-    """Returns how much of the red, green, and blue light of the paper the picture takes away, wherever it has ink."""
-    view = np.stack([even(band, rect) for band in Image.open(scan).convert("RGB").split()], 2)
-    return (1 - view / 255) * nd.binary_fill_holes(nd.binary_dilation(ink > .1, SQUARE, iterations=3))[..., None]
+def in_color(scan, rect, ink, whole, tinted, k):
+    """Returns how much of the red, green, and blue light of the paper the picture takes away.
+
+    It counts wherever there is ink, everywhere in the areas to restore, and in the tinted areas also where the color
+    differs from the paper nearby, if that color touches real ink. A brown spot of old paper does not.
+    """
+    light = 1 - np.stack([even(band, rect) for band in Image.open(scan).convert("RGB").split()], 2) / 255
+    shade, inked = light.max(2).astype("float32"), ink > .1
+    paper = cv2.GaussianBlur(cv2.erode(cv2.GaussianBlur(shade, (0, 0), 6 * k), np.ones((round(80 * k),) * 2)), (0, 0), 20 * k)
+    pale = tinted & (cv2.GaussianBlur(shade, (0, 0), 2 * k) - paper > .035)
+    parts, count = nd.label(inked | pale, SQUARE)
+    pale &= np.append(False, nd.maximum(ink, parts, range(1, count + 1)) > .5)[parts]
+    return light * nd.binary_fill_holes(nd.binary_dilation(inked, SQUARE, iterations=3) | whole | pale)[..., None]
 
 
 def lay_over(other, rect):

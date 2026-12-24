@@ -41,7 +41,7 @@ Jev costs about 5 cents for 500 pages. Nano Banana 3 costs about 5 cents for eac
 
 Everything goes into the folder you give, here `work/sea`. Git tracks only `pictures.json` and the answers. With those and the scans, `cut.py`, `sheets.py`, and `straighten.py` make the rest again. Run the scripts from the top of the repository, because `pictures.json` has the paths of the scans as you typed them.
 
-- `pictures.json` lists the pictures, one on each line, with their scan, position (`rect`, in dots: left, top, right, bottom), and caption. The caption is a list of lines, each with its text and position. `text` has the positions of the printed words around the picture. We keep them because a later version of macOS could read the page a little differently.
+- `pictures.json` lists the pictures, one on each line, with their scan, position (`rect`, in dots: left, top, right, bottom), and caption. An ornament that a book prints many times is listed once, with the numbers of all its scans in `pages`. The caption is a list of lines, each with its text and position. `text` has the positions of the printed words around the picture. We keep them because a later version of macOS could read the page a little differently.
 - `upright/` has the turned copies of sideways pages. Their pictures have `turned` in `pictures.json`, with the original scan and the turn in degrees, counterclockwise.
 - `cut/` has the finished pictures as `<id>.png`, their versions without lettering as `<id>-plain.png`, and their printed captions as `<id>-caption.png`. Its own `pictures.json` adds the results: `source` is the scan and position that the finished picture came from, `captionRect` is the position of the caption picture, and `warnings` lists what to look at.
 - `straight/` has the same pictures and captions after `straighten.py`. These are the ones to publish. In its `pictures.json`, `matrix` takes a point on the scan in `source` to the same point in the straight picture, and `captionMatrix` does that for the caption, so its inverse puts either one back on the page. Each piece of `lettering` has its `corners` on that scan and its `finished` corners in the straight picture.
@@ -49,10 +49,16 @@ Everything goes into the folder you give, here `work/sea`. Git tracks only `pict
 - `model/` has the sheets we sent to Nano Banana 3 and its answers. `cut.py` uses saved answers again instead of paying twice.
 - `answers-<name>.jsonl` has the corrections from each checker.
 
+## Two editions of one book
+
+Give each edition its own folder. When both editions print the same picture, we cut it out in one of the folders. In the other one, its answer says `same` and names the picture in `match`, and the scripts only cut out the caption there. That way a site can show one picture with the caption of either edition.
+
 ## Color plates
 
 `pictures.json` lists color plates with `"color": true`. Old paper is yellow, and it makes the inks on it look yellower too. For each dot of the scan, `cut.py` divides the red, the green, and the blue by the color of the paper around the picture. What is left is the color of the ink. The empty paper becomes transparent, and a plate shown on white looks as if it were printed on white paper.
 
 We do not adjust any other color. To test this, we compared three scans of the same five plates, one from an English copy and two from French copies. Without the paper, the English scan and the Marine Biological Laboratory scan are closer in color on all five plates. The Wellcome scan is closer to the English one on two plates and further from it on three, so its colors probably differ in more than the paper.
+
+The pale colors of a plate can be lighter than old paper, so `cut.py` cannot find them by their darkness. A framed scene is easy, because everything inside the frame belongs to it. We give its four corners as `rect` and `restore`. Around figures on white paper, `tint` looks for color that differs from the paper beside it and touches the ink of a figure. That leaves out most brown spots, and we erase the rest by hand.
 
 Two scans of a color plate can still differ, because the inks do. `cut.py` can take a color plate from another printing like any other picture, so compare the colors first.

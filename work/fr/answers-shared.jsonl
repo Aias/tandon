@@ -1,0 +1,282 @@
+{"id": "b28127547_0002-0", "verdict": "drop", "problem": "The library's bookplate inside the cover."}
+{"id": "b28127547_0027-0", "verdict": "same", "match": "worldofsea00moqu_0020-0"}
+{"id": "b28127547_0039-0", "verdict": "same", "match": "worldofsea00moqu_0026-0", "caption": [{"text": "VAGUE CREUSE.", "box": [731, 2165, 978, 2192]}]}
+{"id": "b28127547_0045-0", "verdict": "same", "match": "worldofsea00moqu_0030-0", "caption": [{"text": "ASPECT DES GLACES AU PÔLE.", "box": [673, 2473, 1156, 2502]}]}
+{"id": "b28127547_0053-0", "verdict": "same", "match": "worldofsea00moqu_0036-0", "caption": [{"text": "FILETS DE PÊCHE.", "box": [691, 1990, 986, 2032]}]}
+{"id": "b28127547_0055-0", "verdict": "same", "match": "worldofsea00moqu_0037-0"}
+{"id": "b28127547_0058-0", "verdict": "same", "match": "worldofsea00moqu_0039-0"}
+{"id": "b28127547_0069-0", "verdict": "same", "match": "worldofsea00moqu_0044-0"}
+{"id": "b28127547_0073-0", "verdict": "same", "match": "worldofsea00moqu_0046-0", "caption": [{"text": "PHOSPHORESCENCE.", "box": [760, 1895, 1062, 1925]}]}
+{"id": "b28127547_0078-0", "verdict": "same", "match": "worldofsea00moqu_0050-0"}
+{"id": "b28127547_0079-0", "verdict": "same", "match": "worldofsea00moqu_0051-0", "caption": [{"text": "THALASSIOPHYLLUM PERFORÉ", "box": [673, 2064, 1123, 2093]}, {"text": "(Thalassiophyllum clathrus Montagne).", "box": [606, 2112, 1190, 2155]}]}
+{"id": "b28127547_0080-0", "verdict": "same", "match": "worldofsea00moqu_0052-0", "caption": [{"text": "LAURENCIE PINNATIFIDE", "box": [535, 2136, 910, 2165]}, {"text": "(Laurencia pinnatifida Lamouroux).", "box": [469, 2188, 986, 2226]}]}
+{"id": "b28127547_0080-1", "verdict": "same", "match": "worldofsea00moqu_0052-1", "caption": [{"text": "CLADOSTÈPHE VERTICILLÉE", "box": [1322, 2126, 1744, 2160]}, {"text": "(Cladostephus verticillatus Hooker).", "box": [1266, 2183, 1801, 2226]}]}
+{"id": "b28127547_0081-0", "verdict": "same", "match": "worldofsea00moqu_0053-0", "caption": [{"text": "CAULERPE A FEUILLES D'IF (1/4)", "box": [658, 1365, 1167, 1419]}, {"text": "(Caulerpa taxifolia Agardh).", "box": [697, 1447, 1142, 1481]}]}
+{"id": "b28127547_0081-1", "verdict": "same", "match": "worldofsea00moqu_0053-1", "caption": [{"text": "DELESSÉRIE ROUGE", "box": [1133, 2572, 1436, 2601]}, {"text": "(Delesseria sanguinea Lamouroux).", "box": [1033, 2624, 1545, 2658]}]}
+{"id": "b28127547_0081-2", "verdict": "same", "match": "worldofsea00moqu_0053-2"}
+{"id": "b28127547_0082-0", "verdict": "same", "match": "worldofsea00moqu_0054-0", "caption": [{"text": "PLOCAMIE PLUMEUSE", "box": [919, 1262, 1247, 1291]}, {"text": "(Plocamium plumosum Lamouroux).", "box": [814, 1325, 1345, 1361]}]}
+{"id": "b28127547_0085-0", "verdict": "same", "match": "worldofsea00moqu_0048-0", "caption": [{"text": "Riocreux, pinx.", "box": [163, 2790, 358, 2821]}, {"text": "Picart, sc.", "box": [1742, 2793, 1879, 2816]}, {"text": "ALGUES MARINES", "box": [769, 2855, 1250, 2892]}, {"text": "1 Tetraspora gelatinosa (Agardh)", "box": [246, 2943, 833, 2989]}, {"text": "2 Callithamnium corymbosum (Lyngbye)", "box": [241, 2997, 910, 3040]}, {"text": "3 Plocamium vulgare (Lamouroux)", "box": [240, 3052, 841, 3095]}, {"text": "4 Polysiphonia fibrata (Harvey)", "box": [238, 3107, 798, 3152]}, {"text": "5 Rivularia nitida (Agardh)", "box": [240, 3161, 724, 3199]}, {"text": "6 Delesseria hypoglossum (Lamouroux)", "box": [1066, 2942, 1758, 2990]}, {"text": "7 Chondrus crispus (Lyngbye)", "box": [1068, 3000, 1587, 3044]}, {"text": "8 Laminaria saccharina (Lamouroux)", "box": [1068, 3054, 1686, 3088]}, {"text": "9 Chorda filum (Stackhouse)", "box": [1067, 3103, 1531, 3148]}, {"text": "10 Laminaria digitata (Lamouroux)", "box": [1051, 3154, 1641, 3208]}]}
+{"id": "b28127547_0087-0", "verdict": "same", "match": "worldofsea00moqu_0055-0", "caption": [{"text": "VAREC PORTE-BAIES (1/4)", "box": [730, 2288, 1123, 2331]}, {"text": "(Sargassum bacciferum Agardh).", "box": [692, 2358, 1180, 2397]}]}
+{"id": "b28127547_0088-0", "verdict": "same", "match": "worldofsea00moqu_0056-0", "caption": [{"text": "ULVE (1/5)", "box": [1038, 2435, 1205, 2487]}, {"text": "(Ulva Linza Linné).", "box": [976, 2496, 1275, 2530]}]}
+{"id": "b28127547_0091-0", "verdict": "same", "match": "worldofsea00moqu_0057-0", "caption": [{"text": "CALLITHAMNE GRANIFÈRE.", "box": [711, 1386, 1114, 1419]}, {"text": "(Callithamnion graniferum Meneghini).", "box": [616, 1438, 1209, 1481]}]}
+{"id": "b28127547_0091-1", "verdict": "same", "match": "worldofsea00moqu_0058-0"}
+{"id": "b28127547_0092-0", "verdict": "same", "match": "worldofsea00moqu_0059-0", "caption": [{"text": "AGARE DE GMELIN (1/6)", "box": [905, 2126, 1270, 2174]}, {"text": "(Agarum Gmelini Mertens).", "box": [881, 2197, 1303, 2236]}]}
+{"id": "b28127547_0093-0", "verdict": "same", "match": "worldofsea00moqu_0060-0", "caption": [{"text": "ALARIÉE (1/75)", "box": [777, 2348, 1014, 2398]}, {"text": "(Alaria fistulosa Postels et Ruprecht).", "box": [630, 2425, 1180, 2459]}]}
+{"id": "b28127547_0094-0", "verdict": "same", "match": "worldofsea00moqu_0061-0", "caption": [{"text": "NÉRÉOCYSTÉE (1/550)", "box": [966, 2255, 1290, 2308]}, {"text": "(Nereocystis Lütkeana Postels et Ruprecht).", "box": [810, 2321, 1450, 2355]}]}
+{"id": "b28127547_0095-0", "verdict": "same", "match": "worldofsea00moqu_0062-0", "caption": [{"text": "ACÉTABULE MARINE", "box": [725, 1733, 1024, 1770]}, {"text": "(Acetabulum mediterraneum Lamarck).", "box": [590, 1807, 1165, 1840]}]}
+{"id": "b28127547_0098-0", "verdict": "same", "match": "worldofsea00moqu_0063-0"}
+{"id": "b28127547_0099-0", "verdict": "same", "match": "worldofsea00moqu_0064-0", "caption": [{"text": "FORMATION ET ÉMISSION DES ZOOSPORES (550/1)", "box": [478, 1870, 1232, 1913]}, {"text": "(Bryopsis hynoides Lamarck).", "box": [639, 1938, 1067, 1979]}]}
+{"id": "b28127547_0100-0", "verdict": "same", "match": "worldofsea00moqu_0065-0", "caption": [{"text": "DÉVELOPPEMENT DE LA ZOOSPORE ET FORMATION DE LA JEUNE PLANTE (550/1)", "box": [493, 1965, 1735, 2016]}, {"text": "(Haligenia bulbosa Decaisne).", "box": [891, 2045, 1323, 2088]}]}
+{"id": "b28127547_0101-0", "verdict": "same", "match": "worldofsea00moqu_0066-0"}
+{"id": "b28127547_0101-1", "verdict": "same", "match": "worldofsea00moqu_0066-1", "caption": [{"text": "INSERTION DU SPORANGE, ÉMISSION DE L'OCTOSPORE", "box": [469, 2583, 1280, 2641]}, {"text": "(Fucus vesiculosus Linné).", "box": [673, 2648, 1062, 2682]}]}
+{"id": "b28127547_0102-0", "verdict": "same", "match": "worldofsea00moqu_0067-0", "caption": [{"text": "CONCEPTACLE RENFERMANT LES ANTHÉRIDIES", "box": [749, 1542, 1446, 1571]}, {"text": "(Fucus vesiculosus Linné).", "box": [900, 1595, 1299, 1628]}]}
+{"id": "b28127547_0102-1", "verdict": "same", "match": "worldofsea00moqu_0067-1", "caption": [{"text": "1. INSERTION DES ANTHÉRIDIES.—2. ÉMISSION DES ANTHÉROZOÏDES", "box": [578, 2586, 1650, 2629]}, {"text": "(Fucus vesiculosus Linné).", "box": [905, 2648, 1308, 2687]}]}
+{"id": "b28127547_0107-0", "verdict": "same", "match": "worldofsea00moqu_0070-0", "caption": [{"text": "Riocreux, del. d'après Mr Thuret.", "box": [69, 2722, 492, 2758]}, {"text": "Rapine, sc.", "box": [1619, 2730, 1761, 2768]}, {"text": "REPRODUCTION ET GERMINATION D'UNE ALGUE.", "box": [342, 2803, 1492, 2847]}, {"text": "(Fucus vesiculoous. Linné.)", "box": [725, 2862, 1117, 2895]}, {"text": "1. 2. 3. Formation des ovules. — 4. Leur émission. — A. A. Anthérozoïdes. — a. Leur émission. — 5. Union des", "box": [118, 2914, 1686, 2962]}, {"text": "Anthérozoïdes et de l'ovule. — 6. 7. 8. 9. 10. 11. 12. Germination et Développement de la jeune plante.", "box": [154, 2968, 1658, 3028]}]}
+{"id": "b28127547_0109-0", "verdict": "same", "match": "worldofsea00moqu_0071-0", "caption": [{"text": "VAREC VÉSICULEUX", "box": [730, 1993, 1033, 2022]}, {"text": "(Fucus vesiculosus Linné).", "box": [692, 2045, 1085, 2079]}]}
+{"id": "b28127547_0113-0", "verdict": "same", "match": "worldofsea00moqu_0074-0"}
+{"id": "b28127547_0114-0", "verdict": "same", "match": "worldofsea00moqu_0075-0"}
+{"id": "b28127547_0115-0", "verdict": "same", "match": "worldofsea00moqu_0076-1"}
+{"id": "b28127547_0116-0", "verdict": "same", "match": "worldofsea00moqu_0076-0", "caption": [{"text": "COTHURNIE", "box": [1043, 2397, 1218, 2425]}, {"text": "(Cothurnia pyxidiformis J. d'Udckem).", "box": [829, 2444, 1410, 2487]}]}
+{"id": "b28127547_0117-0", "verdict": "same", "match": "worldofsea00moqu_0077-1", "caption": [{"text": "MONADES.", "box": [796, 1509, 948, 1538]}]}
+{"id": "b28127547_0118-0", "verdict": "same", "match": "worldofsea00moqu_0077-0"}
+{"id": "b28127547_0119-0", "verdict": "same", "match": "worldofsea00moqu_0078-0", "caption": [{"text": "PARAMÉCIES.", "box": [787, 1670, 991, 1704]}]}
+{"id": "b28127547_0120-0", "verdict": "same", "match": "worldofsea00moqu_0078-1"}
+{"id": "b28127547_0121-0", "verdict": "same", "match": "worldofsea00moqu_0081-0", "caption": [{"text": "PROPAGATION D'UN INFUSOIRE PAR DIVISION SPONTANÉE.", "box": [393, 1328, 1289, 1362]}]}
+{"id": "b28127547_0122-0", "verdict": "same", "match": "worldofsea00moqu_0082-0"}
+{"id": "b28127547_0125-0", "verdict": "same", "match": "worldofsea00moqu_0080-0", "caption": [{"text": "P. Lackerbauer del d'après Mr Gerbe.", "box": [199, 2914, 676, 2955]}, {"text": "Lebrun, sc.", "box": [1603, 2899, 1790, 2923]}, {"text": "REPRODUCTION ET DÉVELOPPEMENT D'UN INFUSOIRE.", "box": [344, 2970, 1629, 3033]}, {"text": "(Kolpoda cucullus. O. E. Müller.)", "box": [776, 3030, 1196, 3073]}, {"text": "1. 2. 3. 4. 5. Diverses phases de la fusion de deux individus. — 6. Fusion complète. — 7. 8. Division de la masse", "box": [246, 3080, 1714, 3151]}, {"text": "commune en corps oviformes. — 9. Leur émission. — 10. 11. Corps oviformes libres. — 12. 13. 14. Jeunes nés", "box": [244, 3137, 1716, 3215]}, {"text": "de ces corps; leur développement. — 15. Infusoire adulte.", "box": [249, 3210, 1069, 3264]}]}
+{"id": "b28127547_0131-0", "verdict": "same", "match": "worldofsea00moqu_0085-0", "caption": [{"text": "STICHOSTÈGUES.", "box": [806, 1201, 1052, 1234]}]}
+{"id": "b28127547_0131-1", "verdict": "same", "match": "worldofsea00moqu_0085-1"}
+{"id": "b28127547_0131-2", "verdict": "same", "match": "worldofsea00moqu_0085-2"}
+{"id": "b28127547_0132-0", "verdict": "same", "match": "worldofsea00moqu_0086-0"}
+{"id": "b28127547_0132-1", "verdict": "same", "match": "worldofsea00moqu_0086-1", "caption": [{"text": "ENTOMOSTÈGUES.", "box": [962, 2203, 1228, 2241]}]}
+{"id": "b28127547_0133-0", "verdict": "same", "match": "worldofsea00moqu_0087-0"}
+{"id": "b28127547_0133-1", "verdict": "same", "match": "worldofsea00moqu_0087-1"}
+{"id": "b28127547_0135-0", "verdict": "same", "match": "worldofsea00moqu_0088-0"}
+{"id": "b28127547_0136-0", "verdict": "same", "match": "worldofsea00moqu_0091-0"}
+{"id": "b28127547_0137-0", "verdict": "same", "match": "worldofsea00moqu_0092-0"}
+{"id": "b28127547_0140-0", "verdict": "drop", "problem": "A loose tissue leaf beside a plate."}
+{"id": "b28127547_0141-0", "verdict": "same", "match": "worldofsea00moqu_0090-0", "caption": [{"text": "D'après Haeckel.", "box": [39, 2805, 244, 2836]}, {"text": "Lebrun sc.", "box": [1626, 2808, 1771, 2831]}, {"text": "ANIMAUX RADIÉS", "box": [674, 2855, 1137, 2900]}, {"text": "(Radiolaria Hcl.)", "box": [795, 2916, 1026, 2942]}, {"text": "1 Acanthostaurus purpurascens (Hcl)", "box": [225, 2988, 883, 3025]}, {"text": "2 Amphilonche anormala (Hcl)", "box": [226, 3042, 787, 3079]}, {"text": "3 Dyctiosoma trigonizon (Hcl)", "box": [230, 3097, 783, 3145]}, {"text": "4 Dorataspis polyancistra (Hcl)", "box": [987, 2982, 1560, 3023]}, {"text": "5 Diploconus fasces (Hcl)", "box": [988, 3036, 1459, 3079]}, {"text": "6 Sphaerozoum italicum. (Hcl)", "box": [988, 3095, 1524, 3136]}, {"text": "7 Arachnocorys circumtexta (Hcl)", "box": [619, 3147, 1248, 3192]}]}
+{"id": "b28127547_0147-0", "verdict": "same", "match": "worldofsea00moqu_0096-0", "caption": [{"text": "ÉPONGE SUR UNE ALGUE.", "box": [682, 2393, 1081, 2430]}, {"text": "(Pêchée par soixante brasses de profondeur.—Dessin de Riocreux.)", "box": [379, 2449, 1370, 2487]}]}
+{"id": "b28127547_0149-0", "verdict": "same", "match": "worldofsea00moqu_0098-0"}
+{"id": "b28127547_0150-0", "verdict": "same", "match": "worldofsea00moqu_0099-0"}
+{"id": "b28127547_0150-1", "verdict": "same", "match": "worldofsea00moqu_0100-0", "caption": [{"text": "FRAGMENT D'ÉPONGE USUELLE, TRÈS-GROSSI.", "box": [739, 2598, 1451, 2652]}]}
+{"id": "b28127547_0153-0", "verdict": "same", "match": "worldofsea00moqu_0101-0"}
+{"id": "b28127547_0155-0", "verdict": "same", "match": "worldofsea00moqu_0102-0", "caption": [{"text": "POLYPE ISOLÉ.", "box": [749, 1889, 986, 1918]}]}
+{"id": "b28127547_0158-0", "verdict": "same", "match": "worldofsea00moqu_0105-0"}
+{"id": "b28127547_0168-0", "verdict": "same", "match": "worldofsea00moqu_0109-0"}
+{"id": "b28127547_0169-0", "verdict": "same", "match": "worldofsea00moqu_0110-0", "caption": [{"text": "POLYPIER ACTINIAIRE", "box": [763, 2259, 1100, 2288]}, {"text": "(Gerardia Lamarckii, d'après Lacaze-Duthiers).", "box": [587, 2311, 1270, 2355]}]}
+{"id": "b28127547_0171-0", "verdict": "same", "match": "worldofsea00moqu_0111-0"}
+{"id": "b28127547_0172-0", "verdict": "same", "match": "worldofsea00moqu_0112-0"}
+{"id": "b28127547_0173-0", "verdict": "same", "match": "worldofsea00moqu_0113-0"}
+{"id": "b28127547_0174-0", "verdict": "same", "match": "worldofsea00moqu_0114-0", "caption": [{"text": "SERTULAIRE ARGENTÉE", "box": [934, 2534, 1294, 2563]}, {"text": "(Sertularia argentea, d'après Dalyell).", "box": [843, 2602, 1388, 2641]}]}
+{"id": "b28127547_0176-0", "verdict": "same", "match": "worldofsea00moqu_0115-0", "caption": [{"text": "ZOANTHE DES MOLUQUES", "box": [886, 1984, 1275, 2018]}, {"text": "(Zoantha thalassanthos Lesson).", "box": [848, 2053, 1319, 2091]}]}
+{"id": "b28127547_0177-0", "verdict": "same", "match": "worldofsea00moqu_0116-0", "caption": [{"text": "ANTIPATHE", "box": [806, 2216, 976, 2245]}, {"text": "(Antipathes arborea Dana).", "box": [700, 2281, 1093, 2318]}]}
+{"id": "b28127547_0178-0", "verdict": "same", "match": "worldofsea00moqu_0117-0"}
+{"id": "b28127547_0178-1", "verdict": "same", "match": "worldofsea00moqu_0117-1", "caption": [{"text": "COUPE GROSSIE D'UNE TIGE D'ANTIPATHE.", "box": [739, 2622, 1403, 2668]}, {"text": "(D'après une préparation de M. Potteau.)", "box": [787, 2701, 1360, 2739]}]}
+{"id": "b28127547_0179-0", "verdict": "same", "match": "worldofsea00moqu_0118-0"}
+{"id": "b28127547_0180-0", "verdict": "same", "match": "worldofsea00moqu_0119-0", "caption": [{"text": "POLYPE DE LA GÉRARDIE.", "box": [896, 1167, 1313, 1196]}]}
+{"id": "b28127547_0180-1", "verdict": "same", "match": "worldofsea00moqu_0119-1"}
+{"id": "b28127547_0181-0", "verdict": "same", "match": "worldofsea00moqu_0120-0", "caption": [{"text": "MADRÉPORAIRES.", "box": [772, 2025, 1034, 2060]}]}
+{"id": "b28127547_0182-0", "verdict": "same", "match": "worldofsea00moqu_0121-0"}
+{"id": "lemondedelamer00fr_0182-0", "verdict": "same", "match": "worldofsea00moqu_0133-0", "caption": [{"text": "CORAIL ROUGE", "box": [740, 1746, 936, 1779]}, {"text": "(Corallium rubrum Lamarck).", "box": [647, 1803, 1025, 1838]}], "fix": {"erase": [[832, 1740, 858, 1754]]}}
+{"id": "b28127547_0182-1", "verdict": "same", "match": "worldofsea00moqu_0121-1", "caption": [{"text": "ASTRÉE", "box": [1019, 2539, 1142, 2573]}, {"text": "(Astræa pallida Dana).", "box": [917, 2612, 1249, 2649]}]}
+{"id": "b28127547_0183-0", "verdict": "same", "match": "worldofsea00moqu_0122-0", "caption": [{"text": "MÉANDRINE", "box": [829, 2273, 1009, 2302]}, {"text": "(Meandrina cerebriformis Lamarck).", "box": [662, 2341, 1178, 2373]}]}
+{"id": "lemondedelamer00fr_0183-0", "verdict": "same", "match": "worldofsea00moqu_0134-0", "caption": [{"text": "SPICULES DE CORAIL.", "box": [667, 1538, 952, 1571]}, {"text": "(D'après les dessins communiqués par M. Lacaze-Duthiers.)", "box": [458, 1604, 1158, 1640]}]}
+{"id": "b28127547_0184-0", "verdict": "same", "match": "worldofsea00moqu_0123-0"}
+{"id": "b28127547_0185-0", "verdict": "same", "match": "worldofsea00moqu_0124-0", "caption": [{"text": "PORITIDE: SON POLYPIER CALCAIRE", "box": [668, 2425, 1242, 2454]}, {"text": "(Porites mordax Dana).", "box": [786, 2489, 1131, 2521]}]}
+{"id": "b28127547_0186-0", "verdict": "same", "match": "worldofsea00moqu_0125-0", "caption": [{"text": "ALCYONIDE", "box": [896, 2155, 1066, 2183]}, {"text": "(Xenia elongata Dana).", "box": [810, 2221, 1152, 2258]}]}
+{"id": "b28127547_0188-0", "verdict": "same", "match": "worldofsea00moqu_0127-0"}
+{"id": "b28127547_0190-0", "verdict": "same", "match": "worldofsea00moqu_0128-0", "caption": [{"text": "POLYPES ÉPANOUIS SORTIS DE LEUR LOGE", "box": [687, 2164, 1360, 2198]}, {"text": "(Sertularia pumila Linné).", "box": [832, 2232, 1225, 2271]}]}
+{"id": "b28127547_0191-0", "verdict": "same", "match": "worldofsea00moqu_0129-0", "caption": [{"text": "POLYPIER BRYOZOAIRE: SON SAC A ŒUFS ET SES LOGES A POLYPES, GROSSIS", "box": [293, 1955, 1555, 1994]}, {"text": "(Plumularia pluma Linné).", "box": [725, 2021, 1142, 2060]}]}
+{"id": "b28127547_0192-0", "verdict": "same", "match": "worldofsea00moqu_0130-0", "caption": [{"text": "POLYPIER HYDRAIRE PRODUISANT UNE MÉDUSE", "box": [606, 2302, 1346, 2331]}]}
+{"id": "b28127547_0195-0", "verdict": "same", "match": "worldofsea00moqu_0131-0"}
+{"id": "b28127547_0198-0", "verdict": "same", "match": "worldofsea00moqu_0008-0", "caption": [{"text": "P. Lackerbauer, d'après Mr Lacaze du Thiers.", "box": [1397, 3902, 1904, 3932]}, {"text": "Digeon fac-simile sc.", "box": [2886, 3881, 3141, 3918]}, {"text": "CORAIL", "box": [2140, 3956, 2397, 3997]}, {"text": "Portion de Macciotta péchée à 80 brasses de profondeur.", "box": [1805, 4010, 2774, 4064]}, {"text": "1 Corail rouge. (C. rubrum. Lamarck.)", "box": [1430, 4082, 1972, 4129]}, {"text": "2 Bebryce tendre. (B. mollis. Philippi)", "box": [1432, 4138, 1996, 4179]}, {"text": "3 Gorgone délicate. (G. subtilis. Valenciennes)", "box": [1431, 4195, 2095, 4243]}, {"text": "4. 4'. 4''. Éponges.", "box": [1433, 4247, 1723, 4297]}, {"text": "5 Balanophyllie d'Italie. (B. Italica. Michelin.)", "box": [2307, 4067, 2913, 4105]}, {"text": "6 Flabellum. (F. anthophyllum. Erhenberg.)", "box": [2307, 4127, 2902, 4168]}, {"text": "7 Thécidie de la Méditerranée. (T. Méditerranea. Defrance.)", "box": [2309, 4179, 3103, 4230]}, {"text": "8 Térébratule tête de serpent. (T. caput serpentis. Lamarck)", "box": [2308, 4235, 3186, 4282]}], "fix": {"erase": [[[1380, 3850], [3230, 3850], [3230, 3879], [2870, 3886], [1980, 3899], [1380, 3899]]]}}
+{"id": "b28127547_0202-0", "verdict": "same", "match": "worldofsea00moqu_0135-0"}
+{"id": "b28127547_0203-0", "verdict": "same", "match": "worldofsea00moqu_0136-0"}
+{"id": "b28127547_0207-0", "verdict": "same", "match": "worldofsea00moqu_0137-0", "caption": [{"text": "Mesnel del. d'après les dessins de Mr Lacaze Duthiers.", "box": [66, 2837, 748, 2875]}, {"text": "Rapine, sc.", "box": [1598, 2830, 1756, 2860]}, {"text": "DÉVELOPPEMENT DU CORAIL.", "box": [512, 2907, 1318, 2952]}, {"text": "(Corallium rubrum. Lamarck.)", "box": [707, 2965, 1128, 2997]}, {"text": "1. 2. 3. 4. 5. 6. 7. 8. Diverses phases de la larve libre. — 9. 10. 11. 12. 13. 14. 15. Fixation de la larve, et. développement", "box": [109, 3023, 1691, 3077]}, {"text": "du Polypier.", "box": [806, 3085, 1013, 3125]}]}
+{"id": "b28127547_0210-0", "verdict": "same", "match": "worldofsea00moqu_0140-0"}
+{"id": "b28127547_0211-0", "verdict": "same", "match": "worldofsea00moqu_0141-0", "caption": [{"text": "COUPE GROSSIE DE LA TIGE DU CORAIL ROUGE.", "box": [521, 1756, 1289, 1785]}, {"text": "(D'après une préparation de M. Poteau.)", "box": [621, 1822, 1187, 1863]}]}
+{"id": "b28127547_0218-0", "verdict": "same", "match": "worldofsea00moqu_0146-0", "caption": [{"text": "PLUME DE MER ÉPINEUSE", "box": [825, 1846, 1228, 1875]}, {"text": "(Pennatula spinosa Deshayes).", "box": [796, 1894, 1266, 1937]}]}
+{"id": "b28127547_0219-0", "verdict": "same", "match": "worldofsea00moqu_0146-1", "caption": [{"text": "POLYPES DE LA PLUME DE MER ÉPINEUSE.", "box": [492, 1373, 1185, 1419]}]}
+{"id": "b28127547_0220-0", "verdict": "same", "match": "worldofsea00moqu_0147-0"}
+{"id": "b28127547_0220-1", "verdict": "same", "match": "worldofsea00moqu_0147-1"}
+{"id": "b28127547_0221-0", "verdict": "same", "match": "worldofsea00moqu_0148-0"}
+{"id": "b28127547_0221-1", "verdict": "same", "match": "worldofsea00moqu_0148-1", "caption": [{"text": "OMBELLULAIRE DU GROENLAND", "box": [275, 2435, 749, 2459]}, {"text": "(Umbellularia groenlandica Lamarck).", "box": [240, 2482, 801, 2520]}]}
+{"id": "b28127547_0226-0", "verdict": "same", "match": "worldofsea00moqu_0150-0", "caption": [{"text": "ANÉMONES DE MER.", "box": [796, 1893, 1114, 1923]}]}
+{"id": "b28127547_0229-0", "verdict": "same", "match": "worldofsea00moqu_0158-0", "caption": [{"text": "P. Lackerbauer del", "box": [307, 1673, 553, 1704]}, {"text": "Lebrun fac-simile sc.", "box": [2739, 1673, 3021, 1708]}, {"text": "ANÉMONES DE MER", "box": [1381, 1713, 1920, 1766]}, {"text": "1 Caryophyllia Smithii (Stokes et J. W. Brod.)", "box": [349, 1813, 964, 1865]}, {"text": "2 Sagartia coccinea (Gosse)", "box": [348, 1879, 811, 1934]}, {"text": "3 Phyllangia americana (Gosse)", "box": [347, 1948, 875, 2000]}, {"text": "4 Edwarsia callimorpha (Gosse)", "box": [341, 2012, 884, 2055]}, {"text": "5 Edwarsia carnea (Gosse)", "box": [970, 1813, 1474, 1865]}, {"text": "6 Sagartia viduata (Gosse)", "box": [972, 1879, 1415, 1937]}, {"text": "7 Sagartia rosœa (Gosse)", "box": [972, 1950, 1404, 2004]}, {"text": "8 et 9 Sagartia Sphyrodeta (Gosse)", "box": [976, 2011, 1542, 2059]}, {"text": "10 Sagartia rosœa (Gosse)", "box": [1627, 1820, 2074, 1875]}, {"text": "11 Ceriantus Lloydii (Gosse)", "box": [1637, 1891, 2126, 1931]}, {"text": "12 Actinoloba dianthus (Blainv)", "box": [1629, 1952, 2187, 1991]}, {"text": "13 Sagartia rosœa (Gosse)", "box": [1631, 2013, 2103, 2073]}, {"text": "14 Sagartia venusta (Gosse)", "box": [2297, 1827, 2820, 1876]}, {"text": "15 Gregoria fenestrata (Gosse)", "box": [2301, 1891, 2861, 1936]}, {"text": "16 Balanophyllia regia (Gosse)", "box": [2295, 1951, 2828, 2003]}, {"text": "17 Sagartia chrysosplenium (Gosse)", "box": [2297, 2016, 2968, 2063]}], "fix": {"erase": [[290, 1640, 3040, 1672], [1625, 2043, 1665, 2075]]}}
+{"id": "b28127547_0231-0", "verdict": "same", "match": "worldofsea00moqu_0151-0", "caption": [{"text": "ANÉMONE DE COUCH", "box": [289, 1993, 592, 2022]}, {"text": "(Aiptasia Couchii Gosse).", "box": [246, 2045, 621, 2079]}]}
+{"id": "b28127547_0231-1", "verdict": "same", "match": "worldofsea00moqu_0151-1", "caption": [{"text": "ANÉMONE ŒILLET", "box": [1119, 1993, 1394, 2017]}, {"text": "(Actinoloba dianthus Blainville).", "box": [1040, 2042, 1502, 2078]}]}
+{"id": "b28127547_0238-0", "verdict": "same", "match": "worldofsea00moqu_0156-0"}
+{"id": "b28127547_0243-0", "verdict": "same", "match": "worldofsea00moqu_0161-0", "caption": [{"text": "DEUX LUCERNAIRES CAMPANULES SUR UNE ALGUE", "box": [534, 1596, 1292, 1621]}, {"text": "(Lucernaria octoradiata Lamarck).", "box": [665, 1645, 1179, 1681]}]}
+{"id": "b28127547_0245-0", "verdict": "same", "match": "worldofsea00moqu_0162-0", "caption": [{"text": "MÉDUSE CROISÉE", "box": [796, 2634, 1062, 2663]}, {"text": "(Rhizostoma cruciata Lesson).", "box": [710, 2683, 1157, 2725]}]}
+{"id": "b28127547_0246-0", "verdict": "same", "match": "worldofsea00moqu_0163-0", "caption": [{"text": "MÉDUSE DE GAUDICHAUD", "box": [810, 2155, 1204, 2184]}, {"text": "(Chrysaora Gaudichaudii Lesson).", "box": [766, 2222, 1263, 2260]}]}
+{"id": "b28127547_0247-0", "verdict": "same", "match": "worldofsea00moqu_0164-0", "caption": [{"text": "MÉDUSE AUX BEAUX CHEVEUX", "box": [716, 2121, 1194, 2146]}, {"text": "(Cyanæa euplocamia Lesson).", "box": [753, 2187, 1179, 2223]}]}
+{"id": "b28127547_0249-0", "verdict": "same", "match": "worldofsea00moqu_0165-0", "caption": [{"text": "LIZZIA DE KÖLLIKER (TRÈS-GROSSIE)", "box": [687, 2206, 1256, 2245]}, {"text": "(Lizzia Kœllikeri Gegenbauer).", "box": [744, 2278, 1190, 2317]}]}
+{"id": "b28127547_0253-0", "verdict": "same", "match": "worldofsea00moqu_0168-0", "caption": [{"text": "NAISSANCE DE MÉDUSES", "box": [711, 2264, 1095, 2293]}, {"text": "(D'après un dessin de M. Lacaze-Duthiers).", "box": [603, 2329, 1203, 2368]}]}
+{"id": "b28127547_0254-0", "verdict": "same", "match": "worldofsea00moqu_0171-0", "caption": [{"text": "LARVES DE MÉDUSES.", "box": [962, 1405, 1308, 1433]}]}
+{"id": "b28127547_0257-0", "verdict": "same", "match": "worldofsea00moqu_0170-0", "caption": [{"text": "Mesnel del, d'après Sars et Erhenberg.", "box": [159, 2846, 647, 2882]}, {"text": "Rapine, sc.", "box": [1694, 2845, 1847, 2877]}, {"text": "DÉVELOPPEMENT D'UNE MÉDUSE.", "box": [595, 2906, 1448, 2962]}, {"text": "(Cyanea capillata et Aurelia aurita.)", "box": [775, 2971, 1252, 3010]}, {"text": "1. 2. 3. Larve libre. — 4. 5. 6. 7. Phases diverses de la larve fixée. — 8. 9. 10. Division en disques superposés", "box": [209, 3037, 1801, 3076]}, {"text": "11. Séparation des disques. — 12. 13. 14. Développement du disque et formation de la jeune Méduse.", "box": [239, 3092, 1780, 3141]}]}
+{"id": "b28127547_0262-0", "verdict": "same", "match": "worldofsea00moqu_0173-0", "caption": [{"text": "BÉROÉ", "box": [1009, 2164, 1114, 2193]}, {"text": "(Beroe pileus Gmelin).", "box": [885, 2222, 1232, 2260]}]}
+{"id": "b28127547_0264-0", "verdict": "same", "match": "worldofsea00moqu_0175-0"}
+{"id": "b28127547_0265-0", "verdict": "same", "match": "worldofsea00moqu_0176-0", "caption": [{"text": "HYDROMÉDUSE", "box": [839, 2658, 1057, 2686]}, {"text": "(Vogtia).", "box": [885, 2727, 1010, 2763]}]}
+{"id": "b28127547_0267-0", "verdict": "same", "match": "worldofsea00moqu_0177-0", "caption": [{"text": "PHYSALIE", "box": [848, 2092, 1000, 2127]}, {"text": "(Physalia antarctica Lesson).", "box": [705, 2145, 1147, 2184]}]}
+{"id": "b28127547_0270-0", "verdict": "drop", "problem": "A second photograph of the page of b28127547_0272-0, with the tissue leaf over it."}
+{"id": "b28127547_0271-0", "verdict": "drop", "problem": "The tissue leaf over a plate."}
+{"id": "b28127547_0272-0", "verdict": "same", "match": "worldofsea00moqu_0179-0", "caption": [{"text": "DIPHYE", "box": [1052, 1932, 1171, 1960]}, {"text": "(Diphyes Bory Quoy et Gaimard).", "box": [872, 1992, 1350, 2032]}]}
+{"id": "b28127547_0277-0", "verdict": "same", "match": "worldofsea00moqu_0180-0", "caption": [{"text": "PHYSOPHORE", "box": [749, 2639, 948, 2667]}, {"text": "(Physophora hydrostatica Forskäl).", "box": [585, 2704, 1096, 2744]}]}
+{"id": "b28127547_0278-0", "verdict": "same", "match": "worldofsea00moqu_0181-0"}
+{"id": "b28127547_0281-0", "verdict": "same", "match": "worldofsea00moqu_0183-0", "caption": [{"text": "ÉTOILES DE MER.", "box": [748, 2520, 1029, 2559]}]}
+{"id": "b28127547_0282-0", "verdict": "same", "match": "worldofsea00moqu_0184-0", "caption": [{"text": "ASTÉRIE VIOLETTE", "box": [953, 1832, 1237, 1861]}, {"text": "(Uraster violaceus Müller).", "box": [886, 1884, 1303, 1923]}]}
+{"id": "b28127547_0284-0", "verdict": "same", "match": "worldofsea00moqu_0185-0", "caption": [{"text": "ASTÉRIE VUE EN DESSUS ET EN DESSOUS", "box": [739, 2434, 1427, 2468]}, {"text": "(Astropecten spinulosus Müller et Troschel).", "box": [763, 2503, 1399, 2542]}]}
+{"id": "b28127547_0285-0", "verdict": "same", "match": "worldofsea00moqu_0186-0"}
+{"id": "b28127547_0288-0", "verdict": "same", "match": "worldofsea00moqu_0188-0", "caption": [{"text": "ASTÉRIE EN PLEINE REPRODUCTION DE SES RAYONS", "box": [658, 2077, 1479, 2131]}, {"text": "Dessinée d'après le vivant (Concarneau).", "box": [801, 2145, 1375, 2184]}]}
+{"id": "b28127547_0291-0", "verdict": "same", "match": "worldofsea00moqu_0190-0", "caption": [{"text": "ASTROPHYTE VERRUQUEUX", "box": [692, 2083, 1095, 2112]}, {"text": "(Astrophyton verrucosum Müller et Troschel).", "box": [570, 2148, 1225, 2185]}]}
+{"id": "b28127547_0292-0", "verdict": "same", "match": "worldofsea00moqu_0191-0"}
+{"id": "b28127547_0293-0", "verdict": "same", "match": "worldofsea00moqu_0191-1"}
+{"id": "b28127547_0296-0", "verdict": "same", "match": "worldofsea00moqu_0194-0", "caption": [{"text": "OURSIN MAMELONÉ", "box": [976, 2040, 1261, 2074]}, {"text": "(Echinus mamillatus Lamarck).", "box": [881, 2107, 1351, 2150]}]}
+{"id": "b28127547_0298-0", "verdict": "same", "match": "worldofsea00moqu_0195-0"}
+{"id": "b28127547_0300-0", "verdict": "same", "match": "worldofsea00moqu_0197-0", "fix": {"erase": [[964, 2008, 984, 2026]]}}
+{"id": "b28127547_0302-0", "verdict": "same", "match": "worldofsea00moqu_0198-0"}
+{"id": "b28127547_0305-0", "verdict": "same", "match": "worldofsea00moqu_0199-0", "caption": [{"text": "HOLOTHURIE TUBULEUSE", "box": [654, 2269, 1033, 2293]}, {"text": "(Holothuria tubulosa Gmelin).", "box": [613, 2334, 1065, 2370]}]}
+{"id": "b28127547_0306-0", "verdict": "same", "match": "worldofsea00moqu_0200-0"}
+{"id": "b28127547_0309-0", "verdict": "same", "match": "worldofsea00moqu_0202-0", "caption": [{"text": "PÊCHE MALAISE DU TRÉPANG", "box": [578, 1784, 1043, 1818]}, {"text": "(Trepang edulis Jäger).", "box": [630, 1841, 995, 1880]}]}
+{"id": "b28127547_0310-0", "verdict": "same", "match": "worldofsea00moqu_0203-0", "caption": [{"text": "SPICULES DES TENTACULES DE SYNAPTE.", "box": [749, 1556, 1398, 1590]}]}
+{"id": "b28127547_0318-0", "verdict": "same", "match": "worldofsea00moqu_0205-0"}
+{"id": "b28127547_0320-0", "verdict": "drop", "problem": "A loose tissue leaf beside a plate."}
+{"id": "b28127547_0321-0", "verdict": "same", "match": "worldofsea00moqu_0207-0", "caption": [{"text": "Mesnel del d'après Mr Olivier Frédol", "box": [149, 2891, 596, 2926]}, {"text": "ANIMAUX MOUSSE", "box": [701, 2970, 1107, 3001]}, {"text": "(Flustra cormata)", "box": [786, 3034, 1030, 3066]}]}
+{"id": "b28127547_0325-0", "verdict": "same", "match": "worldofsea00moqu_0209-0"}
+{"id": "b28127547_0329-0", "verdict": "same", "match": "worldofsea00moqu_0213-0"}
+{"id": "b28127547_0331-0", "verdict": "same", "match": "worldofsea00moqu_0214-0"}
+{"id": "b28127547_0333-0", "verdict": "same", "match": "worldofsea00moqu_0216-0"}
+{"id": "b28127547_0335-0", "verdict": "same", "match": "worldofsea00moqu_0216-1", "caption": [{"text": "SALPE SOLITAIRE", "box": [701, 1675, 957, 1699]}, {"text": "(Salpa democratica Forskäl).", "box": [620, 1722, 1035, 1759]}]}
+{"id": "b28127547_0342-0", "verdict": "same", "match": "worldofsea00moqu_0221-0", "caption": [{"text": "TELLINE ÉLÉGANTE", "box": [943, 1030, 1237, 1058]}, {"text": "(Tellina pulcherrima Sowerby).", "box": [843, 1078, 1318, 1120]}]}
+{"id": "b28127547_0342-1", "verdict": "same", "match": "worldofsea00moqu_0221-1"}
+{"id": "b28127547_0348-0", "verdict": "same", "match": "worldofsea00moqu_0222-0", "caption": [{"text": "PHOLADE DANS LA PIERRE", "box": [802, 1924, 1219, 1951]}, {"text": "(Pholas dactylus Linné).", "box": [839, 1974, 1192, 2012]}]}
+{"id": "b28127547_0349-0", "verdict": "same", "match": "worldofsea00moqu_0223-0"}
+{"id": "b28127547_0353-0", "verdict": "same", "match": "worldofsea00moqu_0226-0"}
+{"id": "b28127547_0365-0", "verdict": "same", "match": "worldofsea00moqu_0234-0"}
+{"id": "b28127547_0367-0", "verdict": "same", "match": "worldofsea00moqu_0235-0"}
+{"id": "b28127547_0372-0", "verdict": "same", "match": "worldofsea00moqu_0239-0"}
+{"id": "b28127547_0376-0", "verdict": "same", "match": "worldofsea00moqu_0241-0"}
+{"id": "b28127547_0385-0", "verdict": "same", "match": "worldofsea00moqu_0248-1", "caption": [{"text": "PIEUX COLLECTEURS DU FRAI.", "box": [725, 2102, 1204, 2131]}]}
+{"id": "b28127547_0387-0", "verdict": "same", "match": "worldofsea00moqu_0248-0"}
+{"id": "b28127547_0389-0", "verdict": "same", "match": "worldofsea00moqu_0250-0", "caption": [{"text": "PINTADINE MÈRE AUX PERLES", "box": [654, 2506, 1109, 2540]}, {"text": "(Meleagrina margaritifera Lamarck).", "box": [611, 2562, 1161, 2601]}]}
+{"id": "b28127547_0392-0", "verdict": "same", "match": "worldofsea00moqu_0252-0", "caption": [{"text": "PERLES ET CAMÉES CHINOIS ARTIFICIELS.", "box": [777, 1689, 1427, 1723]}, {"text": "(Symphynota bialata, Lea).", "box": [900, 1737, 1303, 1775]}]}
+{"id": "b28127547_0401-0", "verdict": "same", "match": "worldofsea00moqu_0257-0", "caption": [{"text": "PINNE DE LA MÉDITERRANÉE", "box": [623, 1428, 1061, 1458]}, {"text": "(Pinna nobilis Linné).", "box": [665, 1482, 1007, 1520]}]}
+{"id": "b28127547_0412-0", "verdict": "same", "match": "worldofsea00moqu_0262-0"}
+{"id": "b28127547_0417-0", "verdict": "same", "match": "worldofsea00moqu_0265-0", "caption": [{"text": "P. Lackerbauer del. d'après Mr Olivier Fredol.", "box": [157, 2857, 719, 2891]}, {"text": "Rapine sc.", "box": [1658, 2842, 1807, 2870]}, {"text": "DÉVELOPPEMENT D'UN MOLLUSQUE NU.", "box": [491, 2921, 1477, 2973]}, {"text": "(Fionia nobilis. Alderet Hancock.)", "box": [750, 2980, 1216, 3014]}, {"text": "1. Œuf fraichement pondu. — 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. Diverses phases de son développement.", "box": [272, 3034, 1730, 3092]}, {"text": "12. Eclosion du jeune. — 13. 14. 15. 16. Quatre positions différentes du jeune pendant une révolution.", "box": [254, 3088, 1729, 3148]}, {"text": "17. Fionie en pleine ponte. — a. Paquet d'œufs enroulé. — b. Paquet d'œufs déroulé.", "box": [258, 3150, 1519, 3213]}], "fix": {"erase": [[1560, 2800, 1870, 2841]]}}
+{"id": "b28127547_0421-0", "verdict": "same", "match": "worldofsea00moqu_0267-0", "fix": {"erase": [[808, 1668, 830, 1679]]}}
+{"id": "b28127547_0423-0", "verdict": "same", "match": "worldofsea00moqu_0268-0", "caption": [{"text": "OLIVE DU PÉROU", "box": [768, 925, 1033, 954]}, {"text": "(Oliva peruviana Lamarck).", "box": [701, 977, 1100, 1016]}]}
+{"id": "b28127547_0423-1", "verdict": "same", "match": "worldofsea00moqu_0268-1", "caption": [{"text": "PTÉROCÈRE ORANGÉ", "box": [744, 1818, 1052, 1847]}, {"text": "(Pterocera aurantia Lamarck).", "box": [673, 1866, 1138, 1908]}]}
+{"id": "b28127547_0424-0", "verdict": "same", "match": "worldofsea00moqu_0269-0", "caption": [{"text": "CÔNE DAMIER", "box": [997, 1128, 1205, 1162]}, {"text": "(Conus marmoreus Linné).", "box": [915, 1186, 1300, 1224]}]}
+{"id": "b28127547_0424-1", "verdict": "same", "match": "worldofsea00moqu_0269-1"}
+{"id": "b28127547_0428-0", "verdict": "same", "match": "worldofsea00moqu_0272-0"}
+{"id": "b28127547_0437-0", "verdict": "same", "match": "worldofsea00moqu_0273-0", "caption": [{"text": "CLIO BORÉALE", "box": [768, 949, 995, 978]}, {"text": "(Clio borealis Linné).", "box": [720, 1001, 1047, 1035]}]}
+{"id": "b28127547_0438-0", "verdict": "same", "match": "worldofsea00moqu_0274-0", "caption": [{"text": "HYALE BORDÉE", "box": [1356, 1163, 1593, 1191]}, {"text": "(Hyalæa limbata d'Orbigny).", "box": [1266, 1214, 1692, 1253]}]}
+{"id": "b28127547_0438-1", "verdict": "same", "match": "worldofsea00moqu_0274-1", "caption": [{"text": "HYALE TRIDENTÉE", "box": [602, 1158, 896, 1191]}, {"text": "(Hyalæa tridentata Lamarck).", "box": [521, 1214, 967, 1248]}]}
+{"id": "b28127547_0438-2", "verdict": "drop", "problem": "One of the 42 prints of the ornament b28127547_0656-0."}
+{"id": "b28127547_0440-0", "verdict": "same", "match": "worldofsea00moqu_0276-0", "caption": [{"text": "POURPRE BOUCHE DE SANG", "box": [877, 1300, 1308, 1329]}, {"text": "(Purpura hæmastoma Lamarck).", "box": [853, 1352, 1341, 1386]}]}
+{"id": "b28127547_0441-0", "verdict": "same", "match": "worldofsea00moqu_0276-1"}
+{"id": "b28127547_0442-0", "verdict": "same", "match": "worldofsea00moqu_0267-0", "caption": [{"text": "JANTHINE COMMUNE", "box": [910, 1500, 1237, 1528]}, {"text": "(Janthina communis Lamarck).", "box": [863, 1565, 1321, 1596]}]}
+{"id": "b28127547_0448-0", "verdict": "same", "match": "worldofsea00moqu_0280-0"}
+{"id": "b28127547_0448-1", "verdict": "same", "match": "worldofsea00moqu_0280-1"}
+{"id": "b28127547_0450-0", "verdict": "same", "match": "worldofsea00moqu_0281-0"}
+{"id": "b28127547_0451-0", "verdict": "same", "match": "worldofsea00moqu_0282-0", "caption": [{"text": "SÈCHE ÉLÉGANTE", "box": [782, 1856, 1052, 1884]}, {"text": "(Sepia elegans Blainville).", "box": [730, 1907, 1119, 1946]}]}
+{"id": "b28127547_0452-0", "verdict": "same", "match": "worldofsea00moqu_0283-0"}
+{"id": "b28127547_0452-1", "verdict": "same", "match": "worldofsea00moqu_0283-1"}
+{"id": "b28127547_0455-0", "verdict": "same", "match": "worldofsea00moqu_0286-0", "caption": [{"text": "POULPE. — SÈCHE LANÇANT SON NOIR. — CALMAR.", "box": [1013, 1840, 2299, 1900]}, {"text": "Dessinés sur les croquis d'après nature d'Olivier Frédol (aquarium de Concarneau).", "box": [979, 1915, 2346, 1963]}]}
+{"id": "b28127547_0457-0", "verdict": "same", "match": "worldofsea00moqu_0284-0", "caption": [{"text": "ŒUFS DE CÉPHALOPODE (RAISINS DE MER).", "box": [583, 2111, 1270, 2150]}]}
+{"id": "b28127547_0458-0", "verdict": "same", "match": "worldofsea00moqu_0287-0", "caption": [{"text": "ŒUF DE SÈCHE.", "box": [981, 1357, 1251, 1386]}, {"text": "(Son enveloppe déchirée et sa boucle.) (Dépourvu de son enveloppe.)", "box": [531, 1405, 1574, 1448]}]}
+{"id": "b28127547_0468-0", "verdict": "same", "match": "worldofsea00moqu_0292-0"}
+{"id": "b28127547_0475-0", "verdict": "same", "match": "worldofsea00moqu_0296-0", "caption": [{"text": "ÉTIENNE GEOFFROY SAINT-HILAIRE.", "box": [682, 1182, 1232, 1215]}]}
+{"id": "b28127547_0476-0", "verdict": "same", "match": "worldofsea00moqu_0298-0", "caption": [{"text": "CUVIER.", "box": [1033, 1380, 1156, 1411]}]}
+{"id": "b28127547_0477-0", "verdict": "same", "match": "worldofsea00moqu_0299-0", "caption": [{"text": "GŒTHE.", "box": [924, 1384, 1057, 1416]}]}
+{"id": "b28127547_0495-0", "verdict": "same", "match": "worldofsea00moqu_0305-0", "caption": [{"text": "ANNÉLIDE TUBICOLE", "box": [690, 2809, 1214, 2861]}, {"text": "(SABELLE UNISPIRALE).", "box": [764, 2884, 1136, 2922]}, {"text": "Dessin de Lackerbauer, d'après nature (aquarium de Concarneau).", "box": [398, 2937, 1499, 2992]}]}
+{"id": "b28127547_0501-0", "verdict": "same", "match": "worldofsea00moqu_0310-0", "caption": [{"text": "TÉRÉBELLE COQUILLIÈRE", "box": [730, 1955, 1104, 1989]}, {"text": "(Terebella conchilega Gmelin).", "box": [701, 2007, 1156, 2046]}]}
+{"id": "b28127547_0506-0", "verdict": "same", "match": "worldofsea00moqu_0314-0", "caption": [{"text": "ALBIONE ÉPINEUSE", "box": [640, 1685, 929, 1714]}, {"text": "(Albione muricata Savigny).", "box": [578, 1736, 991, 1775]}]}
+{"id": "b28127547_0506-1", "verdict": "same", "match": "worldofsea00moqu_0314-1", "caption": [{"text": "BRANCHELLION DE LA TORPILLE", "box": [1175, 1576, 1659, 1600]}, {"text": "(Branchellion Torpedinis Savigny).", "box": [1155, 1624, 1686, 1663]}]}
+{"id": "b28127547_0510-0", "verdict": "same", "match": "worldofsea00moqu_0316-0", "caption": [{"text": "ŒUFS D'ALBIONE SUR UNE COQUILLE.", "box": [824, 2300, 1432, 2341]}]}
+{"id": "b28127547_0514-0", "verdict": "same", "match": "worldofsea00moqu_0317-0"}
+{"id": "b28127547_0515-0", "verdict": "same", "match": "worldofsea00moqu_0318-0"}
+{"id": "b28127547_0524-0", "verdict": "same", "match": "worldofsea00moqu_0324-0"}
+{"id": "b28127547_0528-0", "verdict": "same", "match": "worldofsea00moqu_0326-0", "caption": [{"text": "CIRRIPÈDE JEUNE ET LIBRE", "box": [843, 1246, 1280, 1300]}, {"text": "(Larve du Chthamalus stellatus Darwin).", "box": [749, 1314, 1360, 1353]}]}
+{"id": "b28127547_0528-1", "verdict": "same", "match": "worldofsea00moqu_0327-0", "caption": [{"text": "CIRRIPÈDE ADULTE ET ADHÉRENT", "box": [782, 2393, 1332, 2430]}, {"text": "(Balanus tintinnabulum Darwin).", "box": [796, 2446, 1304, 2492]}], "fix": {"erase": [[1030, 2490, 1070, 2510]]}}
+{"id": "b28127547_0532-0", "verdict": "same", "match": "worldofsea00moqu_0329-0"}
+{"id": "b28127547_0532-1", "verdict": "same", "match": "worldofsea00moqu_0329-1", "caption": [{"text": "TUBICINELLE DE LA BALEINE", "box": [863, 2188, 1303, 2217]}, {"text": "(Tubicinella Balænarum Lamarck).", "box": [812, 2245, 1356, 2288]}]}
+{"id": "b28127547_0533-0", "verdict": "same", "match": "worldofsea00moqu_0331-0", "caption": [{"text": "FURCULAIRES.", "box": [824, 2561, 1048, 2597]}]}
+{"id": "b28127547_0534-0", "verdict": "same", "match": "worldofsea00moqu_0332-0"}
+{"id": "b28127547_0540-0", "verdict": "same", "match": "worldofsea00moqu_0335-0"}
+{"id": "b28127547_0545-0", "verdict": "same", "match": "worldofsea00moqu_0336-0", "caption": [{"text": "SQUILLE MANTE", "box": [758, 1625, 1001, 1662]}, {"text": "(Squilla mantis Rondelet).", "box": [682, 1680, 1081, 1718]}]}
+{"id": "b28127547_0547-0", "verdict": "same", "match": "worldofsea00moqu_0338-0", "caption": [{"text": "ARAIGNÉE DE MER", "box": [777, 2031, 1066, 2060]}, {"text": "(Pisa tetraodon Leach).", "box": [753, 2075, 1110, 2117]}]}
+{"id": "b28127547_0550-0", "verdict": "same", "match": "worldofsea00moqu_0340-0", "caption": [{"text": "COROPHIE A LONGUES CORNES", "box": [900, 944, 1398, 973]}, {"text": "(Corophium longicorne Latreille).", "box": [916, 1006, 1382, 1044]}]}
+{"id": "b28127547_0556-0", "verdict": "same", "match": "worldofsea00moqu_0343-0", "caption": [{"text": "CRANGON COMMUN", "box": [991, 1348, 1270, 1377]}, {"text": "(Crangon vulgaris Fabricius).", "box": [904, 1406, 1351, 1445]}]}
+{"id": "b28127547_0557-0", "verdict": "same", "match": "worldofsea00moqu_0344-0", "caption": [{"text": "ZOÉ", "box": [976, 2297, 1038, 2326]}, {"text": "(Larve du Crabe commun).", "box": [808, 2354, 1218, 2388]}]}
+{"id": "b28127547_0560-0", "verdict": "same", "match": "worldofsea00moqu_0347-0", "caption": [{"text": "LANGOUSTE GRAINÉE.", "box": [943, 2345, 1280, 2378]}]}
+{"id": "b28127547_0562-0", "verdict": "same", "match": "worldofsea00moqu_0348-0", "caption": [{"text": "Vue en dessous.", "box": [695, 1420, 922, 1454]}, {"text": "Vue en dessus.", "box": [1458, 1420, 1672, 1452]}, {"text": "LARVES DE LANGOUSTE (PHYLLOSOMES).", "box": [854, 1500, 1477, 1551]}, {"text": "(D'après les dessins inédits communiqués par M. Gerbe.)", "box": [774, 1565, 1561, 1614]}]}
+{"id": "b28127547_0563-0", "verdict": "same", "match": "worldofsea00moqu_0348-1", "caption": [{"text": "JEUNES HOMARDS 6/1.", "box": [725, 1673, 1036, 1724]}, {"text": "(Toisième mue.)", "box": [777, 1751, 1000, 1780]}], "note": "\"Toisième\" is printed for \"Troisième\"."}
+{"id": "b28127547_0564-0", "verdict": "same", "match": "worldofsea00moqu_0349-0", "caption": [{"text": "ENGINS DE PÊCHE.", "box": [976, 1828, 1276, 1870]}]}
+{"id": "b28127547_0569-0", "verdict": "same", "match": "worldofsea00moqu_0351-0", "caption": [{"text": "PÊCHE DE LA CHEVRETTE A MARÉE BASSE.", "box": [1162, 1823, 2230, 1878]}, {"text": "Dessin de Riou, d'après la photographie du commandant L. Hautefeuille.", "box": [1099, 1896, 2298, 1963]}]}
+{"id": "b28127547_0574-0", "verdict": "same", "match": "worldofsea00moqu_0357-0"}
+{"id": "b28127547_0576-0", "verdict": "same", "match": "worldofsea00moqu_0358-0", "caption": [{"text": "HABITATION D'UN BERNARD L'ERMITE.", "box": [810, 2159, 1436, 2203]}]}
+{"id": "b28127547_0581-0", "verdict": "same", "match": "worldofsea00moqu_0355-0", "caption": [{"text": "COMBATS DE BERNARDS L'ERMITE.", "box": [1257, 1842, 2150, 1886]}, {"text": "Dessinés d'après nature (aquarium de Concarneau).", "box": [1289, 1914, 2113, 1961]}]}
+{"id": "b28127547_0585-0", "verdict": "same", "match": "worldofsea00moqu_0361-0", "caption": [{"text": "PINNOTHÈRE DES ANCIENS", "box": [720, 1357, 1114, 1386]}, {"text": "(Pinnotheres veterum Bosc).", "box": [682, 1414, 1123, 1448]}]}
+{"id": "b28127547_0595-0", "verdict": "same", "match": "worldofsea00moqu_0364-0", "caption": [{"text": "SCORPÈNE DE L'ILE DE FRANCE", "box": [635, 1998, 1142, 2032]}, {"text": "(Scorpæna nesogallica Cuvier, Valenciennes).", "box": [559, 2055, 1213, 2093]}]}
+{"id": "b28127547_0596-0", "verdict": "same", "match": "worldofsea00moqu_0367-0", "caption": [{"text": "LE MARTEAU MAILLET", "box": [972, 2273, 1318, 2302]}, {"text": "(Zygæna tudes [Cestracion Klein] Valenciennes).", "box": [787, 2321, 1507, 2364]}]}
+{"id": "b28127547_0597-0", "verdict": "same", "match": "worldofsea00moqu_0367-1", "caption": [{"text": "LE COFFRE TRIANGULAIRE", "box": [668, 1257, 1081, 1282]}, {"text": "(Ostracion triqueter Linné).", "box": [664, 1305, 1077, 1341]}]}
+{"id": "b28127547_0597-1", "verdict": "same", "match": "worldofsea00moqu_0368-0", "caption": [{"text": "MONOCENTRE DU JAPON", "box": [697, 2250, 1062, 2274]}, {"text": "(Monocentris japonicus Bloch, Schneider).", "box": [573, 2297, 1185, 2336]}]}
+{"id": "b28127547_0598-0", "verdict": "same", "match": "worldofsea00moqu_0369-0", "caption": [{"text": "ROUGET", "box": [1076, 2088, 1194, 2117]}, {"text": "(Mullus barbatus Linné).", "box": [952, 2156, 1322, 2192]}]}
+{"id": "b28127547_0600-0", "verdict": "same", "match": "worldofsea00moqu_0370-0"}
+{"id": "b28127547_0605-0", "verdict": "same", "match": "worldofsea00moqu_0372-0", "caption": [{"text": "AMPHACANTHE CERCLÉ", "box": [711, 1613, 1062, 1647]}, {"text": "(Amphacanthus doliatus Cuvier et Valenciennes).", "box": [521, 1680, 1232, 1718]}]}
+{"id": "b28127547_0607-0", "verdict": "same", "match": "worldofsea00moqu_0374-0", "caption": [{"text": "GRONDIN", "box": [782, 1913, 915, 1936]}, {"text": "(Trigla gurnardus Linné).", "box": [660, 1972, 1044, 2008]}]}
+{"id": "b28127547_0608-0", "verdict": "same", "match": "worldofsea00moqu_0375-0"}
+{"id": "b28127547_0609-0", "verdict": "same", "match": "worldofsea00moqu_0375-1"}
+{"id": "b28127547_0610-0", "verdict": "same", "match": "worldofsea00moqu_0376-0", "caption": [{"text": "LE RÉMORE OU SUCET", "box": [1000, 1556, 1337, 1586]}, {"text": "(Echeneis remora Linné).", "box": [967, 1608, 1365, 1642]}]}
+{"id": "b28127547_0616-0", "verdict": "same", "match": "worldofsea00moqu_0379-0", "caption": [{"text": "PÉGASE VOLANT", "box": [995, 1670, 1247, 1699]}, {"text": "(Pegasus volans Linné, Gmelin).", "box": [900, 1722, 1375, 1761]}]}
+{"id": "b28127547_0627-0", "verdict": "same", "match": "worldofsea00moqu_0365-0", "caption": [{"text": "PÊCHE DE NUIT: AVISO LE SYLPHE RELEVANT LE CHALUT.", "box": [948, 1768, 2408, 1822]}, {"text": "Dessin de Riou, d'après le commandant L. Hautefeuille.", "box": [1221, 1851, 2139, 1902]}]}
+{"id": "b28127547_0630-0", "verdict": "same", "match": "worldofsea00moqu_0382-0"}
+{"id": "b28127547_0631-0", "verdict": "same", "match": "worldofsea00moqu_0383-0"}
+{"id": "b28127547_0632-0", "verdict": "same", "match": "worldofsea00moqu_0384-0", "caption": [{"text": "VUE GÉNÉRALE DES VIVIERS DE CONCARNEAU.", "box": [753, 2202, 1484, 2243]}]}
+{"id": "b28127547_0633-0", "verdict": "same", "match": "worldofsea00moqu_0385-0", "caption": [{"text": "ŒUFS DE CHAT DE MER PONDUS EN CAPTIVITÉ (CONCARNEAU).", "box": [436, 2477, 1436, 2516]}, {"text": "(Squalus catulus Linné).", "box": [748, 2543, 1114, 2587]}]}
+{"id": "b28127547_0636-0", "verdict": "same", "match": "worldofsea00moqu_0387-0", "caption": [{"text": "TÊTE DE HARENG", "box": [1009, 1746, 1285, 1783]}, {"text": "(Clupea harengus Linné).", "box": [948, 1798, 1332, 1837]}]}
+{"id": "b28127547_0641-0", "verdict": "same", "match": "worldofsea00moqu_0389-0", "caption": [{"text": "UNE PÊCHE AU HARENG.", "box": [768, 1689, 1142, 1723]}]}
+{"id": "b28127547_0651-0", "verdict": "same", "match": "worldofsea00moqu_0393-0", "caption": [{"text": "PÊCHE A LA SARDINE, CÔTES DE BRETAGNE.", "box": [1132, 1835, 2243, 1936]}, {"text": "Dessin de Riou, d'après la photographie du commandant L. Hautefeuille.", "box": [1066, 1925, 2300, 2000]}]}
+{"id": "b28127547_0654-0", "verdict": "same", "match": "worldofsea00moqu_0397-0", "fix": {"erase": [[1160, 2228, 1184, 2248]]}}
+{"id": "b28127547_0657-0", "verdict": "same", "match": "worldofsea00moqu_0398-0"}
+{"id": "b28127547_0664-0", "verdict": "same", "match": "worldofsea00moqu_0401-0", "caption": [{"text": "PRÉPARATION DES MORUES A TERRE-NEUVE.", "box": [792, 1766, 1486, 1803]}]}
+{"id": "b28127547_0665-0", "verdict": "same", "match": "worldofsea00moqu_0402-0"}
+{"id": "b28127547_0674-0", "verdict": "same", "match": "worldofsea00moqu_0405-0"}
+{"id": "b28127547_0675-0", "verdict": "same", "match": "worldofsea00moqu_0406-0"}
+{"id": "b28127547_0677-0", "verdict": "same", "match": "worldofsea00moqu_0407-0", "caption": [{"text": "TORTUE CARET", "box": [839, 1433, 1066, 1462]}, {"text": "(Chelonia imbricata Schweigger).", "box": [701, 1481, 1209, 1524]}]}
+{"id": "b28127547_0678-0", "verdict": "same", "match": "worldofsea00moqu_0408-0"}
+{"id": "b28127547_0688-0", "verdict": "drop", "problem": "A second photograph of the page of b28127547_0690-0, with the tissue leaf over it."}
+{"id": "b28127547_0689-0", "verdict": "drop", "problem": "The tissue leaf over a plate."}
+{"id": "b28127547_0690-0", "verdict": "same", "match": "worldofsea00moqu_0414-0", "caption": [{"text": "PATTES D'OISEAUX PALMIPÈDES.", "box": [872, 1517, 1365, 1557]}]}
+{"id": "b28127547_0696-0", "verdict": "same", "match": "worldofsea00moqu_0415-0", "caption": [{"text": "GOELAND A MANTEAU GRIS", "box": [896, 2487, 1332, 2521]}, {"text": "(Larus argentatus Brünnich).", "box": [905, 2543, 1327, 2582]}]}
+{"id": "b28127547_0698-0", "verdict": "same", "match": "worldofsea00moqu_0416-0"}
+{"id": "b28127547_0699-0", "verdict": "same", "match": "worldofsea00moqu_0417-0", "caption": [{"text": "OISEAU DE TEMPÊTE", "box": [753, 2386, 1072, 2430]}, {"text": "(Thalassidroma pelagica Temminck).", "box": [644, 2449, 1185, 2497]}]}
+{"id": "b28127547_0700-0", "verdict": "same", "match": "worldofsea00moqu_0419-0"}
+{"id": "b28127547_0701-0", "verdict": "same", "match": "worldofsea00moqu_0419-1", "caption": [{"text": "TÊTE DE BEC-EN-CISEAUX", "box": [692, 2216, 1142, 2250]}, {"text": "(Rhynchops nigra Linné).", "box": [730, 2273, 1104, 2307]}]}
+{"id": "b28127547_0702-0", "verdict": "same", "match": "worldofsea00moqu_0420-0"}
+{"id": "b28127547_0706-0", "verdict": "same", "match": "worldofsea00moqu_0422-0"}
+{"id": "b28127547_0707-0", "verdict": "same", "match": "worldofsea00moqu_0423-0", "caption": [{"text": "PINGOUIN COMMUN", "box": [753, 1903, 1033, 1932]}, {"text": "(Alca torda Linné).", "box": [747, 1963, 1049, 2000]}]}
+{"id": "b28127547_0709-0", "verdict": "same", "match": "worldofsea00moqu_0424-0", "caption": [{"text": "MANCHOT DE PATAGONIE", "box": [777, 2083, 1161, 2112]}, {"text": "(Aptenodytes patagonica Gmelin).", "box": [717, 2148, 1212, 2186]}]}
+{"id": "b28127547_0710-0", "verdict": "same", "match": "worldofsea00moqu_0425-0", "caption": [{"text": "PÉTREL DAMIER", "box": [986, 1784, 1232, 1818]}, {"text": "(Procellaria capensis Latham).", "box": [890, 1857, 1327, 1895]}]}
+{"id": "b28127547_0711-0", "verdict": "same", "match": "worldofsea00moqu_0426-0", "caption": [{"text": "HIRONDELLE DE MER", "box": [777, 1751, 1100, 1780]}, {"text": "(Sterna hirundo Linné).", "box": [751, 1817, 1108, 1850]}]}
+{"id": "b28127547_0713-0", "verdict": "same", "match": "worldofsea00moqu_0427-0", "fix": {"erase": [[808, 2354, 830, 2367]]}}
+{"id": "b28127547_0714-0", "verdict": "same", "match": "worldofsea00moqu_0428-0", "caption": [{"text": "PAILLE-EN-QUEUE PHAÉTON", "box": [809, 1602, 1235, 1639]}, {"text": "(Phaeton phœnicurus Latham).", "box": [785, 1670, 1271, 1708]}]}
+{"id": "b28127547_0717-0", "verdict": "same", "match": "worldofsea00moqu_0431-0", "fix": {"erase": [[1186, 1400, 1230, 1470]]}}
+{"id": "b28127547_0721-0", "verdict": "same", "match": "worldofsea00moqu_0434-0", "caption": [{"text": "CORMORAN ORDINAIRE", "box": [763, 2155, 1100, 2184]}, {"text": "(Phalacrocorax carbo Cuvier).", "box": [711, 2206, 1156, 2245]}]}
+{"id": "b28127547_0723-0", "verdict": "same", "match": "worldofsea00moqu_0435-0", "caption": [{"text": "GRAND PINGOUIN", "box": [815, 2031, 1081, 2060]}, {"text": "(Pinguinus impennis Ch. Bonaparte).", "box": [682, 2094, 1215, 2131]}]}
+{"id": "b28127547_0724-0", "verdict": "same", "match": "worldofsea00moqu_0436-0", "caption": [{"text": "PLONGEON IMBRIM", "box": [972, 1998, 1251, 2027]}, {"text": "(Colymbus glacialis Linné).", "box": [918, 2057, 1319, 2094]}]}
+{"id": "b28127547_0734-0", "verdict": "same", "match": "worldofsea00moqu_0441-0", "caption": [{"text": "VÖGELBERG.", "box": [981, 2502, 1176, 2533]}]}
+{"id": "b28127547_0747-0", "verdict": "same", "match": "worldofsea00moqu_0448-0"}
+{"id": "b28127547_0750-0", "verdict": "same", "match": "worldofsea00moqu_0450-0"}
+{"id": "b28127547_0762-0", "verdict": "same", "match": "worldofsea00moqu_0458-0", "caption": [{"text": "NARWAL", "box": [1024, 1927, 1157, 1956]}, {"text": "(Monodon monoceros Linné).", "box": [889, 1991, 1300, 2034]}]}
+{"id": "b28127547_0766-0", "verdict": "same", "match": "worldofsea00moqu_0463-0", "caption": [{"text": "BALEINE DU GROENLAND", "box": [924, 2433, 1309, 2468]}, {"text": "(Balæna mysticetus Linné).", "box": [896, 2496, 1337, 2540]}]}
+{"id": "b28127547_0774-0", "verdict": "same", "match": "worldofsea00moqu_0468-0", "caption": [{"text": "BALEINE HARPONNÉE.", "box": [896, 2269, 1232, 2298]}]}
+{"id": "b28127547_0779-0", "verdict": "same", "match": "worldofsea00moqu_0462-0", "caption": [{"text": "PÊCHE ET DÉPÈCEMENT DE LA BALEINE.", "box": [1159, 1856, 2177, 1909]}, {"text": "Dessin de Morel-Fatio, d'après des documents inédits.", "box": [1225, 1936, 2106, 1992]}]}
+{"id": "b28127547_0795-0", "verdict": "same", "match": "worldofsea00moqu_0480-0", "caption": [{"text": "OTARIES SUR LA PLAGE.", "box": [1281, 1883, 1882, 1929]}, {"text": "Vélin du Muséum, peint par Bocourt, d'après M. Milne Edwards.", "box": [1045, 1958, 2138, 2014]}]}
+{"id": "b28127547_0797-0", "verdict": "same", "match": "worldofsea00moqu_0477-0", "caption": [{"text": "PHOQUE", "box": [858, 1850, 986, 1880]}, {"text": "(Phoca vitulina Linné).", "box": [749, 1914, 1093, 1946]}]}
+{"id": "b28127547_0807-0", "verdict": "same", "match": "worldofsea00moqu_0482-0", "caption": [{"text": "MORSE ET SES PETITS", "box": [806, 1547, 1152, 1576]}, {"text": "(Trichechus rosmarus Linné).", "box": [752, 1604, 1207, 1640]}]}
+{"id": "b28127547_0812-0", "verdict": "same", "match": "worldofsea00moqu_0484-0", "caption": [{"text": "LOUTRE DE MER", "box": [943, 2007, 1204, 2037]}, {"text": "(Enhydris marina Fleming).", "box": [860, 2074, 1280, 2113]}]}
+{"id": "b28127547_0813-0", "verdict": "same", "match": "worldofsea00moqu_0485-0"}
+{"id": "b28127547_0826-0", "verdict": "same", "match": "worldofsea00moqu_0489-0", "caption": [{"text": "TÊTE D'OURS BLANC", "box": [853, 1139, 1175, 1177]}, {"text": "(Thalarctos maritimus Gray).", "box": [786, 1210, 1237, 1253]}]}

@@ -18,7 +18,7 @@ from scipy import ndimage as nd
 import model
 from align import align, darkness, warp
 from ink import area_of, bare, draw, even, fill, heal, in_color, lay_over, patch, save, steady
-from page import INK, SQUARE, box_around, extent, find_rules, flatten, grow, label_sums, load, overlap, paint, save_list, scale, union
+from page import INK, SQUARE, box_around, extent, find_rules, flatten, grow, has_corners, label_sums, load, overlap, paint, save_list, scale, union
 
 MARGIN, WIDER = 60, 120
 DIRT = "erase", "specks", "borrow", "fill"
@@ -34,9 +34,9 @@ def swap(picture):
         return (np.array(corners) @ a.T + b.T).round(1).tolist()
 
     def boxes(places):
-        return [box_around(points([(x, y) for x in place[::2] for y in place[1::2]])) for place in places]
+        return [points(place) if has_corners(place) else box_around(points([(x, y) for x in place[::2] for y in place[1::2]])) for place in places]
 
-    fix |= {key: boxes(fix[key]) for key in ("restore", *DIRT) if key in fix}
+    fix |= {key: boxes(fix[key]) for key in ("restore", "tint", *DIRT) if key in fix}
     if "rect" in fix:
         fix["rect"] = boxes([fix["rect"]])[0]
     return dict(picture, scan=other["scan"], ppi=other["ppi"], rect=boxes([picture["rect"]])[0], text=[], fix=fix,
@@ -102,7 +102,8 @@ def cut(folder, scan, pictures, everything, asked):
     out = []
     for picture in pictures:
         fix, signed = picture["fix"], [box_around(piece["corners"]) for piece in picture["lettering"]]
-        rect = union([fix.get("rect", picture["rect"]), *signed])
+        area = fix.get("rect", picture["rect"])
+        rect = union([box_around(area) if has_corners(area) else area, *signed])
         margin = MARGIN * k
         fits = [a for a in asked if a["scan"] == scan and overlap(grow(rect, margin / 3, gray.size), a["crop"]) == 1]
         best = (0, None)
@@ -124,7 +125,8 @@ def cut(folder, scan, pictures, everything, asked):
         seen = nd.binary_dilation(drawn > 65, SQUARE, iterations=2)
         mask = nd.binary_fill_holes(seen)
         if boxed:
-            mask[:] = True
+            mask[:] = not has_corners(area)
+            paint(mask, [area], True, crop[:2])
             paint(mask, picture["text"], False, crop[:2], by=round(4 * k))
         paint(mask, [p["rect"] for p in everything if p["id"] != picture["id"] and overlap(p["rect"], rect) < .5], False, crop[:2], by=8)
         beyond = [i for i, s in enumerate(nd.find_objects(lines), 1)
@@ -143,7 +145,13 @@ def cut(folder, scan, pictures, everything, asked):
         if not (ink > .1).any():
             out.append(dict(picture, warnings=["empty"], touches=""))
             continue
-        ink = in_color(scan, crop, ink) if picture["color"] else steady(ink, even(gray, crop), k)
+        if picture["color"]:
+            whole, tinted = np.zeros((2, *mask.shape), bool)
+            paint(whole, fix.get("restore", ()), True, crop[:2])
+            paint(tinted, fix.get("tint", ()), True, crop[:2])
+            ink = in_color(scan, crop, ink, whole & mask, tinted & mask, k)
+        else:
+            ink = steady(ink, even(gray, crop), k)
         ink, plain = with_and_without(ink, picture, crop, k)
         bounds = extent(np.maximum(ink, plain) > .1)
         sides = zip("ltrb", (bounds[0], bounds[1], right - left - bounds[2], bottom - top - bounds[3]), (left, top, gray.width - right, gray.height - bottom))
@@ -189,16 +197,17 @@ def by_scan(pictures):
 
 
 def run(folder, asking):
-    originals = json.loads((folder / "pictures.json").read_text())
     checked = {a["id"]: a for f in sorted(folder.glob("answers*.jsonl")) for a in map(json.loads, f.read_text().splitlines())}
+    verdicts = {i: a["verdict"] for i, a in checked.items()}
+    originals = [p for p in json.loads((folder / "pictures.json").read_text()) if verdicts.get(p["id"]) != "drop"]
     fixes = {i: a.get("fix", {}) for i, a in checked.items()}
     for p in originals:
-        p["caption"] = checked.get(p["id"], {}).get("caption", p["caption"])
+        p |= {key: checked[p["id"]][key] for key in ("caption", "match") if key in checked.get(p["id"], {})}
         p["text"] += [line["box"] for line in p["caption"] if line["box"] not in p["text"]]
         if "turned" in p and not Path(p["scan"]).exists():
             Path(p["scan"]).parent.mkdir(exist_ok=True)
             Image.open(p["turned"]["scan"]).rotate(p["turned"]["degrees"], expand=True).save(p["scan"])
-    pictures = [dict(p, fix=fixes.get(p["id"], {}), lettering=checked.get(p["id"], {}).get("lettering", [])) for p in originals if checked.get(p["id"], {}).get("verdict") != "drop"]
+    pictures = [dict(p, fix=fixes.get(p["id"], {}), lettering=checked.get(p["id"], {}).get("lettering", [])) for p in originals if verdicts.get(p["id"]) != "same"]
     pictures = [swap(p) if "other" in p["fix"] else p for p in pictures]
     (folder / "cut").mkdir(exist_ok=True)
     todo, done = pictures, {}

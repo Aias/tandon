@@ -28,10 +28,10 @@ def look(scan):
     page, data = Image.open(scan).convert("RGB"), io.BytesIO()
     small = page.copy()
     small.thumbnail((LONGEST_SIDE, LONGEST_SIDE))
-    small.save(data, "PNG")
+    small.save(data, "JPEG", quality=90)
     body = {
         "model": MODEL, "state": {"page": "scan"}, "questions": QUESTIONS,
-        "assets": {"scan": {"type": "image", "format": "png", "data_base64": base64.b64encode(data.getvalue()).decode()}},
+        "assets": {"scan": {"type": "image", "format": "jpeg", "data_base64": base64.b64encode(data.getvalue()).decode()}},
     }
     headers = {"Authorization": f"Bearer {os.environ['TYPESAFE_API_KEY']}", "Content-Type": "application/json", "TypeSafe-Danger-Zone-Images": "true", "User-Agent": "python"}
     request = urllib.request.Request("https://api.typesafe.ai/v1/systemone", json.dumps(body).encode(), headers)
