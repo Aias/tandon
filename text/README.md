@@ -30,4 +30,6 @@ The marks and pictures are where the print has them, even in the middle of a sen
 
 `book/corrections.json` lists mistakes in the printed text. Each one names a page and a word that appears once on it, and the chapter itself does not change. Its `kind` is `misprint` when the right word or number is spelled or printed wrong, and `mistranslation` when the translator chose a wrong one. Readers see both kinds the same way.
 
+`book/additions.json` lists the pictures that only the French book has. Each one names a page and the words after which it appears, with a caption in English. [`NOTES.md`](../NOTES.md#where-the-french-pictures-go) says how we chose the places.
+
 `book/credits.json` says who made each picture: `signatures` matches the names inside the pictures, and `plates` lists the credits of the full-page plates, which only the French book prints.
