@@ -234,6 +234,21 @@ a {
   }
 }
 
+footer {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 0 var(--margin) 6rem;
+  color: var(--faint);
+  font-size: 1rem;
+  font-variant-numeric: lining-nums;
+
+  & p {
+    margin-top: 0.75em;
+    text-indent: 0;
+    text-align: left;
+  }
+}
+
 figure {
   flex: none;
   display: grid;

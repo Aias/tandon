@@ -40,6 +40,20 @@ Moquin-Tandon (1804–1863) died when the book was almost finished. The family p
 - Some of the pictures are color plates, 5 from the English book and 18 more from the French one. The scripts take away the yellow of the paper and leave the colors of the inks.
 - Most plates have a named artist and engraver, so credits can be part of the data from the start.
 
-## Open questions
+## The website
 
-- Which license should we use? Noah puts its pictures under CC0 and its code under the GPL.
+The website is a folder of files, so it doesn't need a server of its own. After you make the pictures with the scripts in [`pictures/`](pictures/README.md), these commands build it and publish it to [tandon.barnsworthburning.net](https://tandon.barnsworthburning.net):
+
+```sh
+uv run site/build.py out
+bunx wrangler deploy
+```
+
+## License
+
+Anyone may use, change, and share this work, for any purpose.
+
+- **The book:** the text and the pictures were printed in the 1860s and are in the public domain.
+- **What we made from it:** [CC0](book/LICENSE), with no conditions. That includes the transcription, the corrections, the translated captions, the finished pictures and their descriptions, everything in `book/` and `work/`, and our notes. You don't have to ask us or credit us.
+- **Code:** the [GNU General Public License](LICENSE), version 3 or later, for the scripts in `pictures/`, `text/`, and `site/`. If you share a changed version, you share its code under this license too.
+- **Font:** Sorts Mill Goudy is under the [SIL Open Font License](site/fonts/SortsMillGoudy-OFL.txt).

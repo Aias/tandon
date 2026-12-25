@@ -13,7 +13,7 @@ uv run text/pieces.py work/scans/original/en/worldofsea00moqu_{0008..0500}.jp2 w
 uv run text/read.py work/en/text/pieces work/en/text/second worldofsea00moqu_{0008..0500}
 uv run text/compare.py work/en/text work/scans/original/en work/scans/original/worldofsea00moqu_djvu.xml
 uv run text/join.py work/en/text book
-uv run site/build.py .context/site
+uv run site/build.py out
 ```
 
 ## The chapters
