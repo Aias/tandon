@@ -20,3 +20,7 @@ Mark everything that is not running text:
 - `[caption] ` starts each line of a caption.
 - `[foot] ` starts a printer's mark at the bottom of the page, such as `[foot] E 2`.
 - `[note] ` starts each line of a footnote.
+- `[verse] ` starts each line of a poem, and of its source if that has a line of its own.
+- `[row] ` starts each row of a table, the contents, or the index. Put ` | ` between the columns instead of dots or spaces. If a page has two columns of entries, write the left one first.
+
+Leave out library stamps and handwriting.

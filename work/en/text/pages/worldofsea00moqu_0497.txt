@@ -1,0 +1,100 @@
+[head] 445
+[title] INDEX.
+[title] A.
+[row] PAGE
+[row] Acalephæ | 132
+[row] Acephalous Mollusks | 184
+[row] Actinaria | 84
+[row] Action of waves | 9
+[row] Agara | 38
+[row] Alaria | 40
+[row] Albatross | 368
+[row] Albione | 274
+[row] Algæ | 29
+[row] Ambergris | 403
+[row] Ammonite | 255
+[row] Amœbinæ | 64
+[row] Amphorina Alberti | 229
+[row] Analysis of Sea-Water | 5
+[row] Anatifera | 284
+[row] Anchovy | 349
+[row] Anecdotes of the Polar Bear | 440
+[row] Anemones | 122
+[row] Anemones as food | 130
+[row] Anemone and Hermit-Crab | 315
+[row] Angler, The | 331
+[row] Annelida | 262
+[row] Aplysiæ | 225
+[row] Apolemia | 149
+[row] Aquariums | 21
+[row] Archer Fish | 331
+[row] Arctic Gull | 379
+[row] Area of Seas | 1
+[row] Aristotle’s Lantern | 165
+[row] Artificial Oyster-Banks | 205
+[row] Ascidiæ | 179
+[row] Asterias | 151
+[row] Astræa | 95
+[row] Atlantic Ocean | 1
+[row] Aurelia phosphorica | 27
+[title] B.
+[row] Bay of Arcachon | 206
+[row] Beautiful-haired Medusa | 138
+[row] Beroe | 141
+[row] Biphora | 281
+[row] Birth of the Anemone | 128
+[row] Birth of the Medusa | 138
+[row] Bivalves | 177
+[row] Black Duck, The | 374
+[row] Bladder Wrack, The | 49
+[row] Bloody-mouthed Purpura | 240
+[row] Bone of the Cuttle-Fish | 247
+[row] Boring of the Teredo | 193
+[row] PAGE
+[row] Boucholeur in his Acon | 214
+[row] Brain of Cephalous Mollusks | 235
+[row] Branchions | 292
+[row] Breakers | 9
+[row] Bryozoa | 172
+[row] Byssus of the Bivalves | 190
+[title] C.
+[row] Calmar | 244
+[row] Campanularia | 86
+[row] Cape Pigeon | 377
+[row] Capture of the Dolphins | 407
+[row] Caulerpa | 33
+[row] Cephalopod, A | 251
+[row] Cephalopods | 243
+[row] Cephalous Mollusks | 225
+[row] Cetacea | 396
+[row] Chain of Salpas | 182
+[row] Chalk (Work of Life) | 67
+[row] Chemical Constitution of Sea-Water | 5
+[row] Chinese Pearls | 218
+[row] Cils or Cilia | 73
+[row] Cirrhopoda | 283
+[row] Claires of Marennes | 208
+[row] Clio Borealis | 237
+[row] Coast Line | 3
+[row] Cod, The | 350
+[row] Colour of Sea | 4
+[row] Coral | 107
+[row] Coral Island | 105
+[row] Coral Ornaments | 116
+[row] Common Teredo | 192
+[row] Cormorants | 386
+[row] Coronula of the Whale | 289
+[row] Conus marmoreus | 233
+[row] Crab moulting | 295
+[row] Craw-Fish | 307
+[row] Crinoïdea | 159
+[row] Crustaceans | 295
+[row] Culture of the Mussel | 212
+[row] Curing the Cod | 352
+[row] Currents: their Causes | 7
+[row] Cuvier | 260
+[row] Cypræa cervina | 233
+[title] D.
+[row] Dendronotus arborescens | 228
+[row] Depth of Ocean | 3
+[row] Development of Algæ | 45

@@ -1,0 +1,21 @@
+[title] LIST OF PLATES.
+[row] PLATE
+[row] I. | Sea Weeds | *To face Page* | 29
+[row] II. | Reproduction and Germination of Algæ | „ | 49
+[row] III. | Reproduction and Development of an Infusore | „ | 57
+[row] IV. | Radiated Animals | „ | 65
+[row] V. | Corals | *Frontispiece*.
+[row] VI. | Development of Corals | *To face Page* | 111
+[row] VII. | Sea Anemones | „ | 129
+[row] VIII. | Development of a Medusa | „ | 139
+[row] IX. | Animal Moss | „ | 175
+[row] X. | Development of a Naked Mollusc | „ | 230
+[row] XI. | A Cuttle-fish making his Cloud.—A Poulpe.
+[row] | —A Calmar | „ | 248
+[row] XII. | Annelida Tubicola | „ | 266
+[row] XIII. | Shrimping at Low Tide | „ | 310
+[row] XIV. | Combat of Hermit Crabs | „ | 312
+[row] XV. | Night Fishing: Hauling in the Net | „ | 320
+[row] XVI. | Fishing for Sardines off the Coast of Brittany | „ | 346
+[row] XVII. | Catching and Cutting up the Whale | „ | 413
+[row] XVIII. | Sea Lions upon the Ice | „ | 429

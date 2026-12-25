@@ -1,0 +1,111 @@
+[head] 446 INDEX.
+[row] PAGE
+[row] Development of the Chicken in the
+[row] Egg | 389
+[row] Diphyda | 147
+[row] Distribution of Marine Life | 17
+[row] Dolphins | 405
+[row] Dragon Leech | 277
+[row] Dredging | 19
+[title] E.
+[row] Earthquakes, Action on Sea | 10
+[row] Echini | 161
+[row] Echinus mamillatus | 162
+[row] Eggs of the Albione | 276
+[row] Eggs of the Cuttle-Fish | 249
+[row] Eggs of the Dog-Fish | 339
+[row] Eggs of the Oysters | 200
+[row] Eider-Duck | 394
+[row] Embryo of a Mollusk | 230
+[row] Eolis | 227
+[row] Equinoctial Current | 11
+[row] Eschara | 175
+[row] Eunice sanguinea | 262
+[row] Expanded Polypes | 102
+[row] Extraordinary Powers of Sea-Cucum-
+[row] bers | 168
+[title] F.
+[row] Fecundity of Fish | 334
+[row] Fields of Ice | 13
+[row] Fins | 327
+[row] Fish | 319
+[row] Fish Ponds at Concarneau | 338
+[row] Fishing for the Tunny | 355
+[row] Flustra, The | 175
+[row] Flying Horse | 333
+[row] Foraminifera | 60
+[row] Fresh-water Polype | 75
+[row] Foot of the Gasteropods | 187
+[row] Frozen Seas | 12
+[row] Fur of the Sea Otter | 434
+[title] G.
+[row] Geoffroy St. Hilaire | 257
+[row] Gerardia (magnified) | 93
+[row] Gilded Botrylla | 180
+[row] Glaucus | 227
+[row] Gorgonia | 101
+[row] Group of Oysters | 200
+[row] Great Penguin | 387
+[row] Greenland Whale | 413
+[row] Gurnard, The | 328
+[row] Gulf Stream | 11
+[row] Gulf Weed | 35
+[title] H.
+[row] Hammer-headed Shark | 321
+[row] Hassar, The | 335
+[row] Hawk’s-bill Turtle | 359
+[row] Head of the Merganser | 371
+[row] PAGE
+[row] Head of the Skimmer | 371
+[row] Head of the Polar Bear | 438
+[row] Herring Fishing | 344
+[row] Herrings | 341
+[row] Hermit Crab | 312
+[row] Holothuria | 167
+[row] Humboldt’s Current | 10
+[row] Hydra viridis | 75
+[title] I.
+[row] Icebergs | 13
+[row] Indian Ocean | 2
+[row] Influence of Temperature on the
+[row] Motion of Water | 7
+[row] Infusoria | 52
+[row] Instinct | 80
+[row] Isidæ | 112
+[row] Island of St. Kilda | 384
+[title] J.
+[row] Janthina communis | 231
+[row] Jaws of the Univalves | 234
+[title] K.
+[row] Kelp | 50
+[title] L.
+[row] Large Sea Weeds | 14
+[row] Larvæ of Medusa | 139
+[row] „ Ascidiæ | 185
+[row] „ Craw-fish | 308
+[row] Laminaria, The | 38
+[row] Leeches | 273
+[row] Lethargy of Rotifers | 293
+[row] Life in the Ocean World | 14
+[row] Lizzia Kœllikeri | 135
+[row] Lobster Crates | 309
+[row] Logger-headed Turtles | 358
+[row] Long-horned Corophium | 300
+[row] Locomotion of Star-fish | 152
+[row] „ Echinus | 164
+[title] M.
+[row] Mascaret, The | 9
+[row] Mälstrom, The | 9
+[row] Madrepores | 94
+[row] Macciotta | 108
+[row] Mantle of the Mollusks | 177
+[row] Mantis Crab | 296
+[row] Marine Bull-head | 324
+[row] Meandrina | 96
+[row] Medusa, Birth of | 104
+[row] Medusæ | 132
+[row] Melitæa | 112
+[row] Melanosperms | 34
+[row] Milky Sea, The | 25
+[row] Microscopic Plants | 30
+[row] Monads | 54

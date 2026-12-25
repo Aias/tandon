@@ -1,0 +1,120 @@
+[head] INDEX. 447
+[row] PAGE
+[row] Monozoa | 67
+[row] Modiola lithophaga | 187
+[row] Modiolas in rock | 189
+[row] Mother-of-Pearl | 216
+[row] Monocentris of Japan | 322
+[row] Morse | 428
+[row] Musical Coral | 100
+[row] Mutilation of the Anemone | 129
+[row] Multivalves | 177
+[row] Mussel, The | 210
+[row] Murex | 240
+[title] N.
+[row] Natives | 209
+[row] Nacre | 210
+[row] Nautilus | 254
+[row] Narwhal | 409
+[row] Nereocystis | 41
+[row] Neptune’s Glove | 72
+[row] Nerita polita | 236
+[row] Nereidæ | 264
+[row] Nests and Eggs | 382
+[row] Northern Diver | 388
+[title] O.
+[row] Oceans, The | 1
+[row] Olivia Peruviana | 232
+[row] Organisation of Bryozoa | 174
+[row] Origin of Mussel Culture | 212
+[row] Oysters | 195
+[row] „ Fishing | 203
+[row] „ Culture | 204
+[title] P.
+[row] Pacific Ocean | 2
+[row] Padina pavonia | 33
+[row] Parasites of Infusores | 58
+[row] „ Star-fish | 157
+[row] Paramecium aurelia | 58
+[row] Paris, a Necropolis | 67
+[row] Patagonian Penguin | 376
+[row] Perforated Thallassiophyllium | 31
+[row] Pennatula | 117
+[row] Pearls | 216
+[row] Pearl Fishery | 218
+[row] Pelicans | 372
+[row] Penguin | 375
+[row] Phosphorescence | 24
+[row] Pholas in a Piece of Wood | 188
+[row] Physiognomy of Sea Animals | 17
+[row] Physalia | 145
+[row] Physophora | 148
+[row] Pinna nobilis | 223
+[row] Pinnotheres veterum | 317
+[row] Pipe Fish | 335
+[row] Pilchard Fishery | 346
+[row] Pisciculture at Huningue | 336
+[row] Plants of the Sea | 29
+[row] Pororora, The | 9
+[row] Poritidæ | 97
+[row] PAGE
+[row] Portuguese Man-of-War | 145
+[row] Porpoise | 409
+[row] Polyzoa | 67
+[row] Polypes | 75
+[row] Polypiers | 82
+[row] Propagation of Plants | 42
+[row] „ „ Infusores | 57
+[row] „ „ Polypes | 79
+[row] „ „ Coral Polypes | 111
+[row] „ „ Star-fish | 155
+[row] Pyrosoma | 181
+[title] R.
+[row] Razor Shells | 188
+[row] Remarkable Pearls | 222
+[row] Red Mullet | 323
+[row] Reproduction of Fish | 332
+[row] Red Coral Polype | 110
+[row] Red Dock-leaved Delesseria | 33
+[row] Rhodosperms | 34
+[row] Rorquals | 416
+[row] Rotifera | 291
+[title] S.
+[row] Saltness of Sea | 6
+[row] Sardine, The | 346
+[row] Sargasso Sea, The | 35
+[row] Scorpæna, The | 320
+[row] Sea Birds | 366
+[row] Sea Cucumbers | 167
+[row] Sea Eggs | 163
+[row] Sea Fleas | 317
+[row] Sea Grapes | 248
+[row] Sea Hares | 225
+[row] Sea Horse | 327
+[row] Seals | 422
+[row] Seals of the Somme | 424
+[row] Sea Lungs | 137
+[row] Sea Mouse | 265
+[row] Sea Nettles | 140
+[row] Sea Otter | 432
+[row] Sea Parrot | 383
+[row] Sea Pens | 117
+[row] Sea Spiders | 297
+[row] Sea Swallow | 378
+[row] Sea Unicorn | 409
+[row] Sea Urchins | 161
+[row] Sea Weed as Manure | 50
+[row] Sea Wolf | 325
+[row] Sennal-Fish, The | 329
+[row] Serpulæ | 267
+[row] Sertularia | 87
+[row] Sheldrakes | 385
+[row] Ship-Barnacles | 285
+[row] Shrimps | 303
+[row] Solar Microscope | 53
+[row] South American Pearl-Fishery | 218
+[row] Sperm Whale | 399
+[row] Spiculæ of Coral | 108
+[row] Spiculæ of Sponges | 73
+[row] Spiral Shells: Reason of Construc-
+[row] tion | 230
