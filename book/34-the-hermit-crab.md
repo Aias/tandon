@@ -30,11 +30,13 @@ Another species of the crab has a companion in the *mantle anemone*, and we are 
 
 It is also well known that one of the annelids, the *double-lined Nereida*, enters into a more intimate friendship with the hermit-crab, it even lives in the same shell and shares with the crustacean his lodging. The fishers of Weymouth who know this peculiarity, when they want the worm—which is an excellent bait—seek for it by breaking the shell tenanted by a hermit.
 
+---
+
 A hermit has been known, when he could not suit himself with a shell, to make a home in a sponge. Another was discovered inhabiting a hole in a piece of pumice-stone. In the Zoological Gardens in Paris, in 1861, there was a hermit-crab who had actually taken up his abode inside a living anemone; he trailed it along with him wherever he chose. The anemone, when not very much shaken, extended out his tentacles, and appeared not in the least disconcerted at the strange occupancy of his digestive pouch. But this singular fact is productive of many questions, to which it is difficult even to suggest an answer. How did the anemone eat? Was it fed by the ejectments of the crab? How came it to pass that the strong solvent fluids which the surface of the stomach of the zoophyte exudes, did not take effect on the unprotected body of the hermit?
 
 ---
 
-There is a little creature—a member of this tribe ot crustaceans —which selects a flat stone and lying down upon it, so protects its back; it keeps the stone in this position by means of two of its hindmost claws. The *Dromia* belong to the order *Anomoura*, <pb n="317" facs="worldofsea00moqu_0361"/> and are generally found covered by the single valve of a shell, which they also hold in its position by their claws, and thus carry about with them a shield.
+There is a little creature—a member of this tribe of crustaceans —which selects a flat stone and lying down upon it, so protects its back; it keeps the stone in this position by means of two of its hindmost claws. The *Dromia* belong to the order *Anomoura*, <pb n="317" facs="worldofsea00moqu_0361"/> and are generally found covered by the single valve of a shell, which they also hold in its position by their claws, and thus carry about with them a shield.
 
 Mr. Spencer Bate put into a glass of water some *sea-fleas*, along with some green ulva; he was surprised to find that in a couple of hours the little creatures had rolled the sea-weed into a tube, in which they were safely and peacefully housed, thrusting their head and antennæ out of the end of their sea-weed pipe.
 
