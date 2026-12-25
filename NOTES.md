@@ -234,7 +234,7 @@ We copy the English text as it is printed. [`book/corrections.json`](book/correc
 
 Claude Opus compared the English text with the French, and GPT Astra then tried to disprove each mistake that it found. We kept the ones that both models were sure of, and a few that the book itself proves, such as wrong page numbers in the index. We left out loose translations and changes that Hart may have made on purpose.
 
-Few of them are misprints. Most are slips by Hart, and some kinds come back again and again:
+About a quarter are misprints, such as "1759" for 1579 on page 223. The rest are slips by Hart, and some of them come back again and again. A few could be either: "roots" for "rocks" on page 16 may be the printer misreading Hart's handwriting, so we call it a misprint.
 
 - **Words that look alike in the two languages.** Ambergris comes from "pulpy mussels" on page 403, where the French has "Poulpes musqués", musky octopuses. "Grêle", slender, became "grey" on pages 143 and 227.
 - **Opposites.** Page 49 says that seaweed washes up in "eastern Europe", where the French has "côtes occidentales".
