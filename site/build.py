@@ -59,7 +59,7 @@ def edit(text):
 
 def page_start(mark, heading):
     number, scan = re.match(r'<pb n="(\w+)" facs="(\w+)"', mark).groups()
-    return f'<span class="page" id="p{number}"><a href="{archive(scan)}">p. {number}</a> <span>{heading}</span></span>'
+    return f'<span class="page" aria-hidden="true"><a href="{archive(scan)}" tabindex="-1">p. {number}</a> <span id="p{number}">{heading}</span></span>'
 
 
 def credit(picture):
