@@ -13,8 +13,11 @@ SITE = Path(__file__).parent
 BOOK = SITE.parent / "book"
 COLUMN = 4.125  # inches
 BAND = "b28127547_0129-0"
+NEAR = 150  # words
+WIDEST = 2.25
 FIGURE = r"!\[(.*?)\]\((.*?)\)"
-MARK = r"(!\[.*?\]\(.*?\)|<pb .*?/>)"
+ROW = "\uE003"
+MARK = r"(\uE003.*?\uE003|<pb .*?/>)"
 TITLE = r"((?:Plate )?(?:(?!A [A-Z]?[a-z])(?:\d\.(?= [A-Z]{2})|[^\sa-z*(\d]+(?:\d\.)?)(?:\s|$))*)(.*)"
 WRONG = "\uE000{}\uE001{}\uE002"
 SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bMM)(?<!\bMessrs)(?<!\bDr)(?<!\bSt)(?<!\bfig)(?<!\bfigs)[.!?][”)]*(?:\[\^\d\])?\s+(?=[“A-Z*<\uE000])"
@@ -29,13 +32,14 @@ def inline(text):
     text = re.sub(r"\*(.+?)\*", r"<i>\1</i>", html.escape(text, False))
     text = re.sub(r"\b(\d+)/(\d+)", r'<span class="numerator">\1</span>⁄<span class="denominator">\2</span>', text)
     text = re.sub(r"\[\^(\d)\]", r'<sup><a href="#note-\1" id="mark-\1">\1</a></sup>', text).replace("\\\n", "<br>")
-    return re.sub(WRONG.format(r"(\d+)", "(.+?)"), correction, text)
+    return re.sub(f"([(“‘]*){WRONG.format(r'(\d+)', '(.+?)')}([.,;:!?’”)]*)", correction, text)
 
 
 def correction(wrong):
-    number, printed = wrong.groups()
+    """Marks the printed words and explains them in a pop-up. The punctuation around them can't move to another line."""
+    before, number, printed, after = wrong.groups()
     right = CORRECTIONS[int(number)]
-    return (f'<span class="wrong"><button popovertarget="correction-{number}">{printed}</button>'
+    return (f'<span class="wrong">{before}<button popovertarget="correction-{number}">{printed}</button>{after}'
             f'<span popover id="correction-{number}">{inline(right["correct"])}<small>{inline(right["why"])}</small></span></span>')
 
 
@@ -65,11 +69,15 @@ def credit(picture):
     return f"{html.escape(names)}. {source}" if names else source
 
 
+def share(name):
+    """The printed width of a picture, as a share of the width of the text."""
+    return PICTURES[name]["inches"] / COLUMN
+
+
 def figure(name, caption=""):
-    """Sets a picture at its printed size, as a share of the width of the text."""
     picture = PICTURES[name]
     alt = "" if "pages" in picture else html.escape(picture["alt"])
-    return f'<figure style="--width: {picture["inches"] / COLUMN:.3f}"><img src="images/{name}.webp" width="{picture["width"]}" height="{picture["height"]}" alt="{alt}" loading="lazy">{caption}</figure>'
+    return f'<figure style="--width: {share(name):.3f}; --ratio: {picture["width"] / picture["height"]:.3f}"><img src="images/{name}.webp" width="{picture["width"]}" height="{picture["height"]}" alt="{alt}" loading="lazy">{caption}</figure>'
 
 
 def captioned(match):
@@ -80,40 +88,43 @@ def captioned(match):
 
 
 def paragraph(block, kind, heading):
-    """Sets a paragraph, and moves its pictures and page starts to the nearest end of a sentence, in the same order."""
-    text, marks = "", []
+    """Sets a paragraph below its pictures, and moves its page starts to the nearest end of a sentence."""
+    text, starts, rows = "", [], ""
     for piece in re.split(MARK, block):
-        if re.fullmatch(MARK, piece):
-            marks.append((len(text), piece))
+        if piece.startswith("<pb"):
+            starts.append((len(text), page_start(piece, heading)))
+        elif piece.startswith(ROW):
+            rows += f'<div class="row">{re.sub(FIGURE, captioned, piece.strip(ROW))}</div>'
         else:
             text += piece if text and not text.endswith(" ") else piece.lstrip()
     ends = [0, *(end.end() for end in re.finditer(SENTENCE_END, text) if text[:end.end()].count("*") % 2 == 0), len(text)]
-    out, words, row, at = [], "", "", 0
-
-    def close():
-        nonlocal words, row, kind
-        if words:
-            out.append(f"<p{kind}>{words.strip()}</p>")
-            kind = ' class="rest"'
-        if row:
-            out.append(f'<div class="row">{row}</div>')
-        words = row = ""
-
-    for place, mark in [*marks, (len(text), "")]:
-        end = max(at, min(ends, key=lambda end: abs(end - place))) if mark else place
-        if row and text[at:end]:
-            close()
+    above, words, at = "", "", 0
+    for place, start in starts:
+        end = max(at, min(ends, key=lambda end: abs(end - place)))
         words, at = words + inline(text[at:end]), end
-        if mark.startswith("!"):
-            row += re.sub(FIGURE, captioned, mark)
-        elif mark:
-            if row or not words:
-                close()
-                out.append(page_start(mark, heading))
-            else:
-                words += page_start(mark, heading)
-    close()
-    return "\n".join(out)
+        if words:
+            words += start
+        else:
+            above += start
+    words += inline(text[at:])
+    return above + rows + (f"<p{kind}>{words.strip()}</p>" if words else "")
+
+
+def pair(text):
+    """Puts pictures that are near each other in one row, at the place of the first. The large plates each have their own row."""
+    start, *rest = re.split(f"(?={FIGURE.replace('(.*?)', '.*?')})", text)
+    rows, width, words = [], 0, 0
+    for piece in rest:
+        picture = re.match(FIGURE, piece)
+        after, wide = piece[picture.end():], share(picture[2])
+        wide = WIDEST if wide > 1.1 else wide
+        if not rows or words > NEAR or width + wide > WIDEST or "\n#" in rows[-1][1]:
+            rows.append([ROW, ""])
+            width = words = 0
+        rows[-1][0] += picture[0]
+        rows[-1][1] += after
+        width, words = width + wide, words + len(after.split())
+    return start + "".join(f"{pictures}{ROW}{after}" for pictures, after in rows)
 
 
 def table(block):
@@ -123,18 +134,30 @@ def table(block):
     return "<table>" + "".join(f"<tr>{''.join(f'<td>{cell}</td>' for cell in [*row[:-1], link(row[-1])])}</tr>" for row in rows if any(row) and row[0] != "---") + "</table>"
 
 
-def read(chapter):
+def front(blocks):
+    """Sets the cover, the bookplate inside it, the title page beside its plate, and the contents."""
+    plate, _, title, lines, *contents = blocks
+    lines = "".join(f"<p>{inline(line)}</p>" for line in lines.split("\\\n"))
+    return f"""<header>
+<section class="cover"><img src="cover/stamp.webp" width="1100" height="1050" alt="Sea anemones and seaweed, stamped in gold"><p>The World of the Sea</p></section>
+<section class="endpaper"><img src="cover/bookplate.webp" width="1000" height="1356" alt="The bookplate of William Healey Dall, 1902, with a scallop shell" loading="lazy"></section>
+<section class="title">{re.sub(FIGURE, captioned, plate.strip(ROW))}<div><h1>{title[3:].replace("THE", "<small>THE</small>", 1)}</h1>{lines}</div></section>
+<section class="contents"><h2>CONTENTS.</h2><ol>{LINKS}</ol></section>
+</header>
+"""
+
+
+def read(number, blocks):
     """Sets a chapter. Its footnotes start again from 1, so their links include the number of the chapter."""
     body, kind, start = [], "", ""
-    blocks = edit(chapter.read_text()).strip().split("\n\n")
-    number, title = (next((block[len(level):] for block in blocks if block.startswith(level)), "") for level in ("# ", "## "))
+    label, title = (next((block[len(level):] for block in blocks if block.startswith(level)), "") for level in ("# ", "## "))
     for block in blocks:
         if block == "---":
             kind = ' class="gap"'
         elif re.fullmatch(MARK, block) and block.startswith("<pb"):
-            start = page_start(block, number or title)
+            start = page_start(block, label or title)
         elif block == f"## {title}":
-            body.append(f"<h1>{start}<small>{number}</small> {title}</h1>")
+            body.append(f"<h1>{start}{title}</h1>")
             start = ""
         elif not block.startswith("# "):
             body.append(start)
@@ -146,10 +169,12 @@ def read(chapter):
             elif block.startswith("[^"):
                 body.append(f'<p class="note" id="note-{block[2]}"><a href="#mark-{block[2]}">{block[2]}</a> {inline(block[6:])}</p>')
             else:
-                body.append(paragraph(block, ' class="lines"' if "\\\n" in block else kind, title))
+                body.append(paragraph(block, ' class="lines"' if "\\\n" in block or block == "THE END." else kind, title))
             kind = ""
-    top, bottom = ORNAMENTS.get(int(chapter.stem[:2]), ("", ""))
-    return top + re.sub('(?<=["#])(note|mark)-', rf"\1-{chapter.stem[:2]}-", "\n".join(body)) + bottom
+    top, bottom = ORNAMENTS.get(number, ("", ""))
+    text, *spreads = re.sub('(?<=["#])(note|mark)-', rf"\1-{number}-", "\n".join(body)).split('<div class="row">')
+    spreads = "".join(f'<div class="spread"><div class="row">{spread}</div>' for spread in spreads)
+    return f"<section{' class="index"' if title == 'INDEX.' else ''}>{top}{text}{spreads}{bottom}</section>"
 
 
 def ornaments():
@@ -167,11 +192,16 @@ if __name__ == "__main__":
     PICTURES = {picture["id"]: picture for picture in json.loads((BOOK / "pictures.json").read_text())}
     ORNAMENTS = dict(ornaments())
     shutil.copytree(BOOK / "pictures", out / "images", dirs_exist_ok=True)
+    shutil.copytree(BOOK / "cover", out / "cover", dirs_exist_ok=True)
     shutil.copy(SITE / "style.css", out)
     shutil.copytree(SITE / "fonts", out / "fonts", dirs_exist_ok=True)
-    chapters = sorted(BOOK.glob("*.md"))
-    text = "".join(chapter.read_text() for chapter in chapters)
-    PAGES = set(re.findall('<pb n="(.+?)"', text))
+    text = [chapter.read_text() for chapter in sorted(BOOK.glob("*.md"))]
+    PAGES = set(re.findall('<pb n="(.+?)"', "".join(text)))
+    LINKS = "".join(f'<li><a href="#p{page}"><b>{number}</b> <span>{title}</span> <i>{page}</i></a></li>'
+                    for number, title, page in re.findall(r"\| CHAPTER (\w+)\.—(.+?) \| (\d+) \|", text[0]))
+    chapters = [pair(edit(chapter)).strip().split("\n\n") for chapter in text]
+    preface = chapters[0].index("## PREFACE.") - 1
+    opening, chapters[0] = chapters[0][:preface], chapters[0][preface:]
     (out / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -179,8 +209,12 @@ if __name__ == "__main__":
 <title>The World of the Sea</title>
 <meta name="description" content="A natural history of the ocean by Alfred Moquin-Tandon, printed in London in 1869, with all of its engravings and color plates.">
 <link rel="stylesheet" href="style.css">
-<main>
-{"\n".join(map(read, chapters))}
+<nav popover id="chapters"><ol>{LINKS}</ol></nav>
+<button popovertarget="chapters" hidden></button>
+{front(opening)}<main>
+{"\n".join(read(number, blocks) for number, blocks in enumerate(chapters))}
 </main>
-{(SITE / "about.html").read_text()}</html>
+{(SITE / "about.html").read_text()}<script>
+{(SITE / "chapters.js").read_text()}</script>
+</html>
 """)
