@@ -49,7 +49,7 @@ python3 site/build.py out
 bunx wrangler deploy
 ```
 
-After you change a picture with the scripts in [`pictures/`](pictures/README.md), run `uv run site/pictures.py` to save the copy for the page. `uv run site/cover.py` makes the cover and the bookplate again from the scans of the [bindings](NOTES.md#the-bindings).
+After you change a picture with the scripts in [`pictures/`](pictures/README.md), run `uv run site/pictures.py` to save the copy for the page. `uv run site/cover.py` makes the cover, the browser icon, and the bookplate again from the scans of the [bindings](NOTES.md#the-bindings).
 
 A link to the website shows a picture of the cover, with a larger stamp and title so that they are clear at a small size. After you change the cover, build the page and then make that picture again:
 

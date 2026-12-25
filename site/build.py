@@ -218,6 +218,7 @@ if __name__ == "__main__":
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The cover of the book, with sea anemones and seaweed stamped in gold on blue cloth">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="cover/favicon.ico">
 <link rel="stylesheet" href="style.css">
 <nav popover id="chapters"><ol>{LINKS}</ol></nav>
 <button popovertarget="chapters" hidden></button>

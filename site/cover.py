@@ -1,4 +1,4 @@
-"""Makes the cover, the bookplate, and the marbled paper from the scans of the two bindings, and saves them in book/cover.
+"""Makes the cover, the browser icon, the bookplate, and the marbled paper from the scans of the two bindings, and saves them in book/cover.
 
 uv run site/cover.py
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 from scipy import ndimage as nd
 
 ROOT = Path(__file__).parent.parent
@@ -47,6 +47,17 @@ def stamp(cover):
     hue = np.dstack([nd.gaussian_filter(straight[..., i] * pure, 40) for i in range(3)]) / (nd.gaussian_filter(pure, 40) + 1e-6)[..., None]
     light = np.clip(nd.maximum_filter(straight @ GRAY, 3), .45, 1) / np.maximum(hue @ GRAY, .2)
     save("stamp", hue * light[..., None], np.where(alpha > .02, alpha, 0), 1100)
+
+
+def icon():
+    """Lays the stamp on the navy. Its gold is stronger here, because thin lines fade into the navy at the size of a browser tab."""
+    stamp, icons = Image.open(FOLDER / "stamp.webp"), []
+    for size in (96, 48, 32, 16):
+        gold = ImageOps.pad(stamp, (size, size), Image.LANCZOS)
+        gold.putalpha(gold.getchannel("A").point(lambda seen: min(seen * 1.5, 255)))
+        icons.append(Image.new("RGBA", gold.size, tuple((NAVY * 255).round().astype(int))))
+        icons[-1].alpha_composite(gold)
+    icons[0].save(FOLDER / "favicon.ico", sizes=[icon.size for icon in icons], append_images=icons[1:])
 
 
 def bookplate(page):
@@ -91,6 +102,7 @@ if __name__ == "__main__":
     FOLDER.mkdir(exist_ok=True)
     cover = scan("en/worldofsea00moqu_0001")
     stamp(cover)
+    icon()
     cloth(cover)
     bookplate(scan("en/worldofsea00moqu_0002"))
     save("endpaper", dye(DEEP, relief(scan("en/worldofsea00moqu_0003"))[60:-60, 60:-20], .06), width=1400)
