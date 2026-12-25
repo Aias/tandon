@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from collections import Counter
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from compare import machine_words
@@ -18,12 +19,15 @@ MARK = r"(?:<pb .*/>|!\[.*\]\(.*\))\n"
 
 def lines_of(folder, pages, pictures, spelled):
     for page in filter(lambda page: (folder / f"{page}.txt").exists(), pages):
-        here = iter([picture["id"] for picture in pictures if picture["id"].startswith(page + "-")])
+        here = {picture["id"]: " ".join(line["text"] for line in picture["caption"]) for picture in pictures if picture["id"].startswith(page + "-")}
         text = (folder / f"{page}.txt").read_text().strip()
         for block in re.findall(r"\[picture\](?:\n\[caption\] .*)*|.+|(?<=\n)(?=\n)", text):
             kind, _, rest = block.partition(" ")
             if block.startswith("[picture]"):
-                yield f"![{mend(block[10:].replace('[caption] ', ''), spelled).replace('\n', ' ')}]({next(here)})"
+                caption = mend(block[10:].replace("[caption] ", ""), spelled).replace("\n", " ")
+                picture = max(here, key=lambda name: SequenceMatcher(None, here[name], caption).ratio())
+                del here[picture]
+                yield f"![{caption}]({picture})"
             elif kind == "[head]":
                 yield f'<pb n="{re.search(r"[0-9]+|\b[ivxl]+\b", rest)[0]}" facs="{page}"/>'
             elif kind == "[title]":
