@@ -1,4 +1,4 @@
-"""Builds the reading pages from the chapters in book/. The first page has the title and the contents.
+"""Builds one page to read from all of the chapters in book/.
 
 uv run site/build.py .context/site
 """
@@ -117,11 +117,12 @@ def paragraph(block, kind, heading):
 def table(block):
     """Sets a table, and links the page numbers in its last column."""
     rows = [[inline(cell.strip()) for cell in row.strip("|").split("|")] for row in block.split("\n")]
-    link = lambda number: f'<a href="{CHAPTER_OF[number]}.html#p{number}">{number}</a>' if number in CHAPTER_OF else number
+    link = lambda number: f'<a href="#p{number}">{number}</a>' if number in PAGES else number
     return "<table>" + "".join(f"<tr>{''.join(f'<td>{cell}</td>' for cell in [*row[:-1], link(row[-1])])}</tr>" for row in rows if any(row) and row[0] != "---") + "</table>"
 
 
-def page(chapter):
+def read(chapter):
+    """Sets a chapter. Its footnotes start again from 1, so their links include the number of the chapter."""
     body, kind, start = [], "", ""
     blocks = mark_mistakes(chapter.read_text()).strip().split("\n\n")
     number, title = (next((block[len(level):] for block in blocks if block.startswith(level)), "") for level in ("# ", "## "))
@@ -145,18 +146,7 @@ def page(chapter):
             else:
                 body.append(paragraph(block, ' class="lines"' if "\\\n" in block else kind, title))
             kind = ""
-    return f"""<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>{html.escape(title.rstrip(".").title())} – The World of the Sea</title>
-<link rel="stylesheet" href="style.css">
-<header><a href="index.html">The World of the Sea</a></header>
-<main>
-{chr(10).join(body)}
-</main>
-</html>
-"""
+    return re.sub('(?<=["#])(note|mark)-', rf"\1-{chapter.stem[:2]}-", "\n".join(body))
 
 
 def shrink(name, folder):
@@ -174,10 +164,20 @@ if __name__ == "__main__":
     (out / "images").mkdir(parents=True, exist_ok=True)
     shutil.copy(SITE / "style.css", out)
     shutil.copytree(SITE / "fonts", out / "fonts", dirs_exist_ok=True)
-    chapters = {"index" if chapter.stem.startswith("00") else chapter.stem: chapter for chapter in sorted(BOOK.glob("*.md"))}
-    CHAPTER_OF = {number: name for name, chapter in chapters.items() for number in re.findall('<pb n="(.+?)"', chapter.read_text())}
-    for name, chapter in chapters.items():
-        (out / f"{name}.html").write_text(page(chapter))
-    names = {name for chapter in chapters.values() for _, name in re.findall(FIGURE, chapter.read_text())}
+    chapters = sorted(BOOK.glob("*.md"))
+    text = "".join(chapter.read_text() for chapter in chapters)
+    PAGES = set(re.findall('<pb n="(.+?)"', text))
+    (out / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The World of the Sea</title>
+<link rel="stylesheet" href="style.css">
+<main>
+{"\n".join(map(read, chapters))}
+</main>
+</html>
+""")
+    names = {name for _, name in re.findall(FIGURE, text)}
     with ThreadPoolExecutor() as pool:
         list(pool.map(shrink, names, [out / "images"] * len(names)))

@@ -2,7 +2,7 @@
 
 Tandon is a plan for a digital edition of _The World of the Sea_ (London: Cassell, Petter and Galpin, 1869). The Rev. H. Martyn Hart translated and enlarged it from _Le monde de la mer_, a popular natural history of the ocean by the French naturalist Alfred Moquin-Tandon.
 
-The whole English book is transcribed, in [`book/`](book/00-the-world-of-the-sea.md): the title page, the contents, the preface, all 50 chapters, and the index. We left out only the publisher's catalogue at the end. The scripts in [`text/`](text/README.md) help to copy the pages and compare the copies, and `site/` turns each chapter into a page to read. [`NOTES.md`](NOTES.md) has the research: the editions, the scans, and who made the pictures.
+The whole English book is transcribed, in [`book/`](book/00-the-world-of-the-sea.md): the title page, the contents, the preface, all 50 chapters, and the index. We left out only the publisher's catalogue at the end. The scripts in [`text/`](text/README.md) help to copy the pages and compare the copies, and `site/` turns the chapters into one long page to read. [`NOTES.md`](NOTES.md) has the research: the editions, the scans, and who made the pictures.
 
 The scripts in [`pictures/`](pictures/README.md) cut all 277 pictures of the English book out of the page scans: 272 in black and 5 color plates. The French pages are usually sharper, so 234 of the black pictures come from a French scan and 38 from the English one. The color plates come from the English scan, because the two books print them in different colors. We have compared all of the pictures with their pages. Their positions, captions, descriptions, and corrections are in `work/en/`.
 
