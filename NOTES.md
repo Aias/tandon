@@ -110,6 +110,19 @@ The French book prints the engraving of the common janthina twice (380 and 399),
 
 Without the ornaments, we count 262 woodcuts in the French book. Its title page says 320, and we do not know how the publisher counted them. We also checked our list against the pictures in Project Gutenberg's [transcription of the French book](https://www.gutenberg.org/ebooks/69872), and all of them are in it.
 
+### Where the French pictures go
+
+`book/additions.json` puts the 18 color plates, the 2 woodcuts, and the 4 other engravings into the English text.
+
+- **A plate comes after the sentence that describes what it shows**, when the French text refers to the plate there. Otherwise it is where the French book has it. The frontispiece of the French book, the Apolemia, is on page 149, where the text describes that animal.
+- **The plate of sea plants (III) is an exception.** The French book has it in chapter III, and we put it in chapter IV, which is about those plants.
+- **The four other engravings** come right after the English ones of the same subject.
+- **The cliff** ends the book, as it does in French.
+
+The captions are our translations. The Latin names are as the French book prints them, including mistakes such as "élegans". The cliff does not have a caption in either language.
+
+Each chapter has the long band above it and one of the other three ornaments below it, the same one as in the French book. The last chapter ends with the cliff instead. The French book prints the ornaments in black, and we show them in the blue of the page.
+
 ### Where the French captions come from
 
 We started from the Project Gutenberg transcription for the woodcuts and read the plates ourselves. Then we compared every caption with the page. We copy what is printed, also where it looks wrong:

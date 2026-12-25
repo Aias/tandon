@@ -15,7 +15,7 @@
   --paper: oklch(98% 0.009 85);
   --ink: oklch(26% 0.014 60);
   --faint: oklch(44% 0.016 65);
-  --accent: oklch(47% 0.15 31);
+  --accent: oklch(35% 0.085 255);
   --margin: 5rem;
   --column: 36rem;
 }
@@ -214,6 +214,26 @@ a {
   margin: 2rem 0;
 }
 
+.ornament {
+  & + & {
+    margin-top: 5rem;
+  }
+
+  & figure {
+    position: relative;
+    background: white;
+    mix-blend-mode: multiply;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      mix-blend-mode: screen;
+    }
+  }
+}
+
 figure {
   flex: none;
   display: grid;
@@ -238,6 +258,13 @@ figcaption {
   line-height: 1.4;
   text-align: center;
   text-wrap: balance;
+
+  & em {
+    display: block;
+    margin-bottom: 0.125rem;
+    color: var(--accent);
+    font-size: 0.9375rem;
+  }
 
   & b {
     display: block;
