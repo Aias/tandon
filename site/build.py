@@ -11,6 +11,7 @@ from pathlib import Path
 
 SITE = Path(__file__).parent
 BOOK = SITE.parent / "book"
+ADDRESS = "https://tandon.barnsworthburning.net/"
 COLUMN = 4.125  # inches
 BAND = "b28127547_0129-0"
 NEAR = 150  # words
@@ -206,8 +207,17 @@ if __name__ == "__main__":
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>The World of the Sea</title>
-<meta name="description" content="A natural history of the ocean by Alfred Moquin-Tandon, printed in London in 1869, with all of its engravings and color plates.">
+<title>The World of the Sea, by Alfred Moquin-Tandon (1869)</title>
+<link rel="canonical" href="{ADDRESS}">
+<meta name="description" property="og:description" content="A natural history of the ocean by Alfred Moquin-Tandon, printed in London in 1869, with all of its engravings and color plates.">
+<meta property="og:title" content="The World of the Sea">
+<meta property="og:type" content="book">
+<meta property="og:url" content="{ADDRESS}">
+<meta property="og:image" content="{ADDRESS}cover/share-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The cover of the book, with sea anemones and seaweed stamped in gold on blue cloth">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <nav popover id="chapters"><ol>{LINKS}</ol></nav>
 <button popovertarget="chapters" hidden></button>
