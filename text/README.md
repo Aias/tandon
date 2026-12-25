@@ -1,18 +1,18 @@
 # Copying the text
 
-These scripts turn page scans into the chapters in [`book/`](../book/04-the-plants-of-the-sea.md).
+These scripts turn page scans into the chapters in [`book/`](../book/00-the-world-of-the-sea.md).
 
 1. **`pieces.py` cuts each page in two** between printed lines, so that a model can read it at full size.
 2. **Two models copy each page**, line by line, following [`READ.md`](READ.md). They come from different companies, so they are unlikely to make the same mistake, and neither one sees the other's copy. Claude Opus writes to `pages/`. `read.py` asks GPT Astra through Codex and writes to `second/`.
 3. **`compare.py` shows every difference** between the two copies, and between the first copy and the Internet Archive's machine reading, next to the printed line. The machine reading often gets italics, accents, and fractions wrong, but it finds words that both models might have changed.
 4. **A person or a model checks each difference** on the scan and corrects the page in `pages/`. Git tracks that folder, so every line, hyphen, and running head of the print is still there.
-5. **`join.py` makes the chapter.** It joins the lines and the broken words, and puts each picture where the print has it. It lists the broken words that the rest of the book does not spell, such as "octo-spores", so that we can decide on the hyphen. To correct a chapter, change the page and run `join.py` again.
+5. **`join.py` makes the chapters.** It joins the lines and the broken words, and puts each picture where the print has it. When a word is broken at the end of a line, the rest of the book usually shows whether it needs the hyphen. For words that appear nowhere else, such as "octo-spores", we decide and write the word in `hyphens.txt`. To correct a chapter, change the page and run `join.py` again.
 
 ```sh
-uv run text/pieces.py work/scans/original/en/worldofsea00moqu_{0048..0073}.jp2 work/en/text/pieces
-uv run text/read.py work/en/text/pieces work/en/text/second worldofsea00moqu_{0048..0073}
+uv run text/pieces.py work/scans/original/en/worldofsea00moqu_{0008..0500}.jp2 work/en/text/pieces
+uv run text/read.py work/en/text/pieces work/en/text/second worldofsea00moqu_{0008..0500}
 uv run text/compare.py work/en/text work/scans/original/en work/scans/original/worldofsea00moqu_djvu.xml
-uv run text/join.py work/en/text/pages work/scans/original/worldofsea00moqu_djvu.xml worldofsea00moqu_{0048..0073} > book/04-the-plants-of-the-sea.md
+uv run text/join.py work/en/text book
 uv run site/build.py .context/site
 ```
 
@@ -23,6 +23,8 @@ A chapter is a Markdown file with the words as they are printed, including the p
 - `<pb n="30" facs="worldofsea00moqu_0050"/>` marks exactly where page 30 starts and which scan shows it. If the page starts inside a word, the mark is there too, with `break="no"`. The tag comes from [TEI](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-pb.html), the usual format for editions like this one.
 - `![THE GULF WEED. (*Sargassum bacciferum*.)](worldofsea00moqu_0055-0)` is a picture with its caption and its id in `work/en/pictures.json`.
 - `---` is a wider space between two paragraphs.
+- A line that ends in `\` breaks there in the print, as in a poem.
+- `[^1]` is a footnote mark, and the note is at the end of the chapter. The print has it at the foot of the page.
 
 The marks and pictures are where the print has them, even in the middle of a sentence. `site/build.py` moves each one to the nearest end of a sentence, and only on the page that people read.
 
