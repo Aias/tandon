@@ -4,5 +4,7 @@
   "assets": {
     "directory": "./out"
   },
-  "routes": [{ "pattern": "tandon.barnsworthburning.net", "custom_domain": true }]
+  "routes": [{ "pattern": "tandon.barnsworthburning.net", "custom_domain": true }],
+  "preview_urls": true,
+  "previews": {}
 }
