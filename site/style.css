@@ -1,0 +1,257 @@
+@font-face {
+  font-family: "Sorts Mill Goudy";
+  src: url("fonts/SortsMillGoudy-Regular.woff2");
+}
+
+@font-face {
+  font-family: "Sorts Mill Goudy";
+  font-style: italic;
+  src: url("fonts/SortsMillGoudy-Italic.woff2");
+}
+
+:root {
+  color-scheme: light;
+  --paper: oklch(98% 0.009 85);
+  --ink: oklch(26% 0.014 60);
+  --faint: oklch(44% 0.016 65);
+  --accent: oklch(47% 0.15 31);
+  --margin: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.3125rem/1.5 "Sorts Mill Goudy", Georgia, serif;
+}
+
+header {
+  padding: 1.25rem;
+  color: var(--faint);
+  font-style: italic;
+  text-align: center;
+}
+
+main {
+  position: relative;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0 var(--margin) 6rem;
+}
+
+h1 {
+  margin: 4rem 0 2rem;
+  font-size: 1.5rem;
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-wrap: balance;
+
+  & small {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+  }
+}
+
+p {
+  margin: 0;
+  text-indent: 1.5em;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+  text-align: justify;
+  text-wrap: pretty;
+
+  h1 + &,
+  &.rest {
+    text-indent: 0;
+  }
+
+  &.gap {
+    margin-top: 1.5em;
+  }
+}
+
+.numerator {
+  font-feature-settings: "numr";
+}
+
+.denominator {
+  font-feature-settings: "dnom";
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in oklab, currentcolor 35%, transparent);
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.wrong {
+  anchor-scope: --word;
+
+  & button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline dotted 1.5px var(--accent);
+    text-underline-offset: 0.22em;
+    cursor: pointer;
+    anchor-name: --word;
+  }
+
+  & [popover] {
+    position: fixed;
+    inset: auto;
+    position-anchor: --word;
+    position-area: bottom;
+    position-try-fallbacks: flip-block;
+    width: max-content;
+    max-width: min(20rem, 100vw - 2rem);
+    margin: 0.25rem 1rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+    border-radius: 0.375rem;
+    background: white;
+    box-shadow: 0 0.25rem 0.875rem rgb(60 40 20 / 14%);
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-style: normal;
+    line-height: 1.35;
+    text-align: center;
+    text-indent: 0;
+    text-wrap: balance;
+  }
+
+  & small {
+    display: block;
+    color: var(--faint);
+    font-size: 0.9375rem;
+  }
+
+  @media (hover: hover) {
+    & button:hover + [popover] {
+      display: block;
+    }
+  }
+}
+
+.page {
+  position: absolute;
+  left: 0;
+  width: calc(var(--margin) - 1.25rem);
+  color: var(--faint);
+  font-size: 0.9375rem;
+  line-height: 1.96875rem;
+  letter-spacing: 0;
+  text-align: right;
+  text-indent: 0;
+
+  & a {
+    text-decoration: none;
+  }
+
+  & span {
+    display: none;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: end;
+  gap: 2rem 0;
+  margin: 2rem 0;
+}
+
+figure {
+  flex: none;
+  display: grid;
+  grid-template-columns: 100%;
+  justify-items: center;
+  width: var(--width);
+  margin: 0 min(0%, (100% - var(--width)) / 2);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  width: max-content;
+  max-width: 36rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+
+  & b {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: normal;
+    letter-spacing: 0.06em;
+  }
+
+  & small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--faint);
+    font-size: 0.9375rem;
+  }
+
+  .row > :not(:only-child) > & {
+    max-width: max(100%, 16rem);
+  }
+}
+
+@media (width < 48rem) {
+  :root {
+    --margin: 1.25rem;
+  }
+
+  body {
+    font-size: 1.1875rem;
+  }
+
+  p {
+    text-align: left;
+  }
+
+  figure {
+    width: min(100%, var(--width) * 1.4);
+    margin: 0;
+  }
+
+  figcaption {
+    max-width: calc(100vw - 2 * var(--margin));
+  }
+
+  .page {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    width: auto;
+    margin: 1.25rem 0 0.5rem;
+    border-top: 1px solid color-mix(in oklab, var(--ink) 15%, transparent);
+    font-size: 0.875rem;
+
+    & span {
+      display: inline;
+      font-variant-caps: all-small-caps;
+      letter-spacing: 0.06em;
+    }
+  }
+
+  h1 small {
+    display: none;
+  }
+}

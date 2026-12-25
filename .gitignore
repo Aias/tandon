@@ -3,6 +3,9 @@ __pycache__/
 /pictures/vision
 /work/**
 !/work/*/
+!/work/*/text/
 !/work/*/pictures.json
 !/work/*/answers-*.jsonl
+!/work/*/text/pages/
+!/work/*/text/pages/*.txt
 /.context/

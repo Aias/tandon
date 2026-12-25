@@ -1,0 +1,7 @@
+[
+  {"page": "33", "printed": "worts", "correct": "warts", "why": "The French says “verrues”"},
+  {"page": "44", "printed": "hynoides", "correct": "*hypnoides*", "why": "The French says “*Bryopsis hypnoides*”"},
+  {"page": "49", "printed": "eastern", "correct": "western", "why": "The French says “côtes occidentales”"},
+  {"page": "49", "printed": "nodusus", "correct": "*nodosus*", "why": "The French says “*Fucus nodosus*”"},
+  {"page": "50", "printed": "Membraniposa", "correct": "*Membranipora*", "why": "The correct name of this animal"}
+]
