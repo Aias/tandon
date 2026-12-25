@@ -105,7 +105,7 @@ a {
     text-decoration: none;
   }
 
-  & i {
+  & span {
     display: none;
   }
 }
@@ -191,9 +191,10 @@ figcaption {
     border-top: 1px solid color-mix(in oklab, var(--ink) 15%, transparent);
     font-size: 0.875rem;
 
-    & i {
+    & span {
       display: inline;
-      letter-spacing: 0.04em;
+      font-variant-caps: all-small-caps;
+      letter-spacing: 0.06em;
     }
   }
 
