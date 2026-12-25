@@ -59,7 +59,7 @@ def edit(text):
 
 def page_start(mark, heading):
     number, scan = re.match(r'<pb n="(\w+)" facs="(\w+)"', mark).groups()
-    return f'<span class="page" aria-hidden="true"><a href="{archive(scan)}" tabindex="-1">p. {number}</a> <span id="p{number}">{heading}</span></span>'
+    return f'<span class="page" aria-hidden="true"><a href="{archive(scan)}" tabindex="-1" data-text="p. {number}"></a><span id="p{number}" data-text="{heading}"></span></span>'
 
 
 def credit(picture):
@@ -84,8 +84,8 @@ def figure(name, caption=""):
 def captioned(match):
     text, name = match.groups()
     title, rest = re.match(TITLE, text).groups()
-    source = "<em>From the French edition</em>" if name.startswith("b") else ""
-    return figure(name, f'<figcaption>{source}<b>{html.escape(title.strip())}</b> {re.sub(r"(\b\d+\.) ", r"\1&nbsp;", inline(rest))}<small>{credit(PICTURES[name])}</small></figcaption>')
+    source = "<em>From the French edition</em> " if name.startswith("b") else ""
+    return figure(name, f'<figcaption>{source}<b>{html.escape(title.strip())}</b> {re.sub(r"(\b\d+\.) ", r"\1&nbsp;", inline(rest))} <small>{credit(PICTURES[name])}</small></figcaption>')
 
 
 def paragraph(block, kind, heading):
@@ -137,12 +137,12 @@ def table(block):
 
 def front(blocks):
     """Sets the cover, the bookplate inside it, the title page beside its plate, and the contents."""
-    plate, _, title, lines, *contents = blocks
+    plate, _, _, lines, *contents = blocks
     lines = "".join(f"<p>{inline(line)}</p>" for line in lines.split("\\\n"))
     return f"""<header>
 <section class="cover"><img src="cover/stamp.webp" width="1100" height="1050" alt="Sea anemones and seaweed, stamped in gold"><p>The World of the Sea</p></section>
 <section class="endpaper"><img src="cover/bookplate.webp" width="1000" height="1356" alt="The bookplate of William Healey Dall, 1902, with a scallop shell" loading="lazy"></section>
-<section class="title">{re.sub(FIGURE, captioned, plate.strip(ROW))}<div><h1>{title[3:].replace("THE", "<small>THE</small>", 1)}</h1>{lines}</div></section>
+<section class="title">{re.sub(FIGURE, captioned, plate.strip(ROW))}<div><h1><small>The</small> World of the Sea</h1>{lines}</div></section>
 <section class="contents"><h2>CONTENTS.</h2><ol>{LINKS}</ol></section>
 </header>
 """

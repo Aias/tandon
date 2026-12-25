@@ -132,7 +132,12 @@ header {
     font-size: calc(5 * var(--u));
     letter-spacing: 0.05em;
     line-height: 1.2;
+    text-transform: uppercase;
     white-space: nowrap;
+
+    &::after {
+      content: ".";
+    }
 
     & small {
       display: block;
@@ -482,8 +487,13 @@ a {
   -webkit-user-select: none;
   user-select: none;
 
+  /* Text in an attribute is left out of copied text and of reading apps such as Readwise Reader. */
   & :is(a, span) {
     line-height: 1.96875rem;
+
+    &::before {
+      content: attr(data-text);
+    }
   }
 
   & a {
