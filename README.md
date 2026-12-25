@@ -40,6 +40,15 @@ Moquin-Tandon (1804–1863) died when the book was almost finished. The family p
 - Some of the pictures are color plates, 5 from the English book and 18 more from the French one. The scripts take away the yellow of the paper and leave the colors of the inks.
 - Most plates have a named artist and engraver, so credits can be part of the data from the start.
 
+## The website
+
+The website is a folder of files, so it doesn't need a server of its own. After you make the pictures with the scripts in [`pictures/`](pictures/README.md), these commands build it and publish it to [tandon.barnsworthburning.net](https://tandon.barnsworthburning.net):
+
+```sh
+uv run site/build.py out
+bunx wrangler deploy
+```
+
 ## License
 
 Anyone may use, change, and share this work, for any purpose.

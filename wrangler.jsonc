@@ -1,0 +1,8 @@
+{
+  "name": "tandon",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./out"
+  },
+  "routes": [{ "pattern": "tandon.barnsworthburning.net", "custom_domain": true }]
+}

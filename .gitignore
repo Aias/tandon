@@ -10,3 +10,5 @@ __pycache__/
 !/work/*/text/pages/
 !/work/*/text/pages/*.txt
 /.context/
+/.wrangler/
+/out/

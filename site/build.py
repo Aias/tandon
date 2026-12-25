@@ -1,6 +1,6 @@
 """Builds one page to read from all of the chapters in book/.
 
-uv run site/build.py .context/site
+uv run site/build.py out
 """
 import html
 import json
@@ -192,11 +192,12 @@ if __name__ == "__main__":
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>The World of the Sea</title>
+<meta name="description" content="A natural history of the ocean by Alfred Moquin-Tandon, printed in London in 1869, with all of its engravings and color plates.">
 <link rel="stylesheet" href="style.css">
 <main>
 {"\n".join(map(read, chapters))}
 </main>
-</html>
+{(SITE / "about.html").read_text()}</html>
 """
     (out / "index.html").write_text(page)
     names = set(re.findall(r'src="images/(.+?)\.webp"', page))
