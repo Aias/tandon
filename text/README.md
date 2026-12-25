@@ -1,0 +1,27 @@
+# Copying the text
+
+These scripts turn page scans into the chapters in [`book/`](../book/04-the-plants-of-the-sea.md).
+
+1. **`pieces.py` cuts each page in two** between printed lines, so that a model can read it at full size.
+2. **Two models copy each page**, line by line, following [`READ.md`](READ.md). They come from different companies, so they are unlikely to make the same mistake, and neither one sees the other's copy. Claude Opus writes to `first/`. `read.py` asks GPT Astra through Codex and writes to `second/`.
+3. **`compare.py` shows every difference** between the two copies, and between the first copy and the Internet Archive's machine reading, next to the printed line. The machine reading often gets italics, accents, and fractions wrong, but it finds words that both models might have changed.
+4. **A person or a model checks each difference** on the scan and corrects the page in `first/`.
+5. **`join.py` makes the chapter.** It joins the lines and the broken words, and puts each picture where the print has it. It lists the broken words that the rest of the book does not spell, such as "octo-spores", so that we can decide on the hyphen. From then on we edit the chapter itself.
+
+```sh
+uv run text/pieces.py work/scans/original/en/worldofsea00moqu_{0048..0073}.jp2 work/en/text/pieces
+uv run text/read.py work/en/text/pieces work/en/text/second worldofsea00moqu_{0048..0073}
+uv run text/compare.py work/en/text work/scans/original/en work/scans/original/worldofsea00moqu_djvu.xml
+uv run text/join.py work/en/text/first work/scans/original/worldofsea00moqu_djvu.xml worldofsea00moqu_{0048..0073} > book/04-the-plants-of-the-sea.md
+uv run site/build.py .context/site
+```
+
+## The chapters
+
+A chapter is a Markdown file with the words as they are printed, including the printer's mistakes.
+
+- `<pb n="30" facs="worldofsea00moqu_0050"/>` marks where page 30 starts and which scan shows it. The tag comes from [TEI](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-pb.html), the usual format for editions like this one.
+- `![THE GULF WEED. (*Sargassum bacciferum*.)](worldofsea00moqu_0055-0)` is a picture with its caption and its id in `work/en/pictures.json`.
+- `---` is a wider space between two paragraphs.
+
+`book/credits.json` says who made each picture: `signatures` matches the names inside the pictures, and `plates` lists the credits of the full-page plates, which only the French book prints.

@@ -74,9 +74,9 @@ def draw(scan, rows, words, boxes):
 if __name__ == "__main__":
     folder, scans, machine = Path(sys.argv[1]), Path(sys.argv[2]), machine_words(sys.argv[3])
     rows = []
-    for path in sorted((folder / "opus").glob("*.txt")):
+    for path in sorted((folder / "first").glob("*.txt")):
         scan = Image.open(scans / f"{path.stem}.jp2").convert("RGB")
-        for *words, boxes in differences(words_of(path), words_of(folder / "sonnet" / path.name), machine[path.stem]):
+        for *words, boxes in differences(words_of(path), words_of(folder / "second" / path.name), machine[path.stem]):
             rows.append(draw(scan, path.stem[-4:], words, boxes))
     (folder / "check").mkdir(exist_ok=True)
     for old in (folder / "check").glob("*.png"):

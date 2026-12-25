@@ -228,17 +228,30 @@ Only the spiny albione has a signature that shows which way is up. For the other
 
 Eight plates are printed sideways in both books because they are wider than the page: VII, XI, and XIII to XVIII in the English numbering. A reader turns the book to the right to look at them.
 
+## Mistakes in the English text
+
+We copy the English text as it is printed. The French edition shows that some odd words are mistakes, and the others here are our own reading:
+
+| Page | English book | Probably meant | How we know |
+| --- | --- | --- | --- |
+| 33 | worts | warts | The French has "verrues" |
+| 44 | Bryopsis hynoides | hypnoides | The French caption |
+| 49 | eastern Europe | western Europe | The French has "côtes occidentales" |
+| 49 | Fucus nodusus | nodosus | The French footnote |
+| 50 | Membraniposa | Membranipora | The name of an animal that grows on seaweed like lace. The French book does not mention it |
+
 ## Where the working files are
 
 The scripts that cut out the pictures are in [`pictures/`](pictures/README.md). The scripts we used for Noah are in the history of this repository, in the folder `noah-pictures/` of commit `dbe15c5`.
 
-The positions, captions, and descriptions of the English pictures are in `work/en/`, and those of the French ones are in `work/fr/`. The scripts expect these scans in `work/scans/original/`:
+The positions, captions, and descriptions of the English pictures are in `work/en/`, and those of the French ones are in `work/fr/`. The scripts expect these files in `work/scans/original/`:
 
 | Scan | Folder |
 | --- | --- |
 | Smithsonian, [`worldofsea00moqu_jp2.zip`](https://archive.org/download/worldofsea00moqu/worldofsea00moqu_jp2.zip) | `en/` |
 | Wellcome 1866, [`b28127547_jp2.zip`](https://archive.org/download/b28127547/b28127547_jp2.zip) | `fr-wellcome/` |
 | Marine Biological Laboratory, [`lemondedelamer00fr_jp2.zip`](https://archive.org/download/lemondedelamer00fr/lemondedelamer00fr_jp2.zip) | `fr-mbl/` |
+| Machine reading of the English text, [`worldofsea00moqu_djvu.xml`](https://archive.org/download/worldofsea00moqu/worldofsea00moqu_djvu.xml) | beside the folders |
 | Uncropped photographs from both French copies: Wellcome 0025, 0198, 0313, 0435, 0483, and 0543, and Marine Biological Laboratory 0371 and 0395 | `fr-uncropped/` |
 
 The address of an uncropped photograph is `https://archive.org/download/<id>/<id>_orig_jp2.tar/<id>_orig_jp2%2F<id>_orig_NNNN.jp2`, where `<id>` is `b28127547` or `lemondedelamer00fr`.

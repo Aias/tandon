@@ -1,0 +1,13 @@
+{
+  "signatures": [
+    ["LACK|^P\\. L\\.$", "Drawn", "P. Lackerbauer"],
+    ["RIOCREUX", "Drawn", "Riocreux"],
+    ["LEBLANC|^F\\. L\\.$", "Engraved", "F. Leblanc"],
+    ["LAPLANTE", "Engraved", "C. Laplante"],
+    ["RAPINE", "Engraved", "M. Rapine"]
+  ],
+  "plates": {
+    "worldofsea00moqu_0048-0": [["Drawn", "Riocreux"], ["Engraved", "Picart"]],
+    "worldofsea00moqu_0070-0": [["Drawn", "Riocreux, after Thuret"], ["Engraved", "M. Rapine"]]
+  }
+}

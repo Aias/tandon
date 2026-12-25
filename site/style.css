@@ -1,0 +1,182 @@
+@font-face {
+  font-family: "Sorts Mill Goudy";
+  src: url("fonts/SortsMillGoudy-Regular.woff2");
+}
+
+@font-face {
+  font-family: "Sorts Mill Goudy";
+  font-style: italic;
+  src: url("fonts/SortsMillGoudy-Italic.woff2");
+}
+
+:root {
+  color-scheme: light;
+  --paper: oklch(98% 0.009 85);
+  --ink: oklch(26% 0.014 60);
+  --faint: oklch(44% 0.016 65);
+  --accent: oklch(47% 0.15 31);
+  --margin: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.3125rem/1.5 "Sorts Mill Goudy", Georgia, serif;
+}
+
+header {
+  padding: 1.25rem;
+  color: var(--faint);
+  font-style: italic;
+  text-align: center;
+}
+
+main {
+  position: relative;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0 var(--margin) 6rem;
+}
+
+h1 {
+  margin: 4rem 0 2rem;
+  font-size: 1.5rem;
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-wrap: balance;
+
+  & small {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+  }
+}
+
+p {
+  margin: 0;
+  text-indent: 1.5em;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+  text-align: justify;
+  text-wrap: pretty;
+
+  h1 + &,
+  &.rest {
+    text-indent: 0;
+  }
+
+  &.gap {
+    margin-top: 1.5em;
+  }
+}
+
+.numerator {
+  font-feature-settings: "numr";
+}
+
+.denominator {
+  font-feature-settings: "dnom";
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in oklab, currentcolor 35%, transparent);
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.page {
+  position: absolute;
+  left: 1rem;
+  width: 2.5rem;
+  color: var(--faint);
+  font-size: 1rem;
+  line-height: 1.96875rem;
+  text-align: right;
+  text-decoration: none;
+  text-indent: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: end;
+  gap: 2rem 0;
+  margin: 2rem 0;
+}
+
+figure {
+  flex: none;
+  width: var(--width);
+  margin: 0 min(0%, (100% - var(--width)) / 2);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  width: max-content;
+  max-width: 36rem;
+  margin: 0.75rem 0 0 50%;
+  translate: -50%;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+
+  & b {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: normal;
+    letter-spacing: 0.06em;
+  }
+
+  & small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--faint);
+    font-size: 0.9375rem;
+  }
+
+  .row > :not(:only-child) > & {
+    max-width: max(100%, 16rem);
+  }
+}
+
+@media (width < 48rem) {
+  :root {
+    --margin: 1.25rem;
+  }
+
+  body {
+    font-size: 1.1875rem;
+  }
+
+  p {
+    text-align: left;
+  }
+
+  figure {
+    width: min(100%, var(--width) * 1.4);
+    margin: 0;
+  }
+
+  figcaption {
+    max-width: calc(100vw - 2 * var(--margin));
+  }
+
+  .page {
+    position: static;
+    font-size: 0.8125rem;
+    line-height: 0;
+  }
+}
