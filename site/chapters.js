@@ -3,7 +3,7 @@ const bar = document.querySelector("nav + button");
 const observer = new IntersectionObserver(
   (entries) => {
     for (const { target, isIntersecting } of entries) {
-      const link = nav.querySelector(`[href="#${target.querySelector(".page").id}"]`);
+      const link = nav.querySelector(`[href="#${target.querySelector(".page span").id}"]`);
       if (!link) continue;
       link.ariaCurrent = isIntersecting ? "true" : null;
       if (isIntersecting) bar.replaceChildren(link.querySelector("span").textContent);

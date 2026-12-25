@@ -333,6 +333,7 @@ h2 {
 }
 
 p {
+  position: relative;
   margin: 0;
   text-indent: 1.5em;
   hyphens: auto;
@@ -476,9 +477,14 @@ a {
   margin: 1.25rem 0 0.25rem;
   color: var(--faint);
   font-size: 0.875rem;
-  line-height: 1.96875rem;
   letter-spacing: 0;
   text-indent: 0;
+  -webkit-user-select: none;
+  user-select: none;
+
+  & :is(a, span) {
+    line-height: 1.96875rem;
+  }
 
   & a {
     text-decoration: none;
@@ -487,6 +493,30 @@ a {
   & span {
     font-variant-caps: all-small-caps;
     letter-spacing: 0.06em;
+  }
+
+  /* A block inside a paragraph would add a line break to copied text. */
+  p > & {
+    display: inline;
+
+    &::before,
+    &::after {
+      content: "\A";
+      white-space: pre;
+    }
+
+    &::after {
+      line-height: 3.46875rem;
+    }
+
+    & :is(a, span) {
+      position: absolute;
+      margin-top: 1.25rem;
+    }
+
+    & span {
+      right: 0;
+    }
   }
 }
 
