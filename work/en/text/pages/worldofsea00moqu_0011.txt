@@ -1,0 +1,14 @@
+[head] [iii]
+[title] THE
+[title] WORLD OF THE SEA.
+[line] TRANSLATED AND ENLARGED BY
+[line] THE REV. H. MARTYN HART, M.A.,
+[line] FROM
+[line] “*Le Monde de la Mer*,”
+[line] *BY MONS. MOQUIN TANDON*,
+[line] *Membre de l’Institut, &c*.
+[line] “This great and wide sea, wherein are things creeping innumerable, both small and great beasts.”
+[line] Psalm civ. 25.
+[line] LONDON:
+[line] CASSELL, PETTER, AND GALPIN;
+[line] And 596, BROADWAY, NEW YORK.

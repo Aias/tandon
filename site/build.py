@@ -1,4 +1,4 @@
-"""Builds the reading pages from the chapters in book/.
+"""Builds one page to read from all of the chapters in book/.
 
 uv run site/build.py .context/site
 """
@@ -18,18 +18,20 @@ TEXT_WIDTH = 1650
 SHARPEST = 1500
 FIGURE = r"!\[(.*?)\]\((.*?)\)"
 MARK = r"(!\[.*?\]\(.*?\)|<pb .*?/>)"
+TITLE = r"((?:Plate )?(?:(?!A [A-Z]?[a-z])(?:\d\.(?= [A-Z]{2})|[^\sa-z*(\d]+(?:\d\.)?)(?:\s|$))*)(.*)"
 WRONG = "\uE000{}\uE001{}\uE002"
-SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bDr)(?<!\bSt)(?<!\bfig)(?<!\bfigs)[.!?][”)]*\s+(?=[“A-Z*<\uE000])"
+SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bMM)(?<!\bMessrs)(?<!\bDr)(?<!\bSt)(?<!\bfig)(?<!\bfigs)[.!?][”)]*(?:\[\^\d\])?\s+(?=[“A-Z*<\uE000])"
 
 
 def archive(scan):
-    book, leaf = scan.rsplit("_", 1)
+    book, leaf = re.match(r"(\w+)_(\d+)", scan).groups()
     return f"https://archive.org/details/{book}/page/leaf{int(leaf)}"
 
 
 def inline(text):
     text = re.sub(r"\*(.+?)\*", r"<i>\1</i>", html.escape(text, False))
     text = re.sub(r"\b(\d+)/(\d+)", r'<span class="numerator">\1</span>⁄<span class="denominator">\2</span>', text)
+    text = re.sub(r"\[\^(\d)\]", r'<sup><a href="#note-\1" id="mark-\1">\1</a></sup>', text).replace("\\\n", "<br>")
     return re.sub(WRONG.format(r"(\d+)", "(.+?)"), correction, text)
 
 
@@ -68,10 +70,10 @@ def credit(picture):
 def figure(match):
     text, name = match.groups()
     picture = PICTURES[name]
-    title, rest = re.match(r"((?:(?:\d\. )?[^\Wa-z\d][^a-z*(\d]*\.[—\s]*)*)(.*)", text).groups()
+    title, rest = re.match(TITLE, text).groups()
     left, _, right, _ = picture["rect"]
     width, height = Image.open(WORK / f"straight/{name}.png").size
-    return (f'<figure style="--width: {(right - left) / TEXT_WIDTH:.1%}"><img src="images/{name}.webp" width="{width}" height="{height}" alt="{html.escape(ALT[name])}" loading="lazy">'
+    return (f'<figure style="--width: {(right - left) / TEXT_WIDTH:.3f}"><img src="images/{name}.webp" width="{width}" height="{height}" alt="{html.escape(ALT[name])}" loading="lazy">'
             f'<figcaption><b>{html.escape(title.strip())}</b> {re.sub(r"(\b\d+\.) ", r"\1&nbsp;", inline(rest))}<small>{credit(picture)}</small></figcaption></figure>')
 
 
@@ -112,32 +114,39 @@ def paragraph(block, kind, heading):
     return "\n".join(out)
 
 
-def page(chapter):
+def table(block):
+    """Sets a table, and links the page numbers in its last column."""
+    rows = [[inline(cell.strip()) for cell in row.strip("|").split("|")] for row in block.split("\n")]
+    link = lambda number: f'<a href="#p{number}">{number}</a>' if number in PAGES else number
+    return "<table>" + "".join(f"<tr>{''.join(f'<td>{cell}</td>' for cell in [*row[:-1], link(row[-1])])}</tr>" for row in rows if any(row) and row[0] != "---") + "</table>"
+
+
+def read(chapter):
+    """Sets a chapter. Its footnotes start again from 1, so their links include the number of the chapter."""
     body, kind, start = [], "", ""
     blocks = mark_mistakes(chapter.read_text()).strip().split("\n\n")
-    number, title = (next(block[len(level):] for block in blocks if block.startswith(level)) for level in ("# ", "## "))
+    number, title = (next((block[len(level):] for block in blocks if block.startswith(level)), "") for level in ("# ", "## "))
     for block in blocks:
-        if block.startswith("## "):
-            body.append(f"<h1>{start}<small>{number}</small> {title}</h1>")
-        elif block == "---":
+        if block == "---":
             kind = ' class="gap"'
-        elif block.startswith("<pb") and block.endswith("/>"):
-            start = page_start(block, number)
+        elif re.fullmatch(MARK, block) and block.startswith("<pb"):
+            start = page_start(block, number or title)
+        elif block == f"## {title}":
+            body.append(f"<h1>{start}<small>{number}</small> {title}</h1>")
+            start = ""
         elif not block.startswith("# "):
-            body.append(paragraph(block, kind, title))
+            body.append(start)
+            start = ""
+            if block.startswith("## "):
+                body.append(f"<h2>{block[3:]}</h2>")
+            elif block.startswith("|"):
+                body.append(table(block))
+            elif block.startswith("[^"):
+                body.append(f'<p class="note" id="note-{block[2]}"><a href="#mark-{block[2]}">{block[2]}</a> {inline(block[6:])}</p>')
+            else:
+                body.append(paragraph(block, ' class="lines"' if "\\\n" in block else kind, title))
             kind = ""
-    return f"""<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>{html.escape(title.rstrip(".").title())} – The World of the Sea</title>
-<link rel="stylesheet" href="style.css">
-<header>The World of the Sea</header>
-<main>
-{chr(10).join(body)}
-</main>
-</html>
-"""
+    return re.sub('(?<=["#])(note|mark)-', rf"\1-{chapter.stem[:2]}-", "\n".join(body))
 
 
 def shrink(name, folder):
@@ -156,8 +165,19 @@ if __name__ == "__main__":
     shutil.copy(SITE / "style.css", out)
     shutil.copytree(SITE / "fonts", out / "fonts", dirs_exist_ok=True)
     chapters = sorted(BOOK.glob("*.md"))
-    for chapter in chapters:
-        (out / f"{chapter.stem}.html").write_text(page(chapter))
-    names = {name for chapter in chapters for _, name in re.findall(FIGURE, chapter.read_text())}
+    text = "".join(chapter.read_text() for chapter in chapters)
+    PAGES = set(re.findall('<pb n="(.+?)"', text))
+    (out / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The World of the Sea</title>
+<link rel="stylesheet" href="style.css">
+<main>
+{"\n".join(map(read, chapters))}
+</main>
+</html>
+""")
+    names = {name for _, name in re.findall(FIGURE, text)}
     with ThreadPoolExecutor() as pool:
         list(pool.map(shrink, names, [out / "images"] * len(names)))

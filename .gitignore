@@ -6,6 +6,7 @@ __pycache__/
 !/work/*/text/
 !/work/*/pictures.json
 !/work/*/answers-*.jsonl
+!/work/*/text/hyphens.txt
 !/work/*/text/pages/
 !/work/*/text/pages/*.txt
 /.context/

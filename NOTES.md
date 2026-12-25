@@ -230,7 +230,15 @@ Eight plates are printed sideways in both books because they are wider than the 
 
 ## Mistakes in the English text
 
-We copy the English text as it is printed. [`book/corrections.json`](book/corrections.json) lists the words that are mistakes, with the word that was probably meant and how we know. Most of them come from the French edition: page 49 says that seaweed washes up in "eastern Europe", where the French has "côtes occidentales". Readers see a dotted line under each of these words, with the correction in a note.
+We copy the English text as it is printed. [`book/corrections.json`](book/corrections.json) lists the words that are mistakes, with the word that was probably meant and how we know. Readers see a dotted line under each of these words, with the correction in a note.
+
+Claude Opus compared the English text with the French, and GPT Astra then tried to disprove each mistake that it found. We kept the ones that both models were sure of, and a few that the book itself proves, such as wrong page numbers in the index. We left out loose translations and changes that Hart may have made on purpose.
+
+About a quarter are misprints, such as "1759" for 1579 on page 223. The rest are slips by Hart, and some of them come back again and again. A few could be either: "roots" for "rocks" on page 16 may be the printer misreading Hart's handwriting, so we call it a misprint.
+
+- **Words that look alike in the two languages.** Ambergris comes from "pulpy mussels" on page 403, where the French has "Poulpes musqués", musky octopuses. "Grêle", slender, became "grey" on pages 143 and 227.
+- **Opposites.** Page 49 says that seaweed washes up in "eastern Europe", where the French has "côtes occidentales".
+- **Measures.** On page 10 Hart multiplied kilometres by about 1.5 to get miles, when he should have multiplied them by about 0.6. Elsewhere he copied the metric number and changed only the unit, so a squid of 15 kilograms weighs "fifteen pounds" on page 250.
 
 ## Where the working files are
 
