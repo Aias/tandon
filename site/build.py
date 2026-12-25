@@ -1,22 +1,18 @@
 """Builds one page to read from all of the chapters in book/.
 
-uv run site/build.py out
+python3 site/build.py out
 """
 import html
 import json
 import re
 import shutil
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from PIL import Image
-
 SITE = Path(__file__).parent
-BOOK, ENGLISH, FRENCH = (SITE.parent / folder for folder in ("book", "work/en", "work/fr"))
+BOOK = SITE.parent / "book"
 COLUMN = 4.125  # inches
 BAND = "b28127547_0129-0"
-SHARPEST = 1500
 FIGURE = r"!\[(.*?)\]\((.*?)\)"
 MARK = r"(!\[.*?\]\(.*?\)|<pb .*?/>)"
 TITLE = r"((?:Plate )?(?:(?!A [A-Z]?[a-z])(?:\d\.(?= [A-Z]{2})|[^\sa-z*(\d]+(?:\d\.)?)(?:\s|$))*)(.*)"
@@ -62,10 +58,9 @@ def page_start(mark, heading):
 
 
 def credit(picture):
-    signed = [piece["text"] for piece in picture["lettering"] if piece["kind"] == "signature"]
-    known = [[role, name] for printed, role, name in CREDITS["signatures"] if any(re.search(printed, text, re.I) for text in signed)]
+    known = [[role, name] for printed, role, name in CREDITS["signatures"] if any(re.search(printed, text, re.I) for text in picture["signatures"])]
     names = ", ".join(f"{role} by {name}" for role, name in CREDITS["plates"].get(picture["id"], known)).replace(", Engraved", ", engraved").replace(", Printed", ", printed")
-    scan = Path(picture["source"]["scan"]).stem
+    scan = picture["scan"]
     source = f'<a href="{archive(scan)}">{"English" if scan.startswith("worldofsea") else "French"} scan</a>'
     return f"{html.escape(names)}. {source}" if names else source
 
@@ -73,11 +68,8 @@ def credit(picture):
 def figure(name, caption=""):
     """Sets a picture at its printed size, as a share of the width of the text."""
     picture = PICTURES[name]
-    left, _, right, _ = picture["rect"]
-    width, height = Image.open(picture["file"]).size
-    inches = width / picture["source"]["ppi"] if name.startswith("b") else (right - left) / picture["ppi"]
-    alt = "" if "pages" in picture else html.escape(ALT[name])
-    return f'<figure style="--width: {inches / COLUMN:.3f}"><img src="images/{name}.webp" width="{width}" height="{height}" alt="{alt}" loading="lazy">{caption}</figure>'
+    alt = "" if "pages" in picture else html.escape(picture["alt"])
+    return f'<figure style="--width: {picture["inches"] / COLUMN:.3f}"><img src="images/{name}.webp" width="{picture["width"]}" height="{picture["height"]}" alt="{alt}" loading="lazy">{caption}</figure>'
 
 
 def captioned(match):
@@ -167,27 +159,20 @@ def ornaments():
         yield chapter, [f'<div class="row ornament">{figure(name)}</div>' if name else "" for name in (BAND, next((others[page] for page in others if start < page < end), None))]
 
 
-def shrink(name, folder):
-    picture = Image.open(PICTURES[name]["file"])
-    picture.thumbnail((SHARPEST, SHARPEST * 2))
-    picture.save(folder / f"{name}.webp", quality=85)
-
-
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     CREDITS = json.loads((BOOK / "credits.json").read_text())
     CORRECTIONS = json.loads((BOOK / "corrections.json").read_text())
     ADDITIONS = json.loads((BOOK / "additions.json").read_text())
-    PICTURES = {picture["id"]: picture | {"file": edition / f'straight/{picture["id"]}.png'} for edition in (ENGLISH, FRENCH) for picture in json.loads((edition / "straight/pictures.json").read_text())}
-    ALT = {answer["id"]: answer["alt"] for edition in (ENGLISH, FRENCH) for path in edition.glob("answers-*.jsonl") for answer in map(json.loads, path.read_text().splitlines()) if "alt" in answer}
+    PICTURES = {picture["id"]: picture for picture in json.loads((BOOK / "pictures.json").read_text())}
     ORNAMENTS = dict(ornaments())
-    (out / "images").mkdir(parents=True, exist_ok=True)
+    shutil.copytree(BOOK / "pictures", out / "images", dirs_exist_ok=True)
     shutil.copy(SITE / "style.css", out)
     shutil.copytree(SITE / "fonts", out / "fonts", dirs_exist_ok=True)
     chapters = sorted(BOOK.glob("*.md"))
     text = "".join(chapter.read_text() for chapter in chapters)
     PAGES = set(re.findall('<pb n="(.+?)"', text))
-    page = f"""<!doctype html>
+    (out / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
@@ -198,8 +183,4 @@ if __name__ == "__main__":
 {"\n".join(map(read, chapters))}
 </main>
 {(SITE / "about.html").read_text()}</html>
-"""
-    (out / "index.html").write_text(page)
-    names = set(re.findall(r'src="images/(.+?)\.webp"', page))
-    with ThreadPoolExecutor() as pool:
-        list(pool.map(shrink, names, [out / "images"] * len(names)))
+""")
