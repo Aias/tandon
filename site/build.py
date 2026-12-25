@@ -20,7 +20,7 @@ FIGURE = r"!\[(.*?)\]\((.*?)\)"
 MARK = r"(!\[.*?\]\(.*?\)|<pb .*?/>)"
 TITLE = r"((?:Plate )?(?:(?!A [A-Z]?[a-z])(?:\d\.(?= [A-Z]{2})|[^\sa-z*(\d]+(?:\d\.)?)(?:\s|$))*)(.*)"
 WRONG = "\uE000{}\uE001{}\uE002"
-SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bDr)(?<!\bSt)(?<!\bfig)(?<!\bfigs)[.!?][”)]*(?:\[\^\d\])?\s+(?=[“A-Z*<\uE000])"
+SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bMM)(?<!\bMessrs)(?<!\bDr)(?<!\bSt)(?<!\bfig)(?<!\bfigs)[.!?][”)]*(?:\[\^\d\])?\s+(?=[“A-Z*<\uE000])"
 
 
 def archive(scan):
@@ -73,7 +73,7 @@ def figure(match):
     title, rest = re.match(TITLE, text).groups()
     left, _, right, _ = picture["rect"]
     width, height = Image.open(WORK / f"straight/{name}.png").size
-    return (f'<figure style="--width: {(right - left) / TEXT_WIDTH:.1%}"><img src="images/{name}.webp" width="{width}" height="{height}" alt="{html.escape(ALT[name])}" loading="lazy">'
+    return (f'<figure style="--width: {(right - left) / TEXT_WIDTH:.3f}"><img src="images/{name}.webp" width="{width}" height="{height}" alt="{html.escape(ALT[name])}" loading="lazy">'
             f'<figcaption><b>{html.escape(title.strip())}</b> {re.sub(r"(\b\d+\.) ", r"\1&nbsp;", inline(rest))}<small>{credit(picture)}</small></figcaption></figure>')
 
 
