@@ -92,14 +92,22 @@ a {
 
 .page {
   position: absolute;
-  left: 1rem;
-  width: 2.5rem;
+  left: 0;
+  width: calc(var(--margin) - 1.25rem);
   color: var(--faint);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.96875rem;
+  letter-spacing: 0;
   text-align: right;
-  text-decoration: none;
   text-indent: 0;
+
+  & a {
+    text-decoration: none;
+  }
+
+  & i {
+    display: none;
+  }
 }
 
 .row {
@@ -176,7 +184,20 @@ figcaption {
 
   .page {
     position: static;
-    font-size: 0.8125rem;
-    line-height: 0;
+    display: flex;
+    justify-content: space-between;
+    width: auto;
+    margin: 1.25rem 0 0.5rem;
+    border-top: 1px solid color-mix(in oklab, var(--ink) 15%, transparent);
+    font-size: 0.875rem;
+
+    & i {
+      display: inline;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  h1 small {
+    display: none;
   }
 }

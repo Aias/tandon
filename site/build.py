@@ -16,9 +16,9 @@ SITE = Path(__file__).parent
 BOOK, WORK = SITE.parent / "book", SITE.parent / "work/en"
 TEXT_WIDTH = 1650
 SHARPEST = 1500
-PLACE = "\uE000"
 FIGURE = r"!\[(.*?)\]\((.*?)\)"
-SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bDr)(?<!\bSt)[.!?][”)]*\s+(?=[“A-Z*<])"
+MARK = r"(!\[.*?\]\(.*?\)|<pb .*?/>)"
+SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bDr)(?<!\bSt)(?<!\bfig)(?<!\bfigs)[.!?][”)]*\s+(?=[“A-Z*<])"
 
 
 def archive(scan):
@@ -28,8 +28,12 @@ def archive(scan):
 
 def inline(text):
     text = re.sub(r"\*(.+?)\*", r"<i>\1</i>", html.escape(text, False))
-    text = re.sub(r"\b(\d+)/(\d+)", r'<span class="numerator">\1</span>⁄<span class="denominator">\2</span>', text)
-    return re.sub(r'&lt;pb n="(\w+)" facs="(\w+)"/&gt;', lambda page: f'<a class="page" id="p{page[1]}" href="{archive(page[2])}">{page[1]}</a>', text)
+    return re.sub(r"\b(\d+)/(\d+)", r'<span class="numerator">\1</span>⁄<span class="denominator">\2</span>', text)
+
+
+def page_start(mark, heading):
+    number, scan = re.match(r'<pb n="(\w+)" facs="(\w+)"', mark).groups()
+    return f'<span class="page" id="p{number}"><a href="{archive(scan)}">p. {number}</a> <i>{heading}</i></span>'
 
 
 def credit(picture):
@@ -51,40 +55,56 @@ def figure(match):
             f'<figcaption><b>{html.escape(title.strip())}</b> {re.sub(r"(\b\d+\.) ", r"\1&nbsp;", inline(rest))}<small>{credit(picture)}</small></figcaption></figure>')
 
 
-def paragraph(block, kind):
-    """Sets a paragraph, and moves each picture in it to the end of the sentence that it interrupts."""
-    out, figures = [], [figure(found) for found in re.finditer(FIGURE, block)]
-    text = re.sub(rf"{FIGURE}\s*", PLACE, block)
-    while text.strip():
-        before, found, after = text.partition(PLACE)
-        cut = 0
-        if found and before.strip() and not re.search(r"[.!?][”)]*\s*$", before):
-            end = re.search(SENTENCE_END, after)
-            cut = end.end() if end else len(after)
-        words, text = before + after[:cut], after[cut:]
-        here = len(found) + words.count(PLACE) + len(text) - len(text.lstrip(PLACE))
-        text = text.lstrip(PLACE)
-        if words.strip():
-            out.append(f"<p{kind}>{inline(words.replace(PLACE, '').strip())}</p>")
+def paragraph(block, kind, heading):
+    """Sets a paragraph, and moves its pictures and page starts to the nearest end of a sentence, in the same order."""
+    text, marks = "", []
+    for piece in re.split(MARK, block):
+        if re.fullmatch(MARK, piece):
+            marks.append((len(text), piece))
+        else:
+            text += piece if text and not text.endswith(" ") else piece.lstrip()
+    ends = [0, *(end.end() for end in re.finditer(SENTENCE_END, text) if text[:end.end()].count("*") % 2 == 0), len(text)]
+    out, words, row, at = [], "", "", 0
+
+    def close():
+        nonlocal words, row, kind
+        if words:
+            out.append(f"<p{kind}>{words.strip()}</p>")
             kind = ' class="rest"'
-        if here:
-            out.append(f'<div class="row">{"".join(figures[:here])}</div>')
-            figures = figures[here:]
+        if row:
+            out.append(f'<div class="row">{row}</div>')
+        words = row = ""
+
+    for place, mark in [*marks, (len(text), "")]:
+        end = max(at, min(ends, key=lambda end: abs(end - place))) if mark else place
+        if row and text[at:end]:
+            close()
+        words, at = words + inline(text[at:end]), end
+        if mark.startswith("!"):
+            row += re.sub(FIGURE, figure, mark)
+        elif mark:
+            if row or not words:
+                close()
+                out.append(page_start(mark, heading))
+            else:
+                words += page_start(mark, heading)
+    close()
     return "\n".join(out)
 
 
 def page(chapter):
-    body, kind, number = [], "", ""
-    for block in chapter.read_text().split("\n\n"):
-        if block.startswith("# "):
-            number = block[2:].strip()
-        elif block.startswith("## "):
-            title = block[3:].strip()
-            body.append(f"<h1><small>{number}</small> {title}</h1>")
+    body, kind, start = [], "", ""
+    blocks = chapter.read_text().strip().split("\n\n")
+    number, title = (next(block[len(level):] for block in blocks if block.startswith(level)) for level in ("# ", "## "))
+    for block in blocks:
+        if block.startswith("## "):
+            body.append(f"<h1>{start}<small>{number}</small> {title}</h1>")
         elif block == "---":
             kind = ' class="gap"'
-        else:
-            body.append(paragraph(block, kind))
+        elif block.startswith("<pb") and block.endswith("/>"):
+            start = page_start(block, number)
+        elif not block.startswith("# "):
+            body.append(paragraph(block, kind, title))
             kind = ""
     return f"""<!doctype html>
 <html lang="en">
