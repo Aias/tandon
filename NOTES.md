@@ -253,6 +253,14 @@ About a quarter are misprints, such as "1759" for 1579 on page 223. The rest are
 - **Opposites.** Page 49 says that seaweed washes up in "eastern Europe", where the French has "côtes occidentales".
 - **Measures.** On page 10 Hart multiplied kilometres by about 1.5 to get miles, when he should have multiplied them by about 0.6. Elsewhere he copied the metric number and changed only the unit, so a squid of 15 kilograms weighs "fifteen pounds" on page 250.
 
+## The bindings
+
+The cover and the endpapers of the website come from the bound copies that were scanned.
+
+- **The English copy at the Smithsonian** is in red cloth, with an embossed border that has a shell in each corner. Sea anemones and seaweed are stamped in gold in the middle. The website shows the same cloth, border, and stamp in navy, our accent color.
+- **Its bookplate** says "Ex libris William Healey Dall", with the year 1902 and the letters U.S.N.M., for the United States National Museum. [Dall](https://en.wikipedia.org/wiki/William_Healey_Dall) was a naturalist who specialized in mollusks. Someone wrote on the bookplate in pencil, and we leave that out.
+- **The French copy at the Marine Biological Laboratory** has marbled endpapers. The closest pattern in the [University of Washington's list](https://content.lib.washington.edu/dpweb/patterns.html) is Stormont. A clean copy is in `book/cover/marbled-paper.webp`, and the website doesn't show it.
+
 ## Where the working files are
 
 The scripts that cut out the pictures are in [`pictures/`](pictures/README.md). The scripts we used for Noah are in the history of this repository, in the folder `noah-pictures/` of commit `dbe15c5`.

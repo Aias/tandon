@@ -26,7 +26,7 @@ A chapter is a Markdown file with the words as they are printed, including the p
 - A line that ends in `\` breaks there in the print, as in a poem.
 - `[^1]` is a footnote mark, and the note is at the end of the chapter. The print has it at the foot of the page.
 
-The marks and pictures are where the print has them, even in the middle of a sentence. `site/build.py` moves each one to the nearest end of a sentence, and only on the page that people read.
+The marks and pictures are where the print has them, even in the middle of a sentence. On the page that people read, `site/build.py` moves the start of a page to the nearest end of a sentence. It puts a picture above its paragraph, or beside it in a wide window, and pictures near each other share a row.
 
 `book/corrections.json` lists mistakes in the printed text. Each one names a page and a word that appears once on it, and the chapter itself does not change. Its `kind` is `misprint` when the right word or number is spelled or printed wrong, and `mistranslation` when the translator chose a wrong one. Readers see both kinds the same way.
 

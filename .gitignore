@@ -4,6 +4,8 @@ __pycache__/
 /work/**
 !/work/*/
 !/work/*/text/
+!/work/*/cover/
+!/work/*/cover/*-answer.webp
 !/work/*/pictures.json
 !/work/*/answers-*.jsonl
 !/work/*/text/hyphens.txt
