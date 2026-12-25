@@ -1,3 +1,4 @@
+[head] [ix]
 [title] LIST OF PLATES.
 [row] PLATE
 [row] I. | Sea Weeds | *To face Page* | 29
@@ -11,7 +12,7 @@
 [row] IX. | Animal Moss | „ | 175
 [row] X. | Development of a Naked Mollusc | „ | 230
 [row] XI. | A Cuttle-fish making his Cloud.—A Poulpe.
-[row] | —A Calmar | „ | 248
+—A Calmar | „ | 248
 [row] XII. | Annelida Tubicola | „ | 266
 [row] XIII. | Shrimping at Low Tide | „ | 310
 [row] XIV. | Combat of Hermit Crabs | „ | 312

@@ -2,12 +2,42 @@
   "signatures": [
     ["LACK|^P\\. L\\.$", "Drawn", "P. Lackerbauer"],
     ["RIOCREUX", "Drawn", "Riocreux"],
+    ["MESNEL", "Drawn", "Mesnel"],
+    ["RIOU", "Drawn", "Riou"],
+    ["DELAHAYE", "Drawn", "Delahaye"],
+    ["L[EÉ]VEILL[EÉ]", "Drawn", "Léveillé"],
+    ["SELLIER", "Drawn", "P. Sellier"],
+    ["RICHNER", "Drawn", "P. Richner"],
     ["LEBLANC|^F\\. L\\.$", "Engraved", "F. Leblanc"],
     ["LAPLANTE", "Engraved", "C. Laplante"],
-    ["RAPINE", "Engraved", "M. Rapine"]
+    ["RAPINE", "Engraved", "M. Rapine"],
+    ["GAUCHARD", "Engraved", "J. Gauchard"],
+    ["GUILLAUME", "Engraved", "J. Guillaume"],
+    ["HILDIBRAND", "Engraved", "Hildibrand"],
+    ["HUYOT", "Engraved", "Huyot"],
+    ["BERVEILLER", "Engraved", "E. Berveiller"],
+    ["CHAPON", "Engraved", "L. Chapon"],
+    ["DESCHAMPS", "Engraved", "E. Deschamps"],
+    ["BADOUREAU", "Engraved", "Badoureau"]
   ],
   "plates": {
+    "worldofsea00moqu_0008-0": [["Drawn", "P. Lackerbauer, after Lacaze-Duthiers"], ["Engraved", "Digeon"]],
     "worldofsea00moqu_0048-0": [["Drawn", "Riocreux"], ["Engraved", "Picart"]],
-    "worldofsea00moqu_0070-0": [["Drawn", "Riocreux, after Thuret"], ["Engraved", "M. Rapine"]]
+    "worldofsea00moqu_0070-0": [["Drawn", "Riocreux, after Thuret"], ["Engraved", "M. Rapine"]],
+    "worldofsea00moqu_0080-0": [["Drawn", "P. Lackerbauer, after Gerbe"], ["Engraved", "Lebrun"]],
+    "worldofsea00moqu_0090-0": [["After drawings", "Haeckel"], ["Engraved", "Lebrun"]],
+    "worldofsea00moqu_0137-0": [["Drawn", "Mesnel, after Lacaze-Duthiers"], ["Engraved", "M. Rapine"]],
+    "worldofsea00moqu_0158-0": [["Drawn", "P. Lackerbauer"], ["Engraved", "Lebrun"]],
+    "worldofsea00moqu_0170-0": [["Drawn", "Mesnel, after Sars and Ehrenberg"], ["Engraved", "M. Rapine"]],
+    "worldofsea00moqu_0207-0": [["Drawn", "Mesnel, after Olivier Frédol"]],
+    "worldofsea00moqu_0265-0": [["Drawn", "P. Lackerbauer, after Olivier Frédol"], ["Engraved", "M. Rapine"]],
+    "worldofsea00moqu_0286-0": [["Drawn", "Mesnel, after sketches by Olivier Frédol"]],
+    "worldofsea00moqu_0305-0": [["Drawn", "P. Lackerbauer, from life at Concarneau"], ["Engraved", "Bertrand"]],
+    "worldofsea00moqu_0351-0": [["Drawn", "Riou, after a photograph by L. Hautefeuille"], ["Engraved", "Hildibrand"]],
+    "worldofsea00moqu_0355-0": [["Drawn", "Mesnel, from life at Concarneau"]],
+    "worldofsea00moqu_0365-0": [["Drawn", "Riou, after L. Hautefeuille"], ["Engraved", "J. Gauchard"]],
+    "worldofsea00moqu_0393-0": [["Drawn", "Riou, after a photograph by L. Hautefeuille"], ["Engraved", "Hildibrand"]],
+    "worldofsea00moqu_0462-0": [["Drawn", "Morel-Fatio"], ["Engraved", "Sargent"]],
+    "worldofsea00moqu_0480-0": [["Drawn", "Bocourt, after Milne-Edwards"], ["Engraved", "J. Gauchard"]]
   }
 }

@@ -10,7 +10,7 @@ corophia about whom this strange tale is told, are found in large
 numbers on the shores of the Atlantic, about the autumn, beating
 the sands for the worms. They perform an eminent service in the
 mussel farms of La Rochelle. During the winter, the rough seas
-throw up vast mounds of mud about the *bouchots;* when the spring
+throw up vast mounds of mud about the *bouchots*; when the spring
 returns, before the cultivation of the mollusk can be proceeded
 with, these mounds must be removed. This would be a serious
 undertaking, but the corophia come out in vast hosts, and in their
@@ -32,4 +32,4 @@ without further ceremony, to break its shell. This proved no very
 difficult matter, and he forthwith tore out the flesh and ate it.
 But there were other members of the group not content: for,
 as Horace says—and he was not the first to say it—
-[verse] “Nihil est ab omni parte beatum.”
+[line] “Nihil est ab omni parte beatum.”

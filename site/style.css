@@ -54,6 +54,14 @@ h1 {
   }
 }
 
+h2 {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.125rem;
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
 p {
   margin: 0;
   text-indent: 1.5em;
@@ -69,6 +77,47 @@ p {
 
   &.gap {
     margin-top: 1.5em;
+  }
+
+  &.lines {
+    margin: 1.5em 0;
+    text-align: center;
+    text-indent: 0;
+    text-wrap: balance;
+  }
+
+  &.note {
+    color: var(--faint);
+    font-size: 1.125rem;
+
+    :not(.note) + & {
+      margin-top: 3rem;
+    }
+  }
+}
+
+sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+table {
+  margin: 1.5em auto;
+  border-spacing: 0;
+
+  h2 ~ & {
+    min-width: min(100%, 24rem);
+  }
+}
+
+td {
+  padding: 0 1.5rem 0 0;
+  vertical-align: top;
+
+  &:last-child {
+    padding: 0;
+    vertical-align: bottom;
+    text-align: right;
   }
 }
 

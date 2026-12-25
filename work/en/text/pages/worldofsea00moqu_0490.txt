@@ -11,8 +11,8 @@ owners, with ferocity. He strangles and devours all that is so
 unfortunate as to come in his way; and will even sacrilegiously
 rob a graveyard, where the corpses, preserved by the cold, furnish
 him an abundant meal.
-[verse] “Rien n’est sûr en son passage,
-[verse] Ce qu’il trouve il le ravage.”
+[line] “Rien n’est sûr en son passage,
+[line] Ce qu’il trouve il le ravage.”
 ¶ On the appearance of a white bear in Iceland, the inhabitants
 assemble to fight the depredator, and to protect the cattle. The
 coasts of Greenland are most exposed to the invasions of these

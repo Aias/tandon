@@ -1,7 +1,7 @@
 [head] 445
 [title] INDEX.
 [title] A.
-[row] PAGE
+[row] | PAGE
 [row] Acalephæ | 132
 [row] Acephalous Mollusks | 184
 [row] Actinaria | 84
@@ -50,7 +50,7 @@
 [row] Bloody-mouthed Purpura | 240
 [row] Bone of the Cuttle-Fish | 247
 [row] Boring of the Teredo | 193
-[row] PAGE
+[row] | PAGE
 [row] Boucholeur in his Acon | 214
 [row] Brain of Cephalous Mollusks | 235
 [row] Branchions | 292

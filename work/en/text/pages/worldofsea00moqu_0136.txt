@@ -1,8 +1,8 @@
 [head] 110 THE WORLD OF THE SEA.
 was soft in the water, and that it became hard on exposure to
 the air—
-[verse] “Sic et coralium, quo primum contigit auras
-[verse] Tempore, durescit.”—OVID.
+[line] “Sic et coralium, quo primum contigit auras
+[line] Tempore, durescit.”—OVID.
 ¶ The polypes, at least those which build the most common of
 the polypiers, are composed of a tubular body, enclosed in a
 cortical cell. That part which appears beyond the walls of this

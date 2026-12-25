@@ -1,5 +1,6 @@
-[title] THE
-[title] WORLD OF THE SEA.
+[head] [1]
+[line] THE
+[line] WORLD OF THE SEA.
 [title] CHAPTER I.
 [title] INTRODUCTION.
 Our world may well nigh be called a world of waters, for on

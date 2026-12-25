@@ -1,5 +1,5 @@
 [head] 448 INDEX.
-[row] PAGE
+[row] | PAGE
 [row] Spirorbis nautiloïdes | 268
 [row] Sponges | 69
 [row] Stem of Coral enlarged | 109
@@ -33,7 +33,7 @@
 [row] Ulva, The | 36
 [row] Umbellularia | 120
 [row] Under Surface of a Star-Fish | 153
-[row] PAGE
+[row] | PAGE
 [row] Univalves | 177
 [row] Unity of Composition | 256
 [row] Urchins in a Rock | 166
@@ -63,5 +63,5 @@
 [row] Zoantha thalassanthos | 89
 [row] Zoonites | 277
 [row] Zoophytes | 113
-[title] THE END.
+[line] THE END.
 [foot] CASSELL, PETTER, AND GALPIN, BELLE SAUVAGE WORKS, LONDON, E.C.

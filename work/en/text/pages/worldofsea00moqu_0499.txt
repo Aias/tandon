@@ -1,5 +1,5 @@
 [head] INDEX. 447
-[row] PAGE
+[row] | PAGE
 [row] Monozoa | 67
 [row] Modiola lithophaga | 187
 [row] Modiolas in rock | 189
@@ -57,7 +57,7 @@
 [row] Plants of the Sea | 29
 [row] Pororora, The | 9
 [row] Poritidæ | 97
-[row] PAGE
+[row] | PAGE
 [row] Portuguese Man-of-War | 145
 [row] Porpoise | 409
 [row] Polyzoa | 67
@@ -117,4 +117,4 @@
 [row] Spiculæ of Coral | 108
 [row] Spiculæ of Sponges | 73
 [row] Spiral Shells: Reason of Construc-
-[row] tion | 230
+tion | 230
