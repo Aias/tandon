@@ -89,30 +89,18 @@ header {
 
 .endpaper {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   place-items: center;
   height: 100svh;
-  background:
-    linear-gradient(to right, transparent 46%, rgb(0 0 0 / 30%) 50%, rgb(255 255 255 / 6%) 50%, transparent 53%),
-    url("cover/endpaper.webp") center / cover;
+  background: url("cover/endpaper.webp") center / cover;
 
   & img {
     width: auto;
-    height: 64svh;
-    padding: 2svh;
+    max-width: 66vw;
+    height: auto;
+    max-height: 64svh;
+    padding: min(2svh, 2vw);
     background: oklch(93% 0.022 85);
     box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
-  }
-
-  @media (orientation: portrait) {
-    grid-template-columns: 1fr;
-    background: url("cover/endpaper.webp") center / cover;
-
-    & img {
-      width: 66vw;
-      height: auto;
-      padding: 2vw;
-    }
   }
 }
 
