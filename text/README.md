@@ -26,4 +26,6 @@ A chapter is a Markdown file with the words as they are printed, including the p
 
 The marks and pictures are where the print has them, even in the middle of a sentence. `site/build.py` moves each one to the nearest end of a sentence, and only on the page that people read.
 
+`book/corrections.json` lists mistakes in the printed text. Each one names a page and a word that appears once on it, and the chapter itself does not change.
+
 `book/credits.json` says who made each picture: `signatures` matches the names inside the pictures, and `plates` lists the credits of the full-page plates, which only the French book prints.

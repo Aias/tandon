@@ -18,7 +18,8 @@ TEXT_WIDTH = 1650
 SHARPEST = 1500
 FIGURE = r"!\[(.*?)\]\((.*?)\)"
 MARK = r"(!\[.*?\]\(.*?\)|<pb .*?/>)"
-SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bDr)(?<!\bSt)(?<!\bfig)(?<!\bfigs)[.!?][”)]*\s+(?=[“A-Z*<])"
+WRONG = "\uE000{}\uE001{}\uE002"
+SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bDr)(?<!\bSt)(?<!\bfig)(?<!\bfigs)[.!?][”)]*\s+(?=[“A-Z*<\uE000])"
 
 
 def archive(scan):
@@ -28,7 +29,26 @@ def archive(scan):
 
 def inline(text):
     text = re.sub(r"\*(.+?)\*", r"<i>\1</i>", html.escape(text, False))
-    return re.sub(r"\b(\d+)/(\d+)", r'<span class="numerator">\1</span>⁄<span class="denominator">\2</span>', text)
+    text = re.sub(r"\b(\d+)/(\d+)", r'<span class="numerator">\1</span>⁄<span class="denominator">\2</span>', text)
+    return re.sub(WRONG.format(r"(\d+)", "(.+?)"), correction, text)
+
+
+def correction(wrong):
+    number, printed = wrong.groups()
+    right = CORRECTIONS[int(number)]
+    return (f'<span class="wrong"><button popovertarget="correction-{number}">{printed}</button>'
+            f'<span popover id="correction-{number}">{inline(right["correct"])}<small>{inline(right["why"])}</small></span></span>')
+
+
+def mark_mistakes(text):
+    """Marks each word that has a correction, on the page that the correction names."""
+    pages = re.split(r'(?=<pb n=")', text)
+    for number, wrong in enumerate(CORRECTIONS):
+        for i, page in enumerate(pages):
+            if page.startswith(f'<pb n="{wrong["page"]}"'):
+                assert page.count(wrong["printed"]) == 1, wrong
+                pages[i] = page.replace(wrong["printed"], WRONG.format(number, wrong["printed"]))
+    return "".join(pages)
 
 
 def page_start(mark, heading):
@@ -94,7 +114,7 @@ def paragraph(block, kind, heading):
 
 def page(chapter):
     body, kind, start = [], "", ""
-    blocks = chapter.read_text().strip().split("\n\n")
+    blocks = mark_mistakes(chapter.read_text()).strip().split("\n\n")
     number, title = (next(block[len(level):] for block in blocks if block.startswith(level)) for level in ("# ", "## "))
     for block in blocks:
         if block.startswith("## "):
@@ -129,6 +149,7 @@ def shrink(name, folder):
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     CREDITS = json.loads((BOOK / "credits.json").read_text())
+    CORRECTIONS = json.loads((BOOK / "corrections.json").read_text())
     PICTURES = {picture["id"]: picture for picture in json.loads((WORK / "straight/pictures.json").read_text())}
     ALT = {answer["id"]: answer["alt"] for path in WORK.glob("answers-*.jsonl") for answer in map(json.loads, path.read_text().splitlines()) if "alt" in answer}
     (out / "images").mkdir(parents=True, exist_ok=True)

@@ -230,15 +230,7 @@ Eight plates are printed sideways in both books because they are wider than the 
 
 ## Mistakes in the English text
 
-We copy the English text as it is printed. The French edition shows that some odd words are mistakes, and the others here are our own reading:
-
-| Page | English book | Probably meant | How we know |
-| --- | --- | --- | --- |
-| 33 | worts | warts | The French has "verrues" |
-| 44 | Bryopsis hynoides | hypnoides | The French caption |
-| 49 | eastern Europe | western Europe | The French has "côtes occidentales" |
-| 49 | Fucus nodusus | nodosus | The French footnote |
-| 50 | Membraniposa | Membranipora | The name of an animal that grows on seaweed like lace. The French book does not mention it |
+We copy the English text as it is printed. [`book/corrections.json`](book/corrections.json) lists the words that are mistakes, with the word that was probably meant and how we know. Most of them come from the French edition: page 49 says that seaweed washes up in "eastern Europe", where the French has "côtes occidentales". Readers see a dotted line under each of these words, with the correction in a note.
 
 ## Where the working files are
 
