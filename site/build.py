@@ -86,9 +86,16 @@ def share(name):
 
 
 def figure(name, caption=""):
+    """Sets a picture, and links it to its largest file. The ornaments have no link."""
     picture = PICTURES[name]
-    alt = "" if "pages" in picture else html.escape(picture["alt"])
-    return f'<figure style="--width: {share(name):.3f}; --ratio: {picture["width"] / picture["height"]:.3f}"><img src="images/{name}.webp" width="{picture["width"]}" height="{picture["height"]}" alt="{alt}" loading="lazy">{caption}</figure>'
+    width, height, ornament = picture["width"], picture["height"], "pages" in picture
+    file = f"images/{name}.avif"
+    files = ", ".join([*(f"images/{name}-{smaller}.avif {smaller}w" for smaller in picture["smaller"]), f"{file} {width}w"])
+    alt = "" if ornament else html.escape(picture["alt"])
+    image = f'<img src="{file}" srcset="{files}" sizes="auto, 100vw" width="{width}" height="{height}" alt="{alt}" loading="lazy">'
+    if not ornament:
+        image = f'<a href="{file}">{image}</a>'
+    return f'<figure style="--width: {share(name):.3f}; --ratio: {width / height:.3f}">{image}{caption}</figure>'
 
 
 def captioned(match):
@@ -243,7 +250,8 @@ if __name__ == "__main__":
 {front(opening)}<main>
 {"\n".join(read(number, blocks) for number, blocks in enumerate(chapters))}
 </main>
-{(SITE / "about.html").read_text()}<script>
-{(SITE / "chapters.js").read_text()}{(SITE / "notes.js").read_text()}</script>
+{(SITE / "about.html").read_text()}<dialog></dialog>
+<script>
+{(SITE / "chapters.js").read_text()}{(SITE / "notes.js").read_text()}{(SITE / "lightbox.js").read_text()}</script>
 </html>
 """)

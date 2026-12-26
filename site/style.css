@@ -631,12 +631,50 @@ figure {
   --shown: min(var(--width) * var(--column), 100vw - 2rem);
   width: var(--shown);
   margin: 0 min(0%, (100% - var(--shown)) / 2);
+
+  & > :first-child {
+    width: 100%;
+  }
+
+  & > a {
+    display: block;
+    cursor: zoom-in;
+  }
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 }
 
-img {
-  display: block;
+dialog {
+  box-sizing: border-box;
+  place-items: center;
+  grid-template: 100% / 100%;
   width: 100%;
-  height: auto;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 1rem;
+  border: 0;
+  outline: 0;
+  background: var(--paper);
+  cursor: zoom-out;
+
+  &[open] {
+    display: grid;
+  }
+
+  & img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+:root:has(dialog[open]) {
+  overflow: hidden;
 }
 
 figcaption {
@@ -710,7 +748,7 @@ figcaption {
     margin: 0;
   }
 
-  img {
+  figure > :first-child {
     width: var(--shown);
   }
 
@@ -776,7 +814,7 @@ figcaption {
       }
     }
 
-    & img {
+    & figure > :first-child {
       width: min(100%, var(--shown));
     }
 

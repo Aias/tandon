@@ -11,18 +11,27 @@ from PIL import Image
 ROOT = Path(__file__).parent.parent
 FOLDER = ROOT / "book/pictures"
 SHARPEST = 1500
+SMALLER = [600, 1100]
+
+
+def save(image, name):
+    """More than one thread would split the picture into tiles, which makes the file larger."""
+    image.save(FOLDER / f"{name}.avif", quality=80, max_threads=1)
 
 
 def make(edition, picture, alt):
-    """Saves a picture small enough for the page. A French one can be turned or straightened, so its printed width comes from the cutout."""
+    """Saves a picture at the widths that the page offers. A French one can be turned or straightened, so its printed width comes from the cutout."""
     name, source = picture["id"], picture["source"]
-    image = Image.open(edition / f"straight/{name}.png")
+    image = Image.open(edition / f"straight/{name}.png").convert("RGBA")
     left, _, right, _ = picture["rect"]
     inches = image.width / source["ppi"] if name.startswith("b") else (right - left) / picture["ppi"]
-    listed = {"id": name, "scan": Path(source["scan"]).stem, "width": image.width, "height": image.height, "inches": round(inches, 5), "alt": alt,
-              "signatures": [piece["text"] for piece in picture["lettering"] if piece["kind"] == "signature"]}
     image.thumbnail((SHARPEST, SHARPEST * 2))
-    image.save(FOLDER / f"{name}.webp", quality=85)
+    smaller = [width for width in SMALLER if width < image.width * 0.9]
+    for width in smaller:
+        save(image.resize((width, round(image.height * width / image.width)), Image.LANCZOS), f"{name}-{width}")
+    save(image, name)
+    listed = {"id": name, "scan": Path(source["scan"]).stem, "width": image.width, "height": image.height, "smaller": smaller, "inches": round(inches, 5), "alt": alt,
+              "signatures": [piece["text"] for piece in picture["lettering"] if piece["kind"] == "signature"]}
     return listed | ({"pages": picture["pages"]} if "pages" in picture else {})
 
 
