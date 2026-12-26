@@ -9,6 +9,11 @@
   src: url("fonts/SortsMillGoudy-Italic.woff2");
 }
 
+@font-face {
+  font-family: "Goudy Initialen";
+  src: url("fonts/GoudyInitialen.woff2");
+}
+
 :root {
   color-scheme: light;
   scroll-padding-top: var(--top);
@@ -347,8 +352,20 @@ p {
   text-wrap: pretty;
 
   h1 + &,
-  h1 + .spread > .row + & {
+  &.opening {
     text-indent: 0;
+  }
+
+  /* The letter is as tall as three lines, from the top of a capital to the foot of the last line. */
+  &.opening::first-letter {
+    float: left;
+    margin: 0.091em 0.14em 0 0;
+    font: calc(2 * 1.55em + 0.713em) / 1 "Goudy Initialen";
+  }
+
+  &.opening > span:first-child {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.03em;
   }
 
   &.gap {
@@ -362,19 +379,40 @@ p {
     text-wrap: balance;
   }
 
-  &.note {
-    color: var(--faint);
-    font-size: 1.0625rem;
+  &.quotation {
+    width: fit-content;
+    margin: 0.75rem auto 1rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
+    text-indent: -0.42em;
+  }
 
-    :not(.note) + & {
-      margin-top: 3rem;
+  &.note {
+    display: none;
+    float: left;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0.5rem 0 0.75rem;
+    padding: 0.625rem 1.25rem;
+    border-block: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 1rem;
+    line-height: 1.45;
+    text-align: left;
+    text-indent: 0;
+
+    &.open {
+      display: block;
     }
   }
 }
 
-sup {
-  font-size: 0.75em;
-  line-height: 0;
+.mark {
+  margin: 0 -0.4em;
+  padding: 0.75em 0.5em;
+  color: var(--accent);
+  text-decoration: none;
 }
 
 table {
@@ -419,20 +457,26 @@ a {
   white-space: nowrap;
   anchor-scope: --word;
 
-  & :is(button, [popover]) {
+  & > :not([popover]) {
+    position: relative;
+    display: inline-block;
+    text-align: center;
+    text-decoration: underline dotted 1.5px var(--accent);
+    text-indent: 0;
+    text-underline-offset: 0.22em;
     white-space: normal;
+    anchor-name: --word;
   }
 
   & button {
-    padding: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
     border: 0;
     background: none;
-    color: inherit;
-    font: inherit;
-    text-decoration: underline dotted 1.5px var(--accent);
-    text-underline-offset: 0.22em;
     cursor: pointer;
-    anchor-name: --word;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   & [popover] {
@@ -456,6 +500,11 @@ a {
     text-align: center;
     text-indent: 0;
     text-wrap: balance;
+    white-space: normal;
+
+    &:popover-open {
+      display: block;
+    }
   }
 
   /* Safari misplaces a fixed pop-up when its word is in columns. */
@@ -470,7 +519,7 @@ a {
   }
 
   @media (hover: hover) {
-    & button:hover + [popover] {
+    & > :hover + [popover] {
       display: block;
     }
   }
@@ -742,6 +791,36 @@ figcaption {
 
   .index {
     width: calc(var(--column) + var(--gap) + var(--side));
+  }
+
+  .mark {
+    pointer-events: none;
+  }
+
+  /* The paragraph floats too, so that its note can start beside its first line. */
+  p:has(+ .note) {
+    float: left;
+  }
+
+  p.note {
+    --wide: min(22rem, var(--side));
+    display: block;
+    float: right;
+    clear: right;
+    width: var(--wide);
+    margin: 0.375rem calc(-1 * (var(--gap) + var(--wide))) 1rem 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .note + :not(.note),
+  .spread:has(> .note:last-child) + * {
+    clear: left;
+  }
+
+  /* A margin has no effect below a float. */
+  .spread:has(> .note:last-child) + .ornament {
+    padding-top: 2rem;
   }
 }
 

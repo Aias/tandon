@@ -64,4 +64,4 @@ Anyone may use, change, and share this work, for any purpose.
 - **The book:** the text and the pictures were printed in the 1860s and are in the public domain.
 - **What we made from it:** [CC0](book/LICENSE), with no conditions. That includes the transcription, the corrections, the translated captions, the finished pictures and their descriptions, everything in `book/` and `work/`, and our notes. You don't have to ask us or credit us.
 - **Code:** the [GNU General Public License](LICENSE), version 3 or later, for the scripts in `pictures/`, `text/`, and `site/`. If you share a changed version, you share its code under this license too.
-- **Font:** Sorts Mill Goudy is under the [SIL Open Font License](site/fonts/SortsMillGoudy-OFL.txt).
+- **Fonts:** Sorts Mill Goudy is under the [SIL Open Font License](site/fonts/SortsMillGoudy-OFL.txt). Goudy Initialen, for the first letter of a chapter, is under the [LaTeX Project Public License](https://www.latex-project.org/lppl/). Our file is a web version of Dieter Steffmann's [original](https://ctan.org/pkg/initials), with only the 13 letters that start a chapter.

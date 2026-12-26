@@ -23,8 +23,9 @@ A chapter is a Markdown file with the words as they are printed, including the p
 - `<pb n="30" facs="worldofsea00moqu_0050"/>` marks exactly where page 30 starts and which scan shows it. If the page starts inside a word, the mark is there too, with `break="no"`. The tag comes from [TEI](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-pb.html), the usual format for editions like this one.
 - `![THE GULF WEED. (*Sargassum bacciferum*.)](worldofsea00moqu_0055-0)` is a picture with its caption and its id in `work/en/pictures.json`.
 - `---` is a wider space between two paragraphs.
+- The first word of a chapter is written like any other word. The print has it in small capitals, and `site/build.py` adds them.
 - A line that ends in `\` breaks there in the print, as in a poem.
-- `[^1]` is a footnote mark, and the note is at the end of the chapter. The print has it at the foot of the page.
+- `[^1]` is a footnote mark, and the note is at the end of the chapter. The print has it at the foot of the page, and marks it with \*, †, or ‡. `site/build.py` uses the same marks, and puts the note after its paragraph.
 
 The marks and pictures are where the print has them, even in the middle of a sentence. On the page that people read, `site/build.py` moves the start of a page to the nearest end of a sentence. It puts a picture above its paragraph, or beside it in a wide window, and pictures near each other share a row.
 
