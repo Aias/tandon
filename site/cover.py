@@ -26,11 +26,12 @@ def answer(name):
     return np.asarray(Image.open(ANSWERS / f"{name}-answer.webp").convert("L")) / 255
 
 
-def save(name, color, alpha=None, width=None, turn=0):
-    """Saves a picture, cropped to what can be seen of it."""
+def save(name, color, alpha=None, width=None, turn=0, smaller=()):
+    """Saves a picture, cropped to what can be seen of it, and any smaller copies for smaller screens."""
     image = Image.fromarray((np.clip(color if alpha is None else np.dstack([color, alpha]), 0, 1) * 255).round().astype("uint8"))
     image = image.crop(image.getbbox()).rotate(turn, expand=True)
-    image.resize((width, round(image.height * width / image.width)), Image.LANCZOS).save(FOLDER / f"{name}.webp", quality=82, alpha_quality=80)
+    for size, file in [(width, name), *((size, f"{name}-{size}") for size in smaller)]:
+        image.resize((size, round(image.height * size / image.width)), Image.LANCZOS).save(FOLDER / f"{file}.avif", quality=70, max_threads=1)
 
 
 def stamp(cover):
@@ -46,12 +47,12 @@ def stamp(cover):
     pure = ((gold > .5) & (seen > .9)).astype("float32")
     hue = np.dstack([nd.gaussian_filter(straight[..., i] * pure, 40) for i in range(3)]) / (nd.gaussian_filter(pure, 40) + 1e-6)[..., None]
     light = np.clip(nd.maximum_filter(straight @ GRAY, 3), .45, 1) / np.maximum(hue @ GRAY, .2)
-    save("stamp", hue * light[..., None], np.where(alpha > .02, alpha, 0), 1100)
+    save("stamp", hue * light[..., None], np.where(alpha > .02, alpha, 0), 1100, smaller=[600, 900])
 
 
 def icon():
     """Lays the stamp on the navy. Its gold is stronger here, because thin lines fade into the navy at the size of a browser tab."""
-    stamp, icons = Image.open(FOLDER / "stamp.webp"), []
+    stamp, icons = Image.open(FOLDER / "stamp.avif"), []
     for size in (96, 48, 32, 16):
         gold = ImageOps.pad(stamp, (size, size), Image.LANCZOS)
         gold.putalpha(gold.getchannel("A").point(lambda seen: min(seen * 1.5, 255)))
@@ -68,7 +69,7 @@ def bookplate(page):
     printed = 1 - answer("bookplate")
     paper = nd.gaussian_filter(np.where(printed < .1, straight, 0), 30) / (nd.gaussian_filter((printed < .1).astype(float), 30) + 1e-6)
     ink = np.clip((.94 - straight / np.maximum(paper, .3)) / .6, 0, 1) * np.clip(nd.gaussian_filter(nd.binary_dilation(printed > .4).astype(float), .8), 0, 1)
-    save("bookplate", np.full((*ink.shape, 3), (.11, .1, .09)), ink, 1000)
+    save("bookplate", np.full((*ink.shape, 3), (.11, .1, .09)), ink, 1000, smaller=[600, 800])
 
 
 def relief(page):

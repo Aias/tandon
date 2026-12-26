@@ -8,7 +8,7 @@ The scripts in [`pictures/`](pictures/README.md) cut all 277 pictures of the Eng
 
 We did the same with the French edition of 1866, in `work/fr/`. It has 24 pictures that the English book leaves out: 18 color plates, 2 woodcuts, and 4 chapter ornaments. For four others, the English book has a different engraving of the same subject, so we cut out both. The page shows the plates, woodcuts, and engravings in the English text, marked "From the French edition", and the ornaments above and below each chapter. The rest are the pictures of the English book, and we add their French captions, so a site could show either language.
 
-The French book prints the names of artists and engravers in 216 of the black pictures, and the English book cut nearly all of those names away. We show the names, and each of those pictures also has a version without them. The finished pictures are in [`book/pictures/`](book/pictures), at the size that the page needs, and the scripts can make larger ones from the scans.
+The French book prints the names of artists and engravers in 216 of the black pictures, and the English book cut nearly all of those names away. We show the names, and each of those pictures also has a version without them. The finished pictures are in [`book/pictures/`](book/pictures), in up to three sizes so that each screen downloads only what it needs, and the scripts can make larger ones from the scans.
 
 ## The book
 
@@ -49,7 +49,7 @@ python3 site/build.py out
 bunx wrangler deploy
 ```
 
-After you change a picture with the scripts in [`pictures/`](pictures/README.md), run `uv run site/pictures.py` to save the copy for the page. `uv run site/cover.py` makes the cover, the browser icon, and the bookplate again from the scans of the [bindings](NOTES.md#the-bindings).
+After you change a picture with the scripts in [`pictures/`](pictures/README.md), run `uv run site/pictures.py` to save the copies for the page. `uv run site/cover.py` makes the cover, the browser icon, and the bookplate again from the scans of the [bindings](NOTES.md#the-bindings).
 
 A link to the website shows a picture of the cover, with a larger stamp and title so that they are clear at a small size. After you change the cover, build the page and then make that picture again:
 

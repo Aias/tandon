@@ -55,7 +55,7 @@ header {
   justify-items: center;
   gap: 4.5svh;
   height: 100svh;
-  background: url("cover/cloth.webp") center / 55svh;
+  background: url("cover/cloth.avif") center / 55svh;
   color: var(--gold);
 
   &::before {
@@ -64,7 +64,7 @@ header {
     z-index: -1;
     inset: 1.6vmin;
     border: 17vmin solid transparent;
-    border-image: url("cover/frame-wide.webp") 18.4% 10.95% stretch;
+    border-image: url("cover/frame-wide.avif") 18.4% 10.95% stretch;
   }
 
   & img {
@@ -76,6 +76,7 @@ header {
   }
 
   & p {
+    max-width: 76vw;
     font-size: clamp(1.125rem, 3.2svh, 2.25rem);
     letter-spacing: 0.16em;
     text-align: center;
@@ -87,7 +88,7 @@ header {
   @media (orientation: portrait) {
     &::before {
       border-width: 24vw;
-      border-image: url("cover/frame-tall.webp") 10.95% 18.4% stretch;
+      border-image: url("cover/frame-tall.avif") 10.95% 18.4% stretch;
     }
   }
 }
@@ -96,13 +97,11 @@ header {
   display: grid;
   place-items: center;
   height: 100svh;
-  background: url("cover/endpaper.webp") center / cover;
+  background: url("cover/endpaper.avif") center / cover;
 
   & img {
-    width: auto;
-    max-width: 66vw;
+    width: min(66vw, 64svh * 1000 / 1356);
     height: auto;
-    max-height: 64svh;
     padding: min(2svh, 2vw);
     background: oklch(93% 0.022 85);
     box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
@@ -631,12 +630,50 @@ figure {
   --shown: min(var(--width) * var(--column), 100vw - 2rem);
   width: var(--shown);
   margin: 0 min(0%, (100% - var(--shown)) / 2);
+
+  & > :first-child {
+    width: 100%;
+  }
+
+  & > a {
+    display: block;
+    cursor: zoom-in;
+  }
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 }
 
-img {
-  display: block;
+dialog {
+  box-sizing: border-box;
+  place-items: center;
+  grid-template: 100% / 100%;
   width: 100%;
-  height: auto;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 1rem;
+  border: 0;
+  outline: 0;
+  background: var(--paper);
+  cursor: zoom-out;
+
+  &[open] {
+    display: grid;
+  }
+
+  & img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+:root:has(dialog[open]) {
+  overflow: hidden;
 }
 
 figcaption {
@@ -710,7 +747,7 @@ figcaption {
     margin: 0;
   }
 
-  img {
+  figure > :first-child {
     width: var(--shown);
   }
 
@@ -776,7 +813,7 @@ figcaption {
       }
     }
 
-    & img {
+    & figure > :first-child {
       width: min(100%, var(--shown));
     }
 
