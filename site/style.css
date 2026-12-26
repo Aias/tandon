@@ -506,6 +506,11 @@ a {
     }
   }
 
+  /* Safari misplaces a fixed pop-up when its word is in columns. */
+  .index & [popover] {
+    position: absolute;
+  }
+
   & small {
     display: block;
     color: var(--faint);
@@ -730,7 +735,14 @@ figcaption {
   & a,
   & span {
     color: var(--ink);
-    text-decoration: none;
+  }
+
+  & a {
+    text-decoration-line: none;
+
+    &:hover {
+      text-decoration-line: underline;
+    }
   }
 
   & .added {

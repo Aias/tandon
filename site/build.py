@@ -223,32 +223,38 @@ def read(number, blocks):
     return f"<section>{top}{text}{spreads}{bottom}</section>"
 
 
+def plain(text):
+    """The printed words, without the marks around a mistake."""
+    return re.sub(WRONG.format(r"\d+", "(.+?)"), r"\1", text)
+
+
 def topic(name):
     """The start of an index entry, which it can share with the entries next to it."""
     return re.split(", | of ", name)[0]
 
 
 def pages(subject, printed=None):
-    """Links the pages of an index entry. The ones that the printed index leaves out are marked as added."""
+    """Links the pages of an index entry. The ones that the printed index leaves out are marked as added, and a wrong one links to the right page from its pop-up."""
     links = {page: f'<a class="added" href="#p{page}">{page}</a>' for page in FOUND.get(subject, [])}
     if printed:
-        links[int(printed)] = f'<a href="#p{printed}">{printed}</a>'
+        number = re.sub(WRONG.format(r"(\d+)", ".+?"), lambda wrong: CORRECTIONS[int(wrong[1])]["correct"], printed)
+        link = f'<a href="#p{number}">{number}</a>'
+        links[int(number)] = link if number == printed else inline(printed).replace(f">{number}<", f">{link}<")
     return ", ".join(links[page] for page in sorted(links))
 
 
 def item(name, related):
     """Sets an index entry, or indents several entries below the words that they share."""
-    line = lambda words, kind, numbers: f"<span{kind}>{html.escape(words)}</span>&ensp;{numbers}"
+    line = lambda words, kind, numbers: f"<span{kind}>{inline(words)}</span>&ensp;{numbers}"
     title = line(*related.pop(0)) if related[0][0] == name or len(related) == 1 else f"<span>{name}</span>"
     below = "".join(f"<li>{line(words[len(name):].lstrip(', '), *rest)}</li>" for words, *rest in related)
     return f"<li>{title}{below and f'<ol>{below}</ol>'}</li>"
 
 
 def index(blocks):
-    """Sets the printed index, corrected, and adds the subjects and the pages that it leaves out."""
+    """Sets the printed index, and adds the subjects and the pages that it leaves out."""
     entries, repeated, missing = [], "", dict(SUBJECTS)
-    for row in re.findall(r"^\| (.+?) \| (\S*\d\S*) \|$", "\n".join(blocks), re.M):
-        name, page = (re.sub(WRONG.format(r"(\d+)", ".+?"), lambda wrong: CORRECTIONS[int(wrong[1])]["correct"], cell) for cell in row)
+    for name, page in re.findall(r"^\| (.+?) \| (\S*\d\S*) \|$", "\n".join(blocks), re.M):
         if name.startswith("„"):
             name = re.sub("^[„ ]+", repeated, name)
         else:
@@ -259,10 +265,10 @@ def index(blocks):
     for subject in missing:
         place = next((place for place, (name, *_) in enumerate(entries) if topic(name) == subject), None)
         if place is None:
-            place = bisect(entries, subject.lower(), key=lambda entry: entry[0].lower())
+            place = bisect(entries, subject.lower(), key=lambda entry: plain(entry[0]).lower())
         entries.insert(place, (subject, ' class="added"', pages(subject)))
     letters = ""
-    for letter, group in groupby(entries, key=lambda entry: entry[0][0]):
+    for letter, group in groupby(entries, key=lambda entry: plain(entry[0])[0]):
         items = "".join(item(name, list(related)) for name, related in groupby(group, key=lambda entry: topic(entry[0])))
         letters += f"<h2>{letter}.</h2><ol>{items}</ol>"
     return f'<section class="index"><h1>{page_start(blocks[0], "INDEX.")}INDEX.</h1>{letters}<p class="lines">THE END.</p></section>'
