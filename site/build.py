@@ -7,6 +7,8 @@ import json
 import re
 import shutil
 import sys
+from bisect import bisect
+from itertools import groupby
 from pathlib import Path
 
 SITE = Path(__file__).parent
@@ -23,6 +25,7 @@ MARK = r"(\uE003.*?\uE003|<pb .*?/>)"
 TITLE = r"((?:Plate )?(?:(?!A [A-Z]?[a-z])(?:\d\.(?= [A-Z]{2})|[^\sa-z*(\d]+(?:\d\.)?)(?:\s|$))*)(.*)"
 QUOTATION = r"“[^”]*”(?:—\w+\.)?"
 WRONG = "\uE000{}\uE001{}\uE002"
+SKIPPED = r'<h\d.*?</h\d>|<figure.*?</figure>|<p class="note".*?</p>|<span class="wrong">.*?</small></span></span>|<[^>]*>'
 SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bMM)(?<!\bMessrs)(?<!\bDr)(?<!\bSt)(?<!\bfig)(?<!\bfigs)[.!?][”)]*(?:\[\^\d\])?\s+(?=[“A-Z*<\uE000])"
 
 
@@ -70,6 +73,17 @@ def edit(text):
 def page_start(mark, heading):
     number, scan = re.match(r'<pb n="(\w+)" facs="(\w+)"', mark).groups()
     return f'<span class="page" aria-hidden="true"><a href="{archive(scan)}" tabindex="-1" data-text="p. {number}"></a><span id="p{number}" data-text="{heading}"></span></span>'
+
+
+def find(text):
+    """Records the page where each subject first comes up in a chapter."""
+    found, page = set(), 0
+    for match in re.finditer(MENTION, text):
+        if start := re.search(r'id="p(\d+)"', match[0]):
+            page = int(start[1])
+        if match.lastgroup and match.lastgroup not in found:
+            found.add(match.lastgroup)
+            FOUND.setdefault(list(SUBJECTS)[int(match.lastgroup[1:])], set()).add(page)
 
 
 def credit(picture):
@@ -202,9 +216,62 @@ def read(number, blocks):
             kind = ""
     top, bottom = ORNAMENTS.get(number, ("", ""))
     text = re.sub(r'(?<=<p class="opening">)\w+', r"<span>\g<0></span>", "\n".join(body))
+    if number:
+        find(text)
     text, *spreads = re.sub('(?<=["#])note-', f"note-{number}-", text).split(SPREAD)
     spreads = "".join(f'<div class="spread">{spread}</div>' for spread in spreads)
-    return f"<section{' class="index"' if title == 'INDEX.' else ''}>{top}{text}{spreads}{bottom}</section>"
+    return f"<section>{top}{text}{spreads}{bottom}</section>"
+
+
+def plain(text):
+    """The printed words, without the marks around a mistake."""
+    return re.sub(WRONG.format(r"\d+", "(.+?)"), r"\1", text)
+
+
+def topic(name):
+    """The start of an index entry, which it can share with the entries next to it."""
+    return re.split(", | of ", name)[0]
+
+
+def pages(subject, printed=None):
+    """Links the pages of an index entry. The ones that the printed index leaves out are marked as added, and a wrong one links to the right page from its pop-up."""
+    links = {page: f'<a class="added" href="#p{page}">{page}</a>' for page in FOUND.get(subject, [])}
+    if printed:
+        number = re.sub(WRONG.format(r"(\d+)", ".+?"), lambda wrong: CORRECTIONS[int(wrong[1])]["correct"], printed)
+        link = f'<a href="#p{number}">{number}</a>'
+        links[int(number)] = link if number == printed else inline(printed).replace(f">{number}<", f">{link}<")
+    return ", ".join(links[page] for page in sorted(links))
+
+
+def item(name, related):
+    """Sets an index entry, or indents several entries below the words that they share."""
+    line = lambda words, kind, numbers: f"<span{kind}>{inline(words)}</span>&ensp;{numbers}"
+    title = line(*related.pop(0)) if related[0][0] == name or len(related) == 1 else f"<span>{name}</span>"
+    below = "".join(f"<li>{line(words[len(name):].lstrip(', '), *rest)}</li>" for words, *rest in related)
+    return f"<li>{title}{below and f'<ol>{below}</ol>'}</li>"
+
+
+def index(blocks):
+    """Sets the printed index, and adds the subjects and the pages that it leaves out."""
+    entries, repeated, missing = [], "", dict(SUBJECTS)
+    for name, page in re.findall(r"^\| (.+?) \| (\S*\d\S*) \|$", "\n".join(blocks), re.M):
+        if name.startswith("„"):
+            name = re.sub("^[„ ]+", repeated, name)
+        else:
+            repeated = re.match("(?:.* of )?", name)[0] or f"{name}, "
+        subject = name.removesuffix(", The")
+        missing.pop(subject, None)
+        entries.append((name, "", pages(subject, page)))
+    for subject in missing:
+        place = next((place for place, (name, *_) in enumerate(entries) if topic(name) == subject), None)
+        if place is None:
+            place = bisect(entries, subject.lower(), key=lambda entry: plain(entry[0]).lower())
+        entries.insert(place, (subject, ' class="added"', pages(subject)))
+    letters = ""
+    for letter, group in groupby(entries, key=lambda entry: plain(entry[0])[0]):
+        items = "".join(item(name, list(related)) for name, related in groupby(group, key=lambda entry: topic(entry[0])))
+        letters += f"<h2>{letter}.</h2><ol>{items}</ol>"
+    return f'<section class="index"><h1>{page_start(blocks[0], "INDEX.")}INDEX.</h1><p class="lines"><i>Entries and page numbers in <span>gray</span> represent additions to the index for this digital edition.</i></p>{letters}<p class="lines">THE END.</p></section>'
 
 
 def ornaments():
@@ -218,6 +285,9 @@ if __name__ == "__main__":
     out = Path(sys.argv[1])
     CREDITS = json.loads((BOOK / "credits.json").read_text())
     CORRECTIONS = json.loads((BOOK / "corrections.json").read_text())
+    SUBJECTS = json.loads((BOOK / "subjects.json").read_text())
+    MENTION = re.compile(rf"{SKIPPED}|\b(?:{'|'.join(f'(?P<s{number}>{words})' for number, words in enumerate(SUBJECTS.values()))})\b", re.I | re.S)
+    FOUND = {}
     ADDITIONS = json.loads((BOOK / "additions.json").read_text())
     PICTURES = {picture["id"]: picture for picture in json.loads((BOOK / "pictures.json").read_text())}
     ORNAMENTS = dict(ornaments())
@@ -252,7 +322,8 @@ if __name__ == "__main__":
 <nav popover id="chapters"><ol>{LINKS}</ol></nav>
 <button popovertarget="chapters" hidden></button>
 {front(opening)}<main>
-{"\n".join(read(number, blocks) for number, blocks in enumerate(chapters))}
+{"\n".join(read(number, blocks) for number, blocks in enumerate(chapters[:-1]))}
+{index(chapters[-1])}
 </main>
 {(SITE / "about.html").read_text()}<dialog></dialog>
 <script>

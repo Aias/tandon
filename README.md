@@ -49,6 +49,8 @@ python3 site/build.py out
 bunx wrangler deploy
 ```
 
+[`book/subjects.json`](book/subjects.json) lists the animals, people, and topics that come up in more than one chapter, each with a pattern for the words that the book uses for it. The index gives the page where each of them first comes up in a chapter. The subjects and pages that the printed index leaves out are in gray.
+
 After you change a picture with the scripts in [`pictures/`](pictures/README.md), run `uv run site/pictures.py` to save the copies for the page. `uv run site/cover.py` makes the cover, the browser icon, and the bookplate again from the scans of the [bindings](NOTES.md#the-bindings).
 
 A link to the website shows a picture of the cover, with a larger stamp and title so that they are clear at a small size. After you change the cover, build the page and then make that picture again:

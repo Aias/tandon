@@ -712,21 +712,45 @@ figcaption {
 }
 
 .index {
-  & :is(table, tbody) {
-    display: block;
-    margin: 0;
+  & ol,
+  & h1 + p {
+    font-size: 1rem;
+    line-height: 1.4;
   }
 
-  & tbody {
-    columns: 17rem;
-    column-gap: 3rem;
+  & ol,
+  & h1 + p span {
+    color: var(--light);
   }
 
-  & tr {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
+  & > ol {
+    columns: 12rem;
+    column-gap: 2rem;
+  }
+
+  & li {
+    padding-left: 1em;
+    text-indent: -1em;
     break-inside: avoid;
+  }
+}
+
+:where(.index ol) {
+  & a,
+  & span {
+    color: var(--ink);
+  }
+
+  & a {
+    text-decoration-line: none;
+
+    &:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  & .added {
+    color: inherit;
   }
 }
 
