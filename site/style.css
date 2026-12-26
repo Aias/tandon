@@ -55,7 +55,7 @@ header {
   justify-items: center;
   gap: 4.5svh;
   height: 100svh;
-  background: url("cover/cloth.webp") center / 55svh;
+  background: url("cover/cloth.avif") center / 55svh;
   color: var(--gold);
 
   &::before {
@@ -64,7 +64,7 @@ header {
     z-index: -1;
     inset: 1.6vmin;
     border: 17vmin solid transparent;
-    border-image: url("cover/frame-wide.webp") 18.4% 10.95% stretch;
+    border-image: url("cover/frame-wide.avif") 18.4% 10.95% stretch;
   }
 
   & img {
@@ -87,7 +87,7 @@ header {
   @media (orientation: portrait) {
     &::before {
       border-width: 24vw;
-      border-image: url("cover/frame-tall.webp") 10.95% 18.4% stretch;
+      border-image: url("cover/frame-tall.avif") 10.95% 18.4% stretch;
     }
   }
 }
@@ -96,13 +96,11 @@ header {
   display: grid;
   place-items: center;
   height: 100svh;
-  background: url("cover/endpaper.webp") center / cover;
+  background: url("cover/endpaper.avif") center / cover;
 
   & img {
-    width: auto;
-    max-width: 66vw;
+    width: min(66vw, 64svh * 1000 / 1356);
     height: auto;
-    max-height: 64svh;
     padding: min(2svh, 2vw);
     background: oklch(93% 0.022 85);
     box-shadow: 0 1px 3px rgb(0 0 0 / 40%);

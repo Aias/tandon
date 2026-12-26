@@ -85,16 +85,20 @@ def share(name):
     return PICTURES[name]["inches"] / COLUMN
 
 
+def sources(path, smaller, width):
+    """Lists the files of a picture by width, so that the browser can choose one."""
+    return ", ".join([*(f"{path}-{size}.avif {size}w" for size in smaller), f"{path}.avif {width}w"])
+
+
 def figure(name, caption=""):
     """Sets a picture, and links it to its largest file. The ornaments have no link."""
     picture = PICTURES[name]
     width, height, ornament = picture["width"], picture["height"], "pages" in picture
-    file = f"images/{name}.avif"
-    files = ", ".join([*(f"images/{name}-{smaller}.avif {smaller}w" for smaller in picture["smaller"]), f"{file} {width}w"])
+    path = f"images/{name}"
     alt = "" if ornament else html.escape(picture["alt"])
-    image = f'<img src="{file}" srcset="{files}" sizes="auto, 100vw" width="{width}" height="{height}" alt="{alt}" loading="lazy">'
+    image = f'<img src="{path}.avif" srcset="{sources(path, picture["smaller"], width)}" sizes="auto, 100vw" width="{width}" height="{height}" alt="{alt}" loading="lazy">'
     if not ornament:
-        image = f'<a href="{file}">{image}</a>'
+        image = f'<a href="{path}.avif">{image}</a>'
     return f'<figure style="--width: {share(name):.3f}; --ratio: {width / height:.3f}">{image}{caption}</figure>'
 
 
@@ -161,8 +165,8 @@ def front(blocks):
     plate, _, _, lines, *contents = blocks
     lines = "".join(f"<p>{inline(line)}</p>" for line in lines.split("\\\n"))
     return f"""<header>
-<section class="cover"><img src="cover/stamp.webp" width="1100" height="1050" alt="Sea anemones and seaweed, stamped in gold"><p>The World of the Sea</p></section>
-<section class="endpaper"><img src="cover/bookplate.webp" width="1000" height="1356" alt="The bookplate of William Healey Dall, 1902, with a scallop shell" loading="lazy"></section>
+<section class="cover"><img src="cover/stamp.avif" srcset="{sources("cover/stamp", [600, 900], 1100)}" sizes="min(76vw, 50svh)" width="1100" height="1050" alt="Sea anemones and seaweed, stamped in gold"><p>The World of the Sea</p></section>
+<section class="endpaper"><img src="cover/bookplate.avif" srcset="{sources("cover/bookplate", [600, 800], 1000)}" sizes="auto, 66vw" width="1000" height="1356" alt="The bookplate of William Healey Dall, 1902, with a scallop shell" loading="lazy"></section>
 <section class="title">{re.sub(FIGURE, captioned, plate.strip(ROW))}<div><h1><small>The</small> World of the Sea</h1>{lines}</div></section>
 <section class="contents"><h2>CONTENTS.</h2><ol>{LINKS}</ol></section>
 </header>
