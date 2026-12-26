@@ -18,8 +18,10 @@ NEAR = 150  # words
 WIDEST = 2.25
 FIGURE = r"!\[(.*?)\]\((.*?)\)"
 ROW = "\uE003"
+SPREAD = "\uE004"
 MARK = r"(\uE003.*?\uE003|<pb .*?/>)"
 TITLE = r"((?:Plate )?(?:(?!A [A-Z]?[a-z])(?:\d\.(?= [A-Z]{2})|[^\sa-z*(\d]+(?:\d\.)?)(?:\s|$))*)(.*)"
+QUOTATION = r"“[^”]*”(?:—\w+\.)?"
 WRONG = "\uE000{}\uE001{}\uE002"
 SENTENCE_END = r"(?<!\b[A-Z])(?<!\bMr)(?<!\bMM)(?<!\bMessrs)(?<!\bDr)(?<!\bSt)(?<!\bfig)(?<!\bfigs)[.!?][”)]*(?:\[\^\d\])?\s+(?=[“A-Z*<\uE000])"
 
@@ -32,16 +34,24 @@ def archive(scan):
 def inline(text):
     text = re.sub(r"\*(.+?)\*", r"<i>\1</i>", html.escape(text, False))
     text = re.sub(r"\b(\d+)/(\d+)", r'<span class="numerator">\1</span>⁄<span class="denominator">\2</span>', text)
-    text = re.sub(r"\[\^(\d)\]", r'<sup><a href="#note-\1" id="mark-\1">\1</a></sup>', text).replace("\\\n", "<br>")
+    text = re.sub(r"\[\^(\d)\]", lambda mark: f'<a class="mark" href="#note-{mark[1]}">{star(mark[1])}</a>', text).replace("\\\n", "<br>")
     return re.sub(f"([(“‘]*){WRONG.format(r'(\d+)', '(.+?)')}([.,;:!?’”)]*)", correction, text)
 
 
+def star(number):
+    """The mark that the print has for a footnote."""
+    return "*†‡"[int(number) - 1]
+
+
 def correction(wrong):
-    """Marks the printed words and explains them in a pop-up. The punctuation around them can't move to another line."""
+    """Marks the printed words and explains them in a pop-up. The punctuation around them can't move to another line.
+
+    Reading apps leave out buttons and hidden text, so the words are outside the button, and the pop-up is hidden.
+    """
     before, number, printed, after = wrong.groups()
     right = CORRECTIONS[int(number)]
-    return (f'<span class="wrong">{before}<button popovertarget="correction-{number}">{printed}</button>{after}'
-            f'<span popover id="correction-{number}">{inline(right["correct"])}<small>{inline(right["why"])}</small></span></span>')
+    return (f'<span class="wrong">{before}<span>{printed}<button popovertarget="correction-{number}" aria-label="Correction"></button></span>{after}'
+            f'<span popover hidden id="correction-{number}">{inline(right["correct"])}<small>{inline(right["why"])}</small></span></span>')
 
 
 def edit(text):
@@ -88,14 +98,14 @@ def captioned(match):
     return figure(name, f'<figcaption>{source}<b>{html.escape(title.strip())}</b> {re.sub(r"(\b\d+\.) ", r"\1&nbsp;", inline(rest))} <small>{credit(PICTURES[name])}</small></figcaption>')
 
 
-def paragraph(block, kind, heading):
-    """Sets a paragraph below its pictures, and moves its page starts to the nearest end of a sentence."""
+def paragraph(block, kind, heading, notes):
+    """Sets a paragraph below its pictures and above its footnotes, and moves its page starts to the nearest end of a sentence."""
     text, starts, rows = "", [], []
     for piece in re.split(MARK, block):
         if piece.startswith("<pb"):
             starts.append((len(text), page_start(piece, heading)))
         elif piece.startswith(ROW):
-            rows.append(f'<div class="row">{re.sub(FIGURE, captioned, piece.strip(ROW))}</div>')
+            rows.append(f'{SPREAD}<div class="row">{re.sub(FIGURE, captioned, piece.strip(ROW))}</div>')
         else:
             text += piece if text and not text.endswith(" ") else piece.lstrip()
     ends = [0, *(end.end() for end in re.finditer(SENTENCE_END, text) if text[:end.end()].count("*") % 2 == 0), len(text)]
@@ -110,7 +120,9 @@ def paragraph(block, kind, heading):
     words += inline(text[at:])
     # A large first letter can't start higher than the pictures before it, so an opening has only its first row above it.
     split = 1 if "opening" in kind else len(rows)
-    return "".join([above, *rows[:split], f"<p{kind}>{words.strip()}</p>" if words else "", *rows[split:]])
+    below = "".join(notes[number] for number in re.findall(r"\[\^(\d)\]", block))
+    words = f"{SPREAD if below else ''}<p{kind}>{words.strip()}</p>{below}" if words else ""
+    return "".join([above, *rows[:split], words, *rows[split:]])
 
 
 def pair(text):
@@ -153,6 +165,7 @@ def front(blocks):
 def read(number, blocks):
     """Sets a chapter. Its footnotes start again from 1, so their links include the number of the chapter."""
     body, kind, start = [], "", ""
+    notes = {block[2]: f'<p class="note" id="note-{block[2]}">{star(block[2])} {inline(block[6:])}</p>' for block in blocks if block.startswith("[^")}
     label, title = (next((block[len(level):] for block in blocks if block.startswith(level)), "") for level in ("# ", "## "))
     for block in blocks:
         if block == "---":
@@ -162,22 +175,24 @@ def read(number, blocks):
         elif block == f"## {title}":
             body.append(f"<h1>{start}{title}</h1>")
             start, kind = "", ' class="opening"' if label else ""
-        elif not block.startswith("# "):
+        elif not block.startswith(("# ", "[^")):
             body.append(start)
             start = ""
             if block.startswith("## "):
                 body.append(f"<h2>{block[3:]}</h2>")
             elif block.startswith("|"):
                 body.append(table(block))
-            elif block.startswith("[^"):
-                body.append(f'<p class="note" id="note-{block[2]}"><a href="#mark-{block[2]}">{block[2]}</a> {inline(block[6:])}</p>')
             else:
-                body.append(paragraph(block, ' class="lines"' if "\\\n" in block or block == "THE END." else kind, title))
+                if re.fullmatch(QUOTATION, block):
+                    kind = ' class="quotation"'
+                elif "\\\n" in block or block == "THE END.":
+                    kind = ' class="lines"'
+                body.append(paragraph(block, kind, title, notes))
             kind = ""
     top, bottom = ORNAMENTS.get(number, ("", ""))
     text = re.sub(r'(?<=<p class="opening">)\w+', r"<span>\g<0></span>", "\n".join(body))
-    text, *spreads = re.sub('(?<=["#])(note|mark)-', rf"\1-{number}-", text).split('<div class="row">')
-    spreads = "".join(f'<div class="spread"><div class="row">{spread}</div>' for spread in spreads)
+    text, *spreads = re.sub('(?<=["#])note-', f"note-{number}-", text).split(SPREAD)
+    spreads = "".join(f'<div class="spread">{spread}</div>' for spread in spreads)
     return f"<section{' class="index"' if title == 'INDEX.' else ''}>{top}{text}{spreads}{bottom}</section>"
 
 
@@ -229,6 +244,6 @@ if __name__ == "__main__":
 {"\n".join(read(number, blocks) for number, blocks in enumerate(chapters))}
 </main>
 {(SITE / "about.html").read_text()}<script>
-{(SITE / "chapters.js").read_text()}</script>
+{(SITE / "chapters.js").read_text()}{(SITE / "notes.js").read_text()}</script>
 </html>
 """)
