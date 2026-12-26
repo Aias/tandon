@@ -76,6 +76,7 @@ header {
   }
 
   & p {
+    max-width: 76vw;
     font-size: clamp(1.125rem, 3.2svh, 2.25rem);
     letter-spacing: 0.16em;
     text-align: center;
