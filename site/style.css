@@ -506,11 +506,6 @@ a {
     }
   }
 
-  /* Safari misplaces a fixed pop-up when its word is in columns. */
-  .index & [popover] {
-    position: absolute;
-  }
-
   & small {
     display: block;
     color: var(--faint);
@@ -711,22 +706,35 @@ figcaption {
   }
 }
 
+/* The gray parts of the index are not in the print. */
 .index {
-  & :is(table, tbody) {
-    display: block;
-    margin: 0;
+  & ol {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--light);
   }
 
-  & tbody {
-    columns: 17rem;
-    column-gap: 3rem;
+  & > ol {
+    columns: 12rem;
+    column-gap: 2rem;
   }
 
-  & tr {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
+  & li {
+    padding-left: 1em;
+    text-indent: -1em;
     break-inside: avoid;
+  }
+}
+
+:where(.index ol) {
+  & a,
+  & span {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  & .added {
+    color: inherit;
   }
 }
 
