@@ -9,6 +9,11 @@
   src: url("fonts/SortsMillGoudy-Italic.woff2");
 }
 
+@font-face {
+  font-family: "Goudy Initialen";
+  src: url("fonts/GoudyInitialen.woff2");
+}
+
 :root {
   color-scheme: light;
   scroll-padding-top: var(--top);
@@ -347,8 +352,21 @@ p {
   text-wrap: pretty;
 
   h1 + &,
-  h1 + .spread > .row + & {
+  &.opening {
     text-indent: 0;
+  }
+
+  /* The letter is as tall as three lines, from the top of a capital to the foot of the last line. */
+  &.opening::first-letter {
+    float: left;
+    margin: 0.091em 0.14em 0 0;
+    color: var(--accent);
+    font: calc(2 * 1.55em + 0.713em) / 1 "Goudy Initialen";
+  }
+
+  &.opening > span:first-child {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.03em;
   }
 
   &.gap {

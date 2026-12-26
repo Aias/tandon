@@ -90,12 +90,12 @@ def captioned(match):
 
 def paragraph(block, kind, heading):
     """Sets a paragraph below its pictures, and moves its page starts to the nearest end of a sentence."""
-    text, starts, rows = "", [], ""
+    text, starts, rows = "", [], []
     for piece in re.split(MARK, block):
         if piece.startswith("<pb"):
             starts.append((len(text), page_start(piece, heading)))
         elif piece.startswith(ROW):
-            rows += f'<div class="row">{re.sub(FIGURE, captioned, piece.strip(ROW))}</div>'
+            rows.append(f'<div class="row">{re.sub(FIGURE, captioned, piece.strip(ROW))}</div>')
         else:
             text += piece if text and not text.endswith(" ") else piece.lstrip()
     ends = [0, *(end.end() for end in re.finditer(SENTENCE_END, text) if text[:end.end()].count("*") % 2 == 0), len(text)]
@@ -108,7 +108,9 @@ def paragraph(block, kind, heading):
         else:
             above += start
     words += inline(text[at:])
-    return above + rows + (f"<p{kind}>{words.strip()}</p>" if words else "")
+    # A large first letter can't start higher than the pictures before it, so an opening has only its first row above it.
+    split = 1 if "opening" in kind else len(rows)
+    return "".join([above, *rows[:split], f"<p{kind}>{words.strip()}</p>" if words else "", *rows[split:]])
 
 
 def pair(text):
@@ -159,7 +161,7 @@ def read(number, blocks):
             start = page_start(block, label or title)
         elif block == f"## {title}":
             body.append(f"<h1>{start}{title}</h1>")
-            start = ""
+            start, kind = "", ' class="opening"' if label else ""
         elif not block.startswith("# "):
             body.append(start)
             start = ""
@@ -173,7 +175,8 @@ def read(number, blocks):
                 body.append(paragraph(block, ' class="lines"' if "\\\n" in block or block == "THE END." else kind, title))
             kind = ""
     top, bottom = ORNAMENTS.get(number, ("", ""))
-    text, *spreads = re.sub('(?<=["#])(note|mark)-', rf"\1-{number}-", "\n".join(body)).split('<div class="row">')
+    text = re.sub(r'(?<=<p class="opening">)\w+', r"<span>\g<0></span>", "\n".join(body))
+    text, *spreads = re.sub('(?<=["#])(note|mark)-', rf"\1-{number}-", text).split('<div class="row">')
     spreads = "".join(f'<div class="spread"><div class="row">{spread}</div>' for spread in spreads)
     return f"<section{' class="index"' if title == 'INDEX.' else ''}>{top}{text}{spreads}{bottom}</section>"
 
