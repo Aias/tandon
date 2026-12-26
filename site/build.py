@@ -271,7 +271,7 @@ def index(blocks):
     for letter, group in groupby(entries, key=lambda entry: plain(entry[0])[0]):
         items = "".join(item(name, list(related)) for name, related in groupby(group, key=lambda entry: topic(entry[0])))
         letters += f"<h2>{letter}.</h2><ol>{items}</ol>"
-    return f'<section class="index"><h1>{page_start(blocks[0], "INDEX.")}INDEX.</h1><p class="lines"><i>Entries and page numbers in gray represent additions for this digital edition, and are not present in the original text.</i></p>{letters}<p class="lines">THE END.</p></section>'
+    return f'<section class="index"><h1>{page_start(blocks[0], "INDEX.")}INDEX.</h1><p class="lines"><i>Entries and page numbers in <span>gray</span> represent additions to the index for this digital edition.</i></p>{letters}<p class="lines">THE END.</p></section>'
 
 
 def ornaments():

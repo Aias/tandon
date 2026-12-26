@@ -716,6 +716,10 @@ figcaption {
   & h1 + p {
     font-size: 1rem;
     line-height: 1.4;
+  }
+
+  & ol,
+  & h1 + p span {
     color: var(--light);
   }
 
