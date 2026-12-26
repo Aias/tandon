@@ -711,9 +711,9 @@ figcaption {
   }
 }
 
-/* The gray parts of the index are not in the print. */
 .index {
-  & ol {
+  & ol,
+  & h1 + p {
     font-size: 1rem;
     line-height: 1.4;
     color: var(--light);
