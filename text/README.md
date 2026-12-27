@@ -25,7 +25,7 @@ A chapter is a Markdown file with the words as they are printed, including the p
 - `---` is a wider space between two paragraphs.
 - The first word of a chapter is written like any other word. The print has it in small capitals, and `site/build.py` adds them.
 - A line that ends in `\` breaks there in the print, as in a poem.
-- `[^1]` is a footnote mark, and the note is at the end of the chapter. The print has it at the foot of the page, and marks it with \*, †, or ‡. `site/build.py` uses the same marks, and puts the note after its paragraph.
+- `[^1]` is a footnote mark, and the note is at the end of the chapter. The print has it at the foot of the page, and marks it with \*, †, or ‡. `site/build.py` uses the same marks, and the note opens in the text when a reader clicks its mark.
 
 The marks and pictures are where the print has them, even in the middle of a sentence. On the page that people read, `site/build.py` moves the start of a page to the nearest end of a sentence. It puts a picture above its paragraph, or beside it in a wide window, and pictures near each other share a row.
 
@@ -33,6 +33,8 @@ The marks and pictures are where the print has them, even in the middle of a sen
 
 `book/additions.json` lists the pictures that only the French book has. Each one names a page and the words after which it appears, with a caption in English. [`NOTES.md`](../NOTES.md#where-the-french-pictures-go) says how we chose the places.
 
-`book/pictures.json` lists every picture with its scan, its printed width in inches, a description, and the names signed in it. `site/pictures.py` writes this file.
+`book/pictures.json` lists every picture with its scan, its size, the widths of its smaller copies, its printed width in inches, a description, and the names signed in it. `site/pictures.py` writes this file.
 
 `book/credits.json` says who made each picture: `signatures` matches the names inside the pictures, and `plates` lists the credits of the full-page plates, which only the French book prints.
+
+`book/subjects.json` lists the animals, people, and topics that come up in more than one chapter, each with a pattern for the words that the book uses for it. The index gives the page where each of them first comes up in a chapter. The subjects and pages that the printed index leaves out are in gray.

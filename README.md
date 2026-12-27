@@ -8,7 +8,7 @@ The scripts in [`pictures/`](pictures/README.md) cut all 277 pictures of the Eng
 
 We did the same with the French edition of 1866, in `work/fr/`. It has 24 pictures that the English book leaves out: 18 color plates, 2 woodcuts, and 4 chapter ornaments. For four others, the English book has a different engraving of the same subject, so we cut out both. The page shows the plates, woodcuts, and engravings in the English text, marked "From the French edition", and the ornaments above and below each chapter. The rest are the pictures of the English book. We recorded their French captions too, but the page shows only the English ones.
 
-The French book prints the names of artists and engravers in 216 of the black pictures, and the English book cut nearly all of those names away. We show the names, and each of those pictures also has a version without them. The finished pictures are in [`book/pictures/`](book/pictures), in up to three sizes so that each screen downloads only what it needs, and the scripts can make larger ones from the scans.
+The French book prints the names of artists and engravers in 216 of the black pictures, and the English book cut nearly all of those names away. We show the names, and the scripts can also save each of those pictures without them. The finished pictures are in [`book/pictures/`](book/pictures), in up to three sizes so that each screen downloads only what it needs, and the scripts can make larger ones from the scans.
 
 ## The book
 
@@ -48,8 +48,6 @@ The website is [tandon.barnsworthburning.net](https://tandon.barnsworthburning.n
 python3 site/build.py out
 bunx wrangler deploy
 ```
-
-[`book/subjects.json`](book/subjects.json) lists the animals, people, and topics that come up in more than one chapter, each with a pattern for the words that the book uses for it. The index gives the page where each of them first comes up in a chapter. The subjects and pages that the printed index leaves out are in gray.
 
 After you change a picture with the scripts in [`pictures/`](pictures/README.md), run `uv run site/pictures.py` to save the copies for the page. `uv run site/cover.py` makes the cover, the browser icon, and the bookplate again from the scans of the [bindings](NOTES.md#the-bindings).
 

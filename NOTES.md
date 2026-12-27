@@ -140,7 +140,7 @@ The numbers beside the figures refer to the caption. On plate III, the numbers 1
 
 ## Names in the pictures
 
-The French edition of 1866 prints the names of artists and engravers in 216 of the 272 black pictures. The English edition cut nearly all of them out of the blocks before printing. We read them from the two French scans, and the answers in `work/en/` list each name with its place, as `lettering`. The pictures show the names, and each one also has a version without them.
+The French edition of 1866 prints the names of artists and engravers in 216 of the 272 black pictures. The English edition cut nearly all of them out of the blocks before printing. We read them from the two French scans, and the answers in `work/en/` list each name with its place, as `lettering`. The pictures show the names, and `cut.py` also saves a version of each one without them.
 
 | Name as printed | Pictures | Notes |
 | --- | --- | --- |
@@ -243,7 +243,7 @@ Eight plates are printed sideways in both books because they are wider than the 
 
 ## Mistakes in the English text
 
-We copy the English text as it is printed. [`book/corrections.json`](book/corrections.json) lists the words that are mistakes, with the word that was probably meant and how we know. Readers see a dotted line under each of these words, with the correction in a note.
+We copy the English text as it is printed. [`book/corrections.json`](book/corrections.json) lists the words that are mistakes, with the word that was probably meant and how we know. Readers see a dotted line under each of these words, with the correction in a pop-up.
 
 Claude Opus compared the English text with the French, and GPT Astra then tried to disprove each mistake that it found. We kept the ones that both models were sure of, and a few that the book itself proves, such as wrong page numbers in the index. We left out loose translations and changes that Hart may have made on purpose.
 
@@ -257,7 +257,7 @@ About a quarter are misprints, such as "1759" for 1579 on page 223. The rest are
 
 The cover and the endpapers of the website come from the bound copies that were scanned.
 
-- **The English copy at the Smithsonian** is in red cloth, with an embossed border that has a shell in each corner. Sea anemones and seaweed are stamped in gold in the middle. The website shows the same cloth, border, and stamp in navy, our accent color.
+- **The English copy at the Smithsonian** is in red cloth, with an embossed border that has a shell in each corner. Sea anemones and seaweed are stamped in gold in the middle. The website shows the same border and gold stamp, but on navy cloth, because navy is our accent color.
 - **Its bookplate** says "Ex libris William Healey Dall", with the year 1902 and the letters U.S.N.M., for the United States National Museum. [Dall](https://en.wikipedia.org/wiki/William_Healey_Dall) was a naturalist who specialized in mollusks. Someone wrote on the bookplate in pencil, and we leave that out.
 - **The French copy at the Marine Biological Laboratory** has marbled endpapers. The closest pattern in the [University of Washington's list](https://content.lib.washington.edu/dpweb/patterns.html) is Stormont. A clean copy is in `book/cover/marbled-paper.avif`, and the website doesn't show it.
 
