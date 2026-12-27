@@ -480,6 +480,7 @@ a {
 
   & [popover] {
     position: fixed;
+    z-index: 1;
     inset: auto;
     position-anchor: --word;
     position-area: bottom;
